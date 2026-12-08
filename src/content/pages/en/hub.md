@@ -26,6 +26,4 @@ Also known online as Fajre
 
 ---
 
-Also available on Tor: 4pxhc3ncqn22tbcp3ohvavuwhcggfrsbyshvqodlraayxudpzi6bvdyd.onion
-
 Também disponível em [Português](/pt)
