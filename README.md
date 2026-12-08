@@ -31,8 +31,7 @@ O site deve representar meus interesses em negócios, estratégia, consultoria, 
 | JavaScript na infraestrutura | Permitido para redirecionamentos e funções justificadas |
 | Dependências | Pequenas, justificadas e mantidas sob controle |
 | Gerenciamento de pacotes | npm, com `package-lock.json` |
-| Hospedagem principal | Cloudflare Pages |
-| Hospedagem no Tor | Homelab |
+| Hospedagem | Cloudflare Pages |
 
 Não instalar frameworks reativos, bibliotecas visuais, ferramentas de analytics, gerenciadores de conteúdo ou serviços externos por padrão.
 
@@ -90,7 +89,7 @@ Caminhos conhecidos sem prefixo, como `/cv`, `/blog`, `/consultorias`, `/consult
 
 Restringir a execução das Pages Functions às rotas necessárias com `public/_routes.json`, evitando processamento desnecessário de páginas e recursos estáticos.
 
-Na Cloudflare, a raiz `/` é tratada por uma Pages Function, que negocia o idioma conforme Accept-Language, utilizando inglês como fallback. No serviço onion, o Nginx redireciona `/` para `/en`, mantendo a seleção manual de português e inglês nas páginas localizadas.
+A raiz `/` é tratada por uma Cloudflare Pages Function, que negocia o idioma conforme `Accept-Language`, utilizando inglês como fallback.
 
 ### 3.2. SEO internacional
 
@@ -113,7 +112,6 @@ O hub será extremamente minimalista, semelhante em simplicidade a uma página H
 - Nome e identificação pessoal.
 - Links para as principais seções e alternância de idioma.
 - Contatos e perfis externos relevantes.
-- Link para o endereço onion existente.
 
 **Direção visual:**
 
@@ -123,8 +121,6 @@ O hub será extremamente minimalista, semelhante em simplicidade a uma página H
 - Links simples, sublinhados e facilmente identificáveis.
 - Sem painéis complexos, animações de entrada, efeitos decorativos ou aparência de aplicativo.
 - Responsividade natural, com CSS mínimo.
-
-O endereço onion será divulgado exclusivamente nos hubs `/pt` e `/en`, sem repetição nas demais páginas do site.
 
 **E-mails no Hub:**
 
@@ -421,48 +417,11 @@ Utilizar `npm ci` para instalações reproduzíveis quando houver `package-lock.
 
 As Pages Functions devem atuar apenas nas rotas necessárias. Não encaminhar todas as requisições estáticas por uma Function.
 
-### 6.3. Rede Tor
-
-A versão onion de `joaofogaca.com` é hospedada no Homelab, independentemente do Cloudflare Pages.
-
-**Endereço:** `4pxhc3ncqn22tbcp3ohvavuwhcggfrsbyshvqodlraayxudpzi6bvdyd.onion`
-
-**Arquitetura:**
-
-- Nginx servindo os arquivos estáticos gerados pelo Astro.
-- Tor como serviço onion, utilizando uma identidade persistente.
-- Docker Compose para execução e isolamento dos containers.
-- Git bare e hook `post-receive` para compilação automática após push SSH.
-
-O fluxo de publicação utiliza dois destinos independentes:
-
-| Destino | Comando | Resultado |
-|---|---|---|
-| Clearnet | `git push origin main` | Publicação automática pelo Cloudflare Pages |
-| Onion | `git push homelab main` | Build estático no DockerHost e entrega pelo Nginx/Tor |
-
-O hook utiliza `node:24.19.0-alpine` para executar `npm ci` e `npm run build`, sem depender do ambiente de compilação da Cloudflare.
-
-**Diferenças entre os ambientes:**
-
-- Na Cloudflare, Pages Functions negociam o idioma automaticamente pelo cabeçalho `Accept-Language`.
-- No onion, a raiz / redireciona temporariamente para /en, mantendo o inglês como idioma padrão e permitindo que o visitante selecione português manualmente.
-- As páginas localizadas, recursos públicos, certificado OpenPGP e NIP-05 são servidos estaticamente nos dois ambientes.
-- O Nginx oferece URLs sem extensão `.html` e página 404 própria.
-- O serviço onion funciona sem JavaScript no navegador e não depende da disponibilidade da Cloudflare.
-
-As configurações da infraestrutura estão documentados no repositório [homelab](https://github.com/fajremvp/homelab).
-
-### 6.4. Publicação em produção
+### 6.3. Publicação em produção
 
 A versão inicial de `joaofogaca.com` foi publicada em 21/11/2026, substituindo o portfólio baseado no Shellfolio.
 
-**Ambientes de produção:**
-
-- **Clearnet:** Cloudflare Pages, com domínio `https://joaofogaca.com`.
-- **Onion:** DockerHost do Homelab, mantendo o endereço onion v3 existente.
-
-O projeto utiliza a branch `main` como origem das publicações.
+O site é hospedado no Cloudflare Pages, com domínio `https://joaofogaca.com` e publicação automática a partir da branch `main`.
 
 A implantação inicial incluiu:
 
@@ -471,10 +430,9 @@ A implantação inicial incluiu:
 - Rotas de blog e consultoria com conteúdo provisório.
 - Navegação e alternância manual de idioma.
 - Redirecionamentos por idioma no Cloudflare Pages.
-- Entrega estática de páginas e recursos na rede Tor.
 - Publicação do certificado público OpenPGP e da identificação Nostr NIP-05.
 
-As Pages Functions e o Nginx possuem configurações distintas para o roteamento, preservando a geração estática do conteúdo.
+O Astro gera páginas estáticas, enquanto as Pages Functions executam os redirecionamentos definidos em `public/_routes.json`.
 
 As próximas etapas concentram-se na conclusão das páginas de consultoria e do blog, além das melhorias de conteúdo, acessibilidade, SEO e manutenção operacional.
 
@@ -542,7 +500,7 @@ Não adicionar MCP, APIs, autenticação ou outros protocolos apenas para obter 
 
 - Não instalar analytics ou rastreadores por padrão.
 - Evitar scripts, fontes e recursos de terceiros sem justificativa.
-- Não publicar senhas, tokens, chaves privadas ou dados sensíveis do Homelab.
+- Não publicar senhas, tokens, chaves privadas ou dados sensíveis de infraestrutura pessoal.
 - Manter dependências atualizadas e revisar novas inclusões.
 - Utilizar HTTPS e cabeçalhos de segurança adequados.
 - Preservar a configuração DNSSEC existente.
