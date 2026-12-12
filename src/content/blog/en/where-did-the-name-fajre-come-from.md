@@ -10,11 +10,11 @@ But the origin of the name is much simpler than you might expect: it all started
 
 ## It All Started with Minecraft
 
-Around 2018 or 2019, when I was 12 or 13 years old, I spent a lot of my time playing Minecraft on cracked servers. One of them was **Rede Sky**, where I played until it shut down in 2022.
+Around 2018 or 2019, when I was 12 or 13 years old, I spent a lot of my time playing Minecraft on cracked servers. One of them was [Rede Sky](https://fim.redesky.com), where I played until it shut down in 2022.
 
 Back then, there was a pretty simple way to get different skins without owning an official Minecraft account. On some servers, all you had to do was use the username of someone who owned the game, and their skin would automatically be applied to your character.
 
-Since not every server allowed players to change their skins freely — sometimes that feature was restricted to VIP players — my friends and I would browse websites like NameMC looking for accounts with interesting skins. Whenever we found one we liked, we'd use the corresponding username to play.
+Since not every server allowed players to change their skins freely — sometimes that feature was restricted to VIP players — my friends and I would browse websites like [NameMC](https://namemc.com) looking for accounts with interesting skins. Whenever we found one we liked, we'd use the corresponding username to play.
 
 That's how I found **Fajre**. There was no special meaning behind the name. I simply liked the skin of a player who used that username and decided to adopt it.
 

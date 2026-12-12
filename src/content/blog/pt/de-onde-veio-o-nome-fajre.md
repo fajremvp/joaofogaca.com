@@ -10,11 +10,11 @@ Mas a origem desse nome é bem menos elaborada do que parece: tudo começou porq
 
 ## Tudo começou no Minecraft
 
-Por volta de 2018 ou 2019, quando eu tinha entre 12 e 13 anos, passava boa parte do meu tempo jogando Minecraft em servidores piratas. Um deles era a **Rede Sky**, onde joguei até seu encerramento, em 2022.
+Por volta de 2018 ou 2019, quando eu tinha entre 12 e 13 anos, passava boa parte do meu tempo jogando Minecraft em servidores piratas. Um deles era a [Rede Sky](https://fim.redesky.com), onde joguei até seu encerramento, em 2022.
 
 Naquela época, existia uma maneira bastante simples de conseguir skins diferentes sem ter uma conta original do jogo. Em alguns servidores, bastava utilizar o nome de usuário de alguém que possuía Minecraft original para que a skin daquela conta fosse aplicada automaticamente ao seu personagem.
 
-Como nem todos os servidores permitiam trocar de skin livremente — às vezes essa possibilidade era restrita a jogadores VIP —, eu e meus amigos recorríamos a sites como o NameMC para procurar contas com skins interessantes. Quando encontrávamos alguma de que gostávamos, utilizávamos o nome correspondente para jogar.
+Como nem todos os servidores permitiam trocar de skin livremente — às vezes essa possibilidade era restrita a jogadores VIP —, eu e meus amigos recorríamos a sites como o [NameMC](https://namemc.com) para procurar contas com skins interessantes. Quando encontrávamos alguma de que gostávamos, utilizávamos o nome correspondente para jogar.
 
 Foi assim que encontrei **Fajre**. Não havia nenhum significado especial por trás do nome. Eu simplesmente gostei da skin de um jogador que utilizava esse nick e resolvi adotá-lo.
 
