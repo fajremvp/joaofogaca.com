@@ -94,7 +94,7 @@ A raiz `/` é tratada por uma Cloudflare Pages Function, que negocia o idioma co
 ### 3.2. SEO internacional
 
 - Utilizar `lang="pt-BR"` e `lang="en"` no elemento HTML.
-- Definir títulos, descrições e URLs canônicas por página.
+- Definir títulos e URLs canônicas por página, acrescentando descrições quando pertinentes.
 - Publicar relações `hreflang` entre versões equivalentes.
 - Utilizar `/` como possível referência `x-default` para os hubs.
 - Incluir páginas localizadas no sitemap.
@@ -170,38 +170,35 @@ O conteúdo será desenvolvido progressivamente conforme os serviços forem defi
 
 ### 4.4. Blog
 
-O blog terá apresentação textual extremamente simples, inspirada na densidade informacional do Hacker News, mas com identidade visual própria.
+O blog possui apresentação textual extremamente simples, inspirada na densidade informacional do Hacker News, mas com identidade visual própria.
 
 A prioridade será o conteúdo, não a interface.
 
 **Listagem de artigos:**
 
 - Links de títulos em formato compacto.
-- Datas e categorias discretas.
-- Índices mantidos manualmente em Markdown, com publicações organizadas preferencialmente da mais recente para a mais antiga.
+- Índices mantidos manualmente em Markdown.
+- Publicações organizadas conforme a ordem definida nos índices.
 - Navegação simples e responsiva.
-- Sem cartões grandes, imagens de capa obrigatórias, animações ou elementos decorativos excessivos.
+- Sem cartões, imagens de capa obrigatórias, animações ou elementos decorativos desnecessários.
 
 **Páginas dos artigos:**
 
 - Tipografia confortável para leitura prolongada.
-- Largura de texto controlada.
-- Títulos e subtítulos bem hierarquizados.
-- Blocos de código legíveis e acessíveis.
-- Links, listas, tabelas e imagens somente quando necessários.
-- Sem comentários, votos, contas de usuário ou funcionalidades sociais por padrão.
+- Título extraído do primeiro `H1`.
+- URLs derivadas dos nomes dos arquivos.
+- Links, listas, tabelas, blocos de código e imagens somente quando necessários.
+- Sem comentários, votos, contas de usuário ou funcionalidades sociais.
 
 **Conteúdo:**
 
 Tecnologia, Linux, infraestrutura, segurança, privacidade, Homelab, IA, negócios, economia, estratégia, empreendedorismo, experiências e reflexões pessoais.
 
-Os artigos serão escritos prioritariamente em Markdown, com metadados de título, descrição, data, idioma, slug e assuntos. A data de atualização poderá ser informada quando pertinente.
+Os artigos não exigem frontmatter, schema, categorias ou metadados editoriais.
 
-Não será obrigatório traduzir cada publicação.
+Traduções são opcionais e, quando existentes, são associadas explicitamente às respectivas URLs.
 
 Prever feed RSS por idioma e sitemap. Categorias e paginação só deverão ser implementadas quando o volume de conteúdo justificar.
-
-Não utilizar sistema de comentários por padrão.
 
 ### 4.5. Doações
 
@@ -297,7 +294,7 @@ joaofogaca.com/
 │   │   │   ├── keys.astro
 │   │   │   └── blog/
 │   │   │       ├── index.astro
-│   │   │       └── [...slug].astro
+│   │   │       └── [slug].astro
 │   │   ├── pt/
 │   │   │   ├── consultorias.astro
 │   │   │   └── doacoes.astro
@@ -307,12 +304,10 @@ joaofogaca.com/
 │   │
 │   ├── layouts/
 │   │   ├── BaseLayout.astro
-│   │   ├── BlogLayout.astro
 │   │   └── ConsultingLayout.astro
 │   │
 │   ├── styles/
 │   │   ├── base.css
-│   │   ├── blog.css
 │   │   └── consulting.css
 │   │
 │   └── content.config.ts
@@ -345,7 +340,7 @@ Utilizar Astro Content Collections com o carregador `glob()` para organizar os a
 
 As páginas institucionais e os índices do blog serão mantidos em Markdown, sem frontmatter ou schema obrigatórios. O conteúdo incluirá os links de navegação, retorno ao início e troca manual de idioma. Os metadados HTML permanecerão sob responsabilidade das rotas e layouts Astro.
 
-Os artigos poderão utilizar frontmatter mínimo para informações necessárias à publicação, SEO e geração de feeds. Schemas de validação serão adotados somente quando houver necessidade concreta.
+Os artigos também dispensam frontmatter e schema obrigatórios. Seus títulos são extraídos dos cabeçalhos `H1`, enquanto os slugs são derivados dos nomes dos arquivos. A coleção `blog` utiliza `glob()` e as rotas são geradas estaticamente por `getStaticPaths()`. As traduções existentes são associadas manualmente em `src/pages/[lang]/blog/[slug].astro`, sem exigir uma versão correspondente para cada artigo.
 
 Evitar armazenar apresentações, experiências, artigos ou textos extensos em objetos TypeScript ou JSON.
 
@@ -434,7 +429,7 @@ A implantação inicial incluiu:
 
 O Astro gera páginas estáticas, enquanto as Pages Functions executam os redirecionamentos definidos em `public/_routes.json`.
 
-As próximas etapas concentram-se na conclusão das páginas de consultoria e do blog, além das melhorias de conteúdo, acessibilidade, SEO e manutenção operacional.
+As próximas etapas concentram-se na página de consultoria, na expansão das publicações e nas melhorias de conteúdo, acessibilidade, SEO e manutenção operacional.
 
 ## 7. Qualidade
 

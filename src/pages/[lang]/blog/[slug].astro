@@ -1,0 +1,60 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+
+  return posts.map((post) => {
+    const [lang, slug, ...extra] = post.id.split('/');
+
+    if (
+      (lang !== 'pt' && lang !== 'en') ||
+      !slug ||
+      extra.length > 0
+    ) {
+      throw new Error(`Invalid blog path: ${post.id}`);
+    }
+
+    return {
+      params: { lang, slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const lang = Astro.params.lang === 'pt' ? 'pt' : 'en';
+
+const translations: Record<string, string> = {
+  'pt/de-onde-veio-o-nome-fajre':
+    '/en/blog/where-did-the-name-fajre-come-from',
+
+  'en/where-did-the-name-fajre-come-from':
+    '/pt/blog/de-onde-veio-o-nome-fajre',
+};
+
+const alternatePath = translations[post.id];
+
+const { Content, headings } = await render(post);
+
+const title = headings.find(
+  (heading) => heading.depth === 1
+)?.text;
+
+if (!title) {
+  throw new Error(`Article without H1: ${post.id}`);
+}
+---
+
+<BaseLayout
+  lang={lang}
+  title={title}
+  alternatePath={alternatePath}
+>
+  <main>
+    <article>
+      <Content />
+    </article>
+  </main>
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
-import ComingSoon from '../../../components/ComingSoon.astro';
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
   return [
@@ -8,11 +9,24 @@ export function getStaticPaths() {
   ];
 }
 
-const pt = Astro.params.lang === 'pt';
+const lang = Astro.params.lang === 'pt' ? 'pt' : 'en';
+const pt = lang === 'pt';
+
+const entry = await getEntry('pages', `${lang}/blog`);
+
+if (!entry) {
+  throw new Error(`Blog index not found: ${lang}`);
+}
+
+const { Content } = await render(entry);
 ---
 
-<ComingSoon
-  lang={pt ? 'pt' : 'en'}
+<BaseLayout
+  lang={lang}
   title="Blog"
   alternatePath={pt ? '/en/blog' : '/pt/blog'}
-/>
+>
+  <main>
+    <Content />
+  </main>
+</BaseLayout>

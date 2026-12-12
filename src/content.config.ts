@@ -8,4 +8,11 @@ const pages = defineCollection({
   }),
 });
 
-export const collections = { pages };
+const blog = defineCollection({
+  loader: glob({
+    base: './src/content/blog',
+    pattern: '**/*.md',
+  }),
+});
+
+export const collections = { pages, blog };
