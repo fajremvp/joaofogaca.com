@@ -1,4 +1,7 @@
-[← Back to home](/en)
+<nav class="page-nav" aria-label="Page navigation">
+  <a href="/en">← Back to home</a>
+  <span class="lang-switch"><a href="/pt/doacoes" lang="pt-BR" hreflang="pt-BR">PT</a> / EN</span>
+</nav>
 
 ---
 
@@ -36,6 +39,3 @@ Pix key:
 
 ![Pix donation QR code](/images/qr-pix.webp)
 
----
-
-Também disponível em [Português](/pt/doacoes)

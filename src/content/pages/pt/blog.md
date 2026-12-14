@@ -1,4 +1,7 @@
-[← Voltar ao início](/pt)
+<nav class="page-nav" aria-label="Navegação da página">
+  <a href="/pt">← Voltar ao início</a>
+  <span class="lang-switch">PT / <a href="/en/blog" lang="en" hreflang="en">EN</a></span>
+</nav>
 
 ---
 
@@ -6,6 +9,3 @@
 
 - [De onde veio o nome Fajre?](/pt/blog/de-onde-veio-o-nome-fajre)
 
----
-
-Also available in [English](/en/blog)

@@ -1,4 +1,7 @@
-[← Voltar ao início](/pt)
+<nav class="page-nav" aria-label="Navegação da página">
+  <a href="/pt">← Voltar ao início</a>
+  <span class="lang-switch">PT / <a href="/en/donations" lang="en" hreflang="en">EN</a></span>
+</nav>
 
 ---
 
@@ -36,6 +39,3 @@ Chave Pix:
 
 ![Código QR para doação via Pix](/images/qr-pix.webp)
 
----
-
-Also available in [English](/en/donations)

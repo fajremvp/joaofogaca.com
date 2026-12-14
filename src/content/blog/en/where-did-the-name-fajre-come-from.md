@@ -1,4 +1,7 @@
-[← Back to blog](/en/blog)
+<nav class="page-nav" aria-label="Page navigation">
+  <a href="/en/blog">← Back to blog</a>
+  <span class="lang-switch"><a href="/pt/blog/de-onde-veio-o-nome-fajre" lang="pt-BR" hreflang="pt-BR">PT</a> / EN</span>
+</nav>
 
 ---
 
@@ -38,6 +41,3 @@ It's funny to think that a name I chose when I was 12 or 13, simply because I li
 
 Fajre wasn't created from some elaborate combination of words, it doesn't have a hidden meaning, and it wasn't originally meant to represent anything. It was an almost random choice that, over the years, ended up becoming part of my identity on the internet.
 
----
-
-Also available in [Português](/pt/blog/de-onde-veio-o-nome-fajre)

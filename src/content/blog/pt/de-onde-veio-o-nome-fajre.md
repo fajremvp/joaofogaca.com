@@ -1,4 +1,7 @@
-[← Voltar ao blog](/pt/blog)
+<nav class="page-nav" aria-label="Navegação da página">
+  <a href="/pt/blog">← Voltar ao blog</a>
+  <span class="lang-switch">PT / <a href="/en/blog/where-did-the-name-fajre-come-from" lang="en" hreflang="en">EN</a></span>
+</nav>
 
 ---
 
@@ -38,6 +41,3 @@ O apelido chegou até a influenciar a escolha do domínio deste site. Inicialmen
 
 Fajre não surgiu de uma combinação elaborada de palavras, não possui um significado oculto e tampouco foi pensado para representar alguma coisa. Foi uma escolha praticamente aleatória que, com o passar dos anos, acabou se tornando parte da minha identidade na internet.
 
----
-
-Also available in [English](/en/blog/where-did-the-name-fajre-come-from)

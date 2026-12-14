@@ -1,4 +1,7 @@
-[← Back to home](/en)
+<nav class="page-nav" aria-label="Page navigation">
+  <a href="/en">← Back to home</a>
+  <span class="lang-switch"><a href="/pt/cv" lang="pt-BR" hreflang="pt-BR">PT</a> / EN</span>
+</nav>
 
 ---
 
@@ -94,6 +97,3 @@ Development was organized using Kanban, feature branches, and pull request revie
 - Portuguese — native
 - English — advanced
 
----
-
-Também disponível em [Português](/pt/cv)

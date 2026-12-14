@@ -1,4 +1,7 @@
-[← Voltar ao início](/pt)
+<nav class="page-nav" aria-label="Navegação da página">
+  <a href="/pt">← Voltar ao início</a>
+  <span class="lang-switch">PT / <a href="/en/cv" lang="en" hreflang="en">EN</a></span>
+</nav>
 
 ---
 
@@ -94,6 +97,3 @@ O desenvolvimento foi organizado com Kanban, branches por funcionalidade e revis
 - Português — nativo
 - Inglês — avançado
 
----
-
-Also available in [English](/en/cv)

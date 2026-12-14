@@ -1,4 +1,7 @@
-[← Back to home](/en)
+<nav class="page-nav" aria-label="Page navigation">
+  <a href="/en">← Back to home</a>
+  <span class="lang-switch"><a href="/pt/keys" lang="pt-BR" hreflang="pt-BR">PT</a> / EN</span>
+</nav>
 
 ---
 
@@ -26,6 +29,3 @@
 
 `9A2E 129E 1D88 9B0C 111A F903 5F98 3C12 067E 7536`
 
----
-
-Também disponível em [Português](/pt/keys)

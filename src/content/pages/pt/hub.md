@@ -1,3 +1,9 @@
+<nav class="page-nav" aria-label="Navegação da página">
+  <span class="lang-switch">PT / <a href="/en" lang="en" hreflang="en">EN</a></span>
+</nav>
+
+---
+
 # João Fogaça
 
 Também conhecido na internet como Fajre
@@ -24,6 +30,3 @@ Também conhecido na internet como Fajre
 - [Reddit](https://reddit.com/user/FajreMVP)
 - Nostr: npub1dykmduj9qepw44zcwqah0wvxftzvd0escfrqqrxjhawd8c8mzagqgxfysu
 
----
-
-Also available in [English](/en)
