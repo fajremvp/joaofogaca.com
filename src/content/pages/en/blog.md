@@ -7,5 +7,4 @@
 
 # Blog
 
-- [Where Did the Name Fajre Come From?](/en/blog/where-did-the-name-fajre-come-from)
-
+- [Where did the name Fajre come from?](/en/blog/where-did-the-name-fajre-come-from)
