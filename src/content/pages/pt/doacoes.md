@@ -7,9 +7,7 @@
 
 # Doações
 
-## Bitcoin (BTC)
-
-Endereço Bitcoin:
+## Bitcoin
 
 `bc1qnrn2hzkelpcczfp9uw89v34lycr88wm3ytz7sr`
 
@@ -17,23 +15,17 @@ Endereço Bitcoin:
 
 ## Lightning
 
-Endereço Lightning:
-
 `fajre@blink.sv`
 
 ![Código QR para doação via Lightning](/images/qr-ln.webp)
 
-## Monero (XMR)
-
-Endereço Monero:
+## Monero
 
 `83a6wfkXtdiQaB8Qy89b8TiBBbxux8FJV74K9stuwpx5HcdB9u4aCiB3YMLhJdM9P13wjDQQNjjA3KroTjWWwX3qJaR3Fgz`
 
 ![Código QR para doação via Monero](/images/qr-xmr.webp)
 
 ## Pix
-
-Chave Pix:
 
 `17ef428e-49d7-405e-9e90-fce5b8ee3ddf`
 
