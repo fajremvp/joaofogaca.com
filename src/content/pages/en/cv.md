@@ -11,7 +11,7 @@
 
 Software Engineering student
 
-Ibirama, Santa Catarina, Brazil
+Florianópolis, Santa Catarina, Brazil
 
 [contact@joaofogaca.com](mailto:contact@joaofogaca.com) · [LinkedIn](https://linkedin.com/in/joaofogaça) · [GitHub](https://github.com/fajremvp)
 
