@@ -28,5 +28,4 @@ Também conhecido na internet como Fajre
 - [LinkedIn](https://linkedin.com/in/joaofogaça)
 - [YouTube](https://youtube.com/@fajremvp)
 - [Reddit](https://reddit.com/user/FajreMVP)
-- Nostr: npub1dykmduj9qepw44zcwqah0wvxftzvd0escfrqqrxjhawd8c8mzagqgxfysu
-
+- [Nostr](https://njump.me/npub1dykmduj9qepw44zcwqah0wvxftzvd0escfrqqrxjhawd8c8mzagqgxfysu)
