@@ -21,23 +21,25 @@ Florianópolis, Santa Catarina, Brasil
 
 **Consultor de Processos, Implantação e Integrações** — setembro de 2026 até o momento
 
-Atuo na estruturação dos processos de atendimento técnico e pós-venda de máquinas industriais, realizando levantamento de requisitos, mapeamento de fluxos atuais e propostos (AS-IS/TO-BE) e documentação de procedimentos, responsabilidades e regras de negócio.
+Atuo na estruturação dos processos de atendimento técnico e pós-venda de máquinas industriais, realizando levantamento de requisitos, mapeamento de processos AS-IS/TO-BE e documentação de procedimentos, responsabilidades e regras de negócio.
 
 Participei da avaliação e seleção de soluções tecnológicas, incluindo análise de fornecedores, propostas comerciais e requisitos técnicos, considerando a aderência às necessidades operacionais da empresa.
 
-Atuo como interlocutor técnico entre a Alca Máquinas e a TiFlux, apoiando a configuração, os testes e a implantação de uma plataforma de atendimento, com foco nos fluxos de serviço e no histórico de atendimentos por equipamento.
+Atuo como interlocutor técnico entre a Alca Máquinas e a TiFlux, apoiando a configuração, os testes, os treinamentos dos usuários e a implantação de uma plataforma de atendimento, com foco nos fluxos de serviço e no histórico de atendimentos por equipamento.
 
 Também atuo na análise e no planejamento de integrações entre sistemas e APIs, incluindo a WhatsApp Business Platform (Meta), avaliando requisitos técnicos, viabilidade, limitações e possibilidades de automação dos processos.
 
 ### Laboratório de Algoritmos e Inteligência Artificial (LAIA) — UDESC
 
-**Bolsista de Iniciação Científica** — setembro de 2026 até o momento
+**Bolsista de Iniciação Científica** — setembro a dezembro de 2026
 
-Bolsista de Iniciação Científica no projeto de pesquisa “Projeto Automático de Algoritmos”, com plano de trabalho em Análise de Redes Complexas.
+Atuei como bolsista de iniciação científica no projeto de pesquisa “Projeto Automático de Algoritmos”, com plano de trabalho em Análise de Redes Complexas.
 
-Atuo na modelagem e análise de redes de interação entre personagens de narrativas ficcionais, estruturando datasets e construindo grafos para análise computacional com Python, Pandas, NetworkX e Jupyter.
+Desenvolvi ferramentas em Python para processamento, validação e análise de um dataset de interações entre personagens de narrativas ficcionais. Construí redes de interação e realizei análises de propriedades estruturais, temporais e contextuais utilizando Pandas, NetworkX, Matplotlib e Jupyter.
 
-A pesquisa envolve ciência de redes, métricas de centralidade, detecção de comunidades, densidade, distribuição de graus e coesão. Atualmente também estudo redes de interação assinadas e teoria de balanço estrutural, além de metodologia experimental e produção científica.
+Implementei experimentos exploratórios de aprendizado de máquina para identificação de personagens a partir de características das redes, utilizando Random Forest, anonimização de dados, divisão entre treinamento e teste, validação cruzada e métricas de classificação.
+
+Também realizei revisão bibliográfica e estudos sobre redes assinadas e balanço estrutural, além de documentar procedimentos, resultados e limitações metodológicas.
 
 ### Honorato & Bini Advogados Associados
 

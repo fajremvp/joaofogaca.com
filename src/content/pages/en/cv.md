@@ -21,23 +21,25 @@ Florianópolis, Santa Catarina, Brazil
 
 **Process, Implementation and Integration Consultant** — September 2026 to Present
 
-I work on structuring technical support and after-sales service processes for industrial machinery, conducting requirements gathering, mapping current and proposed workflows (AS-IS/TO-BE), and documenting procedures, responsibilities, and business rules.
+I work on structuring technical support and after-sales service processes for industrial machinery, conducting requirements gathering, performing AS-IS/TO-BE process mapping, and documenting procedures, responsibilities, and business rules.
 
 I participated in the evaluation and selection of technology solutions, including vendor assessments, commercial proposals, and technical requirements, considering their alignment with the company's operational needs.
 
-I serve as the technical liaison between Alca Máquinas and TiFlux, supporting the configuration, testing, and implementation of a service management platform, focusing on service workflows and equipment-specific service histories.
+I serve as the technical liaison between Alca Máquinas and TiFlux, supporting the configuration, testing, user training, and implementation of a service management platform, focusing on service workflows and equipment-specific service histories.
 
 I also work on analyzing and planning integrations between systems and APIs, including the WhatsApp Business Platform (Meta), evaluating technical requirements, feasibility, limitations, and opportunities for process automation.
 
 ### Algorithms and Artificial Intelligence Laboratory (LAIA) — UDESC
 
-**Undergraduate Research Fellow** — September 2026 to Present
+**Undergraduate Research Fellow** — September to December 2026
 
-Undergraduate research scholarship recipient in the “Projeto Automático de Algoritmos” project, with a research plan focused on complex network analysis.
+I worked as an undergraduate research fellow on the “Projeto Automático de Algoritmos” project, with a research plan focused on complex network analysis.
 
-I model and analyze character-interaction networks from fictional narratives, organize datasets, and build graphs using Python, Pandas, NetworkX, and Jupyter.
+I developed Python tools for processing, validating, and analyzing a dataset of interactions between characters in fictional narratives. I constructed interaction networks and analyzed their structural, temporal, and contextual properties using Pandas, NetworkX, Matplotlib, and Jupyter.
 
-My research covers network science, centrality measures, community detection, signed networks, structural balance theory, and experimental methodology.
+I implemented exploratory machine learning experiments to identify characters based on network-derived features, using Random Forest, data anonymization, train/test splits, cross-validation, and classification metrics.
+
+I also conducted a literature review and studied signed networks and structural balance, while documenting procedures, results, and methodological limitations.
 
 ### Honorato & Bini Advogados Associados
 
