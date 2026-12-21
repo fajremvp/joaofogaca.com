@@ -261,6 +261,9 @@ joaofogaca.com/
 │   ├── keys/
 │   │   └── public.asc               # Certificado público OpenPGP
 │   ├── images/
+│   ├── favicon.ico
+│   ├── favicon.png
+│   ├── apple-touch-icon.png
 │   ├── _headers
 │   ├── _routes.json
 │   └── robots.txt
