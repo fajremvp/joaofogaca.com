@@ -475,6 +475,7 @@ body.consulting-page {
 .consulting-page .contact-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
   border-block: 1px solid #b4c6d5;
 }
 .consulting-page .contact-actions a {
@@ -505,18 +506,14 @@ body.consulting-page {
 }
 .consulting-page a.text-cta,
 .consulting-page a.text-cta:visited,
-.consulting-page .contact-actions .contact-primary,
-.consulting-page .contact-actions .contact-primary:visited { background: #0055d4; color: #fff; }
-.consulting-page .contact-actions .contact-secondary:hover,
-.consulting-page .contact-actions .contact-secondary:focus-visible { background: #fff; }
+.consulting-page .contact-actions a,
+.consulting-page .contact-actions a:visited { background: #0067ff; color: #fff; }
 .consulting-page a.text-cta:hover,
 .consulting-page a.text-cta:focus-visible,
-.consulting-page .contact-actions .contact-primary:hover,
-.consulting-page .contact-actions .contact-primary:focus-visible { background: #0048b7; }
+.consulting-page .contact-actions a:hover,
+.consulting-page .contact-actions a:focus-visible { background: #0055d4; }
 .consulting-page a.text-cta:focus-visible,
-.consulting-page .contact-actions a:focus-visible { position: relative; z-index: 1; outline-offset: -5px; }
-.consulting-page a.text-cta:focus-visible,
-.consulting-page .contact-actions .contact-primary:focus-visible { outline-color: #fff; }
+.consulting-page .contact-actions a:focus-visible { position: relative; z-index: 1; outline-offset: -5px; outline-color: #fff; }
 .consulting-page .contact-actions svg { width: 1.5rem; height: 1.5rem; flex: none; }
 @media (min-width: 48rem) {
   .consulting-page .closing-grid {
