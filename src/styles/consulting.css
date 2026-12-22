@@ -403,7 +403,7 @@ body.consulting-page {
 .consulting-page .service-icon { display: block; width: 1.4rem; height: 1.4rem; flex: none; color: #0067ff; }
 .consulting-page .service-list p { color: #425469; margin: 0; }
 
-.consulting-page .process > h2 { margin-bottom: .75rem; }
+.consulting-page .process-heading > h2 { margin-bottom: .75rem; }
 .consulting-page .process-steps { list-style: none; margin: 0 0 0 1.35rem; padding: 0; border-left: 2px solid #b4c6d5; }
 .consulting-page .process-steps li { position: relative; padding: 0 0 3.2rem 3.1rem; }
 .consulting-page .process-steps li:last-child { padding-bottom: 0; }
@@ -747,4 +747,160 @@ body.consulting-page {
 @keyframes consulting-services-from-left {
   from { transform: translateX(-100%); }
   to { transform: translateX(0); }
+}
+
+/* Keep the services and method in the same viewport during their handoff.
+   The three method steps are then revealed on a single scroll timeline. */
+@media screen and (min-width: 64rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
+    body.consulting-page {
+      --process-handoff: 32svh;
+      --process-overlap: calc(var(--services-stage-height) + var(--process-handoff));
+    }
+    .consulting-page .services-story {
+      /* Keep the last cards in place for the handoff; preserve their timing. */
+      min-height: calc(340svh + var(--process-handoff));
+      view-timeline-inset: calc(var(--header-offset) + 1px) calc(-1 * var(--process-handoff));
+    }
+    .consulting-page #process {
+      position: relative;
+      z-index: 4;
+      margin-top: calc(-1 * var(--process-overlap));
+      padding-block: 0;
+      scroll-margin-top: calc(var(--header-offset) + 1px - var(--process-handoff));
+    }
+    .consulting-page .process-story {
+      min-height: 235svh;
+      view-timeline-name: --process-story;
+      view-timeline-axis: block;
+      view-timeline-inset: calc(var(--header-offset) + 1px) 0px;
+    }
+    .consulting-page .process-stage {
+      position: sticky;
+      top: calc(var(--header-offset) + 1px);
+      min-height: var(--services-stage-height);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 2rem;
+      background: #fff;
+      animation: consulting-services-crossfade 1ms linear both;
+      animation-timeline: --process-story;
+      animation-range: contain 0px contain var(--process-handoff);
+    }
+    .consulting-page .process-content {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 1.5rem;
+    }
+    .consulting-page .process-heading {
+      text-align: center;
+      animation: consulting-process-heading-reveal 1ms ease-out both;
+      animation-timeline: --process-story;
+      animation-range: contain calc(var(--process-handoff) * .35) contain var(--process-handoff);
+    }
+    .consulting-page .process-heading h2 {
+      font-family: "Inter", sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
+      margin: 0 auto 1.2rem;
+    }
+    .consulting-page .process-heading .principle {
+      max-width: 55ch;
+      margin: 0 auto;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+    }
+
+    .consulting-page .process-stage .process-steps {
+      position: relative;
+      align-self: center;
+      border-left-color: transparent;
+      margin-bottom: 0;
+    }
+    .consulting-page .process-stage .process-steps::before {
+      /* Each connecting segment now has its own scroll range. */
+      content: none;
+      animation: none;
+    }
+    .consulting-page .process-stage .process-steps li {
+      --step-start: 30%;
+      --step-end: 43%;
+      padding-bottom: 2.5rem;
+    }
+    .consulting-page .process-stage .process-steps li:nth-child(2) {
+      --step-start: 49%;
+      --step-end: 62%;
+    }
+    .consulting-page .process-stage .process-steps li:nth-child(3) {
+      --step-start: 68%;
+      --step-end: 81%;
+      padding-bottom: 0;
+    }
+    .consulting-page .process-stage .process-steps li h3,
+    .consulting-page .process-stage .process-steps li p {
+      animation: consulting-process-step-reveal 1ms ease-out both;
+      animation-timeline: --process-story;
+      animation-range: contain var(--step-start) contain var(--step-end);
+    }
+    .consulting-page .process-stage .step-marker {
+      z-index: 1;
+      border-color: #0067ff;
+      color: #0055d4;
+      animation: consulting-process-marker-reveal 1ms ease-out both;
+      animation-timeline: --process-story;
+      animation-range: contain var(--step-start) contain var(--step-end);
+    }
+    .consulting-page .process-stage .process-steps li:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: 1.25rem;
+      left: -2px;
+      height: 100%;
+      width: 2px;
+      background: #0067ff;
+      transform: scaleY(0);
+      transform-origin: top;
+      pointer-events: none;
+      animation: consulting-process-progress 1ms linear both;
+      animation-timeline: --process-story;
+      animation-range: contain 40% contain 53%;
+    }
+    .consulting-page .process-stage .process-steps li:nth-child(2)::before {
+      animation-range: contain 59% contain 72%;
+    }
+    /* Give readers a moment with the complete method before normal scrolling. */
+
+    @supports (timeline-scope: --process-story) and (animation-timeline: --process-story) and (view-timeline-inset: 50% 49%) {
+      .consulting-page {
+        timeline-scope: --intro, --problems, --services, --process, --about, --contact, --process-story;
+      }
+      .consulting-page .services-stage {
+        animation: consulting-services-crossfade 1ms linear both, consulting-services-exit-blur 1ms linear both;
+        animation-timeline: --services-story, --process-story;
+        animation-range: contain 0px contain var(--services-handoff), contain 0px contain var(--process-handoff);
+      }
+      .consulting-page .section-nav a[href="#services"] {
+        animation-range: cover calc(55vh - var(--header-offset) - 1px)
+          cover calc(100% - var(--process-overlap) + 55vh - var(--header-offset) - 1px), 99% 100%;
+      }
+      .consulting-page .section-nav a[href="#process"] {
+        animation-range: cover calc(55vh - var(--header-offset) - 1px) cover 100%, 99% 100%;
+      }
+    }
+  }
+}
+
+@keyframes consulting-services-exit-blur {
+  from { filter: blur(0); }
+  to { filter: blur(7px); }
+}
+@keyframes consulting-process-heading-reveal {
+  from { opacity: 0; filter: blur(5px); transform: translateY(.5rem); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes consulting-process-step-reveal {
+  from { opacity: 0; filter: blur(3px); transform: translateX(.8rem); }
+  to { opacity: 1; filter: blur(0); transform: translateX(0); }
+}
+@keyframes consulting-process-marker-reveal {
+  from { opacity: 0; transform: scale(.78); }
+  to { opacity: 1; transform: scale(1); }
 }
