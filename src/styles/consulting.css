@@ -749,12 +749,30 @@ body.consulting-page {
   to { transform: translateX(0); }
 }
 
-/* Keep the services and method in the same viewport during their handoff.
-   The three method steps are then revealed on a single scroll timeline. */
+/* On large viewports, give each section at least one complete screen
+   below the sticky header. Content can still grow when it needs more room. */
+@media screen and (min-width: 64rem) and (min-height: 50rem) {
+  .consulting-page {
+    --section-screen: calc(100svh - var(--header-offset) - 1px);
+  }
+  .consulting-page :is(#problems, #services, #process, #about, #contato) {
+    min-height: var(--section-screen);
+  }
+  .consulting-page #about,
+  .consulting-page #contato {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    scroll-margin-top: calc(var(--header-offset) + 1px);
+  }
+}
+
+/* The method slides down over the final services frame like a curtain.
+   Both stages stay pinned during the transition; only the curtain moves. */
 @media screen and (min-width: 64rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
   @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
     body.consulting-page {
-      --process-handoff: 32svh;
+      --process-handoff: 38svh;
       --process-overlap: calc(var(--services-stage-height) + var(--process-handoff));
     }
     .consulting-page .services-story {
@@ -781,9 +799,15 @@ body.consulting-page {
       min-height: var(--services-stage-height);
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      overflow: clip;
+      background: transparent;
+    }
+    .consulting-page .process-curtain {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
       padding-block: 2rem;
       background: #fff;
-      animation: consulting-services-crossfade 1ms linear both;
+      animation: consulting-process-curtain 1ms ease-in-out both;
       animation-timeline: --process-story;
       animation-range: contain 0px contain var(--process-handoff);
     }
@@ -794,9 +818,6 @@ body.consulting-page {
     }
     .consulting-page .process-heading {
       text-align: center;
-      animation: consulting-process-heading-reveal 1ms ease-out both;
-      animation-timeline: --process-story;
-      animation-range: contain calc(var(--process-handoff) * .35) contain var(--process-handoff);
     }
     .consulting-page .process-heading h2 {
       font-family: "Inter", sans-serif;
@@ -869,14 +890,6 @@ body.consulting-page {
     /* Give readers a moment with the complete method before normal scrolling. */
 
     @supports (timeline-scope: --process-story) and (animation-timeline: --process-story) and (view-timeline-inset: 50% 49%) {
-      .consulting-page {
-        timeline-scope: --intro, --problems, --services, --process, --about, --contact, --process-story;
-      }
-      .consulting-page .services-stage {
-        animation: consulting-services-crossfade 1ms linear both, consulting-services-exit-blur 1ms linear both;
-        animation-timeline: --services-story, --process-story;
-        animation-range: contain 0px contain var(--services-handoff), contain 0px contain var(--process-handoff);
-      }
       .consulting-page .section-nav a[href="#services"] {
         animation-range: cover calc(55vh - var(--header-offset) - 1px)
           cover calc(100% - var(--process-overlap) + 55vh - var(--header-offset) - 1px), 99% 100%;
@@ -888,13 +901,9 @@ body.consulting-page {
   }
 }
 
-@keyframes consulting-services-exit-blur {
-  from { filter: blur(0); }
-  to { filter: blur(7px); }
-}
-@keyframes consulting-process-heading-reveal {
-  from { opacity: 0; filter: blur(5px); transform: translateY(.5rem); }
-  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+@keyframes consulting-process-curtain {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
 }
 @keyframes consulting-process-step-reveal {
   from { opacity: 0; filter: blur(3px); transform: translateX(.8rem); }

@@ -293,24 +293,26 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="process-story">
         <div class="process-stage">
-          <div class="wrap process-content">
-            <div class="process-heading">
-              <h2 id="process-title">{t.processTitle}</h2>
-              <p class="principle">{t.principle.before}<strong class="accent">{t.principle.emphasis}</strong>{t.principle.after}</p>
+          <div class="process-curtain">
+            <div class="wrap process-content">
+              <div class="process-heading">
+                <h2 id="process-title">{t.processTitle}</h2>
+                <p class="principle">{t.principle.before}<strong class="accent">{t.principle.emphasis}</strong>{t.principle.after}</p>
+              </div>
+              <ol class="process-steps">
+                {t.steps.map((step) => (
+                  <li>
+                    <span class="step-marker" aria-hidden="true">
+                      {step.icon === 'search' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg>}
+                      {step.icon === 'compass' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>}
+                      {step.icon === 'check' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>}
+                    </span>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol class="process-steps">
-              {t.steps.map((step) => (
-                <li>
-                  <span class="step-marker" aria-hidden="true">
-                    {step.icon === 'search' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg>}
-                    {step.icon === 'compass' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>}
-                    {step.icon === 'check' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>}
-                  </span>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </div>
       </div>
