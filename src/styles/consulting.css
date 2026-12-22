@@ -26,13 +26,13 @@ body.consulting-page {
 
 .consulting-page *, .consulting-page *::before, .consulting-page *::after { box-sizing: inherit; }
 .consulting-page a, .consulting-page a:visited { color: inherit; }
-.consulting-page a:focus-visible { outline: 3px solid #1a5cac; outline-offset: 4px; }
+.consulting-page a:focus-visible { outline: 3px solid #0067ff; outline-offset: 4px; }
 .consulting-page .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
 .consulting-page .narrow { max-width: 68rem; }
 .consulting-page h1, .consulting-page h2, .consulting-page h3 { line-height: 1.2; letter-spacing: -.035em; }
 .consulting-page h2 { font-size: clamp(1.75rem, 3.5vw, 2.65rem); margin: 0 0 1.2rem; }
 .consulting-page h3 { font-size: 1.08rem; margin: 0; letter-spacing: -.01em; }
-.consulting-page .accent { color: #1a5cac; font-weight: 800; }
+.consulting-page .accent { color: #0067ff; font-weight: 800; }
 .consulting-page p { margin: 0 0 1.25rem; }
 .consulting-page .skip-link { position: fixed; top: -10rem; left: 1rem; padding: .6rem 1rem; z-index: 10; background: #fff; }
 .consulting-page .skip-link:focus { top: 1rem; }
@@ -84,7 +84,7 @@ body.consulting-page {
     position: absolute;
     inset: auto 0 -1px;
     height: 3px;
-    background: #1a5cac;
+    background: #0067ff;
     transform: scaleX(0);
     transform-origin: left;
     pointer-events: none;
@@ -128,9 +128,9 @@ body.consulting-page {
 }
 @keyframes consulting-current {
   from, to {
-    color: #174b82;
-    background-color: #edf4fa;
-    border-bottom-color: #1a5cac;
+    color: #0055d4;
+    background-color: #eaf2ff;
+    border-bottom-color: #0067ff;
   }
 }
 
@@ -214,7 +214,7 @@ body.consulting-page {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.consulting-page .profession { font-size: 1.25rem; color: #1a5cac; font-weight: 700; margin-bottom: .65rem; }
+.consulting-page .profession { font-size: 1.25rem; color: #0067ff; font-weight: 700; margin-bottom: .65rem; }
 .consulting-page .hero h1 { font-family: "Inter", sans-serif; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(2.25rem, 4.1vw, 3.85rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; margin: 0 0 1.5rem; }
 .consulting-page .hero-intro { max-width: 100%; font-size: clamp(1.1rem, 2vw, 1.35rem); color: #394b5c; }
 .consulting-page a.text-cta,
@@ -224,13 +224,13 @@ body.consulting-page {
   margin-top: 1rem;
   padding: .875rem 1.5rem;
   border-radius: .375rem;
-  background: #1a5cac;
+  background: #0067ff;
   color: #fff;
   font-weight: 650;
   text-decoration: none;
   text-align: center;
 }
-.consulting-page a.text-cta:hover { background: #154b8e; }
+.consulting-page a.text-cta:hover { background: #0055d4; }
 
 .consulting-page .section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 0; }
 .consulting-page .section-heading { max-width: 100%; margin-bottom: 3rem; }
@@ -249,7 +249,7 @@ body.consulting-page {
 .consulting-page .service-list li:first-child { border-top: 0; }
 .consulting-page .service-list h3 { display: flex; align-items: flex-start; gap: .65rem; }
 .consulting-page .service-list h3 span { min-width: 0; overflow-wrap: anywhere; }
-.consulting-page .service-icon { display: block; width: 1.4rem; height: 1.4rem; flex: none; color: #1a5cac; }
+.consulting-page .service-icon { display: block; width: 1.4rem; height: 1.4rem; flex: none; color: #0067ff; }
 .consulting-page .service-list p { color: #425469; margin: 0; }
 
 .consulting-page .process > h2 { margin-bottom: .75rem; }
@@ -274,7 +274,7 @@ body.consulting-page {
       position: absolute;
       inset: 0 auto 0 -2px;
       width: 2px;
-      background: #1a5cac;
+      background: #0067ff;
       pointer-events: none;
       transform: scaleY(0);
       transform-origin: top;
