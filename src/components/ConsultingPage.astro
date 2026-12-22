@@ -206,43 +206,45 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   </header>
 
   <main id="content">
-    <section class="hero wrap" id="intro" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="profession">{t.eyebrow}</p>
-        <h1 id="hero-title">{t.hero.before}<strong class="accent">{t.hero.emphasis}</strong>{t.hero.after}</h1>
-        <p class="hero-intro">{t.intro}</p>
-        <a class="text-cta" href="#contato">{t.heroLink}<span aria-hidden="true"> →</span></a>
-      </div>
-      <img
-        class="hero-portrait"
-        src="/images/consulting-portrait.webp"
-        alt=""
-        width="1330"
-        height="1182"
-        fetchpriority="high"
-      />
-    </section>
+    <div class="consulting-opening">
+      <section class="hero wrap" id="intro" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="profession">{t.eyebrow}</p>
+          <h1 id="hero-title">{t.hero.before}<strong class="accent">{t.hero.emphasis}</strong>{t.hero.after}</h1>
+          <p class="hero-intro">{t.intro}</p>
+          <a class="text-cta" href="#contato">{t.heroLink}<span aria-hidden="true"> →</span></a>
+        </div>
+        <img
+          class="hero-portrait"
+          src="/images/consulting-portrait.webp"
+          alt=""
+          width="1330"
+          height="1182"
+          fetchpriority="high"
+        />
+      </section>
 
-    <section class="section wrap" id="problems" aria-labelledby="problems-title">
-      <div class="problem-story">
-        <div class="problem-stage">
-          <div class="problem-groups">
-            {t.problems.map((group) => (
-              <div class="problem-group">
-                <h3>{group.title}</h3>
-                <ul role="list">
-                  {group.items.map((item) => <li><q>{item}</q></li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div class="problem-conclusion">
-            <h2 id="problems-title">{t.problemsTitle}</h2>
-            <p>{t.problemsIntro}</p>
+      <section class="section wrap" id="problems" aria-labelledby="problems-title">
+        <div class="problem-story">
+          <div class="problem-stage">
+            <div class="problem-groups">
+              {t.problems.map((group) => (
+                <div class="problem-group">
+                  <h3>{group.title}</h3>
+                  <ul role="list">
+                    {group.items.map((item) => <li><q>{item}</q></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div class="problem-conclusion">
+              <h2 id="problems-title">{t.problemsTitle}</h2>
+              <p>{t.problemsIntro}</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="section section-soft" id="services" aria-labelledby="help-title">
       <div class="wrap">

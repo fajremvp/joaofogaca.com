@@ -75,7 +75,7 @@ body.consulting-page {
   text-align: center;
 }
 .consulting-page .section-nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.consulting-page #content, .consulting-page main > section { scroll-margin-top: calc(var(--header-offset) + .75rem); }
+.consulting-page #content, .consulting-page main > section, .consulting-page .consulting-opening > section { scroll-margin-top: calc(var(--header-offset) + .75rem); }
 
 /* Progress and section highlighting are progressive enhancements, without JS. */
 @supports (animation-timeline: scroll(root block)) {
@@ -99,7 +99,7 @@ body.consulting-page {
     timeline-scope: --intro, --problems, --services, --process, --about, --contact;
   }
   /* A narrow visibility band avoids highlighting two sections at once. */
-  .consulting-page main > section {
+  .consulting-page main > section, .consulting-page .consulting-opening > section {
     view-timeline-axis: block;
     view-timeline-inset: max(55%, calc(var(--header-offset) + 1rem)) calc(100% - max(55%, calc(var(--header-offset) + 1rem)) - 1px);
   }
@@ -159,8 +159,8 @@ body.consulting-page {
 @media (max-height: 26rem) {
   /* On very short viewports, preserve usable reading and keyboard space. */
   .consulting-page .consulting-header { position: relative; }
-  .consulting-page #content, .consulting-page main > section { scroll-margin-top: 1rem; }
-  .consulting-page main > section { view-timeline-inset: 55% calc(45% - 1px); }
+  .consulting-page #content, .consulting-page main > section, .consulting-page .consulting-opening > section { scroll-margin-top: 1rem; }
+  .consulting-page main > section, .consulting-page .consulting-opening > section { view-timeline-inset: 55% calc(45% - 1px); }
 }
 
 .consulting-page .site-name { font-size: 1.13rem; font-weight: 700; text-decoration: none; letter-spacing: -.02em; }
@@ -608,4 +608,53 @@ body.consulting-page {
 @keyframes consulting-service-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+/* Opening and challenges share one stage on sufficiently large screens.
+   The wheel advances the crossfade, not the vertical position of either layer. */
+@media screen and (min-width: 64rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) {
+    .consulting-page .consulting-opening {
+      --opening-transition: 38svh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      isolation: isolate;
+    }
+    .consulting-page .consulting-opening > section { grid-area: 1 / 1; }
+
+    .consulting-page .consulting-opening > #intro {
+      position: sticky;
+      top: calc(var(--header-offset) + 1px);
+      align-self: start;
+      z-index: 2;
+      animation: consulting-opening-crossfade 1ms linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--opening-transition);
+    }
+    .consulting-page .consulting-opening > #problems {
+      /* The challenges anchor jumps past the opening instead of to its start. */
+      scroll-margin-top: calc(var(--header-offset) + 1px - var(--opening-transition));
+    }
+    .consulting-page .consulting-opening .problem-story {
+      /* Reserve the handoff distance without shortening the existing mural. */
+      min-height: calc(420svh + var(--opening-transition));
+      view-timeline-inset: calc(var(--header-offset) + 1px - var(--opening-transition)) 0px;
+    }
+
+    /* Both sections occupy one grid area; highlight the menu in scroll order. */
+    @supports (timeline-scope: --intro) and (animation-timeline: --problems) and (view-timeline-inset: 50% 49%) {
+      .consulting-page .section-nav a[href="#intro"] {
+        animation-timeline: scroll(root block), scroll(root block);
+        animation-range: 0px 38svh, 99% 100%;
+      }
+      .consulting-page .section-nav a[href="#problems"] {
+        animation-range: cover calc(38svh + 55vh - var(--header-offset) - 1px) cover 100%, 99% 100%;
+      }
+    }
+  }
+}
+
+@keyframes consulting-opening-crossfade {
+  0% { opacity: 1; filter: blur(0); visibility: visible; }
+  100% { opacity: 0; filter: blur(6px); visibility: hidden; }
 }
