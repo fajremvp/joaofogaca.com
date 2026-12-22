@@ -499,3 +499,113 @@ body.consulting-page {
 @media (max-height: 26rem) {
   .consulting-page .hero { min-height: 0; }
 }
+
+/* Services: static and fully readable by default. */
+.consulting-page .service-marquee-rows {
+  width: min(100% - 3rem, 68rem);
+  margin-inline: auto;
+  display: grid;
+  gap: 1rem;
+}
+.consulting-page .service-marquee-viewport { min-width: 0; }
+.consulting-page .service-marquee-viewport:focus-visible {
+  outline: 3px solid #0055d4;
+  outline-offset: -3px;
+}
+.consulting-page .service-marquee .service-marquee-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+.consulting-page .service-marquee .service-marquee-copy { display: none; }
+.consulting-page .service-marquee .service-list li {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid #d7e0e6;
+  border-radius: .6rem;
+  background: #fff;
+  overflow-wrap: anywhere;
+  /* Also override the optional earlier service reveal effect. */
+  animation: none;
+}
+.consulting-page .service-marquee .service-list h3 {
+  display: grid;
+  justify-items: start;
+  gap: .75rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+.consulting-page .service-marquee .service-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  animation: none;
+}
+
+/* On touch-sized screens, allow manual swiping rather than autoplay. */
+@media screen and (max-width: 62rem) and (prefers-reduced-motion: no-preference) {
+  .consulting-page .service-marquee-rows { width: 100%; }
+  .consulting-page .service-marquee-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1.15rem;
+    padding-block-end: .5rem;
+  }
+  .consulting-page .service-marquee .service-marquee-list {
+    display: flex;
+    width: max-content;
+    padding-inline: 1.15rem;
+  }
+  .consulting-page .service-marquee .service-list li {
+    flex: 0 0 min(80vw, 20rem);
+    width: min(80vw, 20rem);
+    scroll-snap-align: start;
+  }
+}
+
+/* Two seamless tracks, moving in opposite directions. */
+@media screen and (width > 62rem) and (prefers-reduced-motion: no-preference) {
+  @supports (overflow: clip) {
+    .consulting-page .service-marquee .service-marquee-rows {
+      width: 100%;
+    }
+    .consulting-page .service-marquee .service-marquee-viewport {
+      overflow: hidden;
+      overflow: clip;
+      /* Let the cards fade into the section at the outer edges only. */
+      mask-image: linear-gradient(to right, transparent, #000 min(5vw, 5rem), #000 calc(100% - min(5vw, 5rem)), transparent);
+    }
+    .consulting-page .service-marquee .service-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: consulting-service-marquee 64s linear infinite;
+    }
+    .consulting-page .service-marquee .service-marquee-viewport:nth-child(2) .service-marquee-track {
+      animation-duration: 54s;
+      animation-direction: reverse;
+    }
+    .consulting-page .service-marquee .service-marquee-list {
+      display: flex;
+      flex: none;
+      width: max-content;
+      padding-inline-end: 1rem;
+    }
+    .consulting-page .service-marquee .service-list li {
+      /* Even the shorter five-card row spans at least one full viewport. */
+      flex: 0 0 max(18rem, calc(100vw / 5 - 1rem));
+      width: max(18rem, calc(100vw / 5 - 1rem));
+    }
+    .consulting-page .service-marquee .service-marquee-viewport:hover .service-marquee-track,
+    .consulting-page .service-marquee .service-marquee-viewport:focus-within .service-marquee-track {
+      animation-play-state: paused;
+    }
+  }
+}
+
+@keyframes consulting-service-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
