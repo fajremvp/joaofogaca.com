@@ -132,6 +132,19 @@ body.consulting-page {
   }
 }
 
+@keyframes consulting-intro-current {
+  from {
+    color: #0055d4;
+    background-color: #eaf2ff;
+    border-bottom-color: #0067ff;
+  }
+  to {
+    color: inherit;
+    background-color: transparent;
+    border-bottom-color: transparent;
+  }
+}
+
 @keyframes consulting-nav-inactive {
   from, to {
     color: inherit;
@@ -672,8 +685,11 @@ body.consulting-page {
     /* Both sections occupy one grid area; highlight the menu in scroll order. */
     @supports (timeline-scope: --intro) and (animation-timeline: --problems) and (view-timeline-inset: 50% 49%) {
       .consulting-page .section-nav a[href="#intro"] {
-        animation-timeline: scroll(root block), scroll(root block);
-        animation-range: 0px 38svh, 99% 100%;
+        /* The hero overlaps the challenges; explicitly clear its highlight
+           at the handoff instead of relying on animation fill outside the range. */
+        animation: consulting-intro-current 1ms steps(1, end) both;
+        animation-timeline: scroll(root block);
+        animation-range: 0px 38svh;
       }
       .consulting-page .section-nav a[href="#problems"] {
         animation-range: cover calc(38svh + 55vh - var(--header-offset) - 1px) cover 100%, 99% 100%;
