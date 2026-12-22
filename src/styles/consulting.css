@@ -219,7 +219,7 @@ body.consulting-page {
 .consulting-page .service-list li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.25rem 2rem; padding: 1.35rem 0; border-top: 1px solid #d7e0e6; }
 .consulting-page .service-list p { color: #425469; margin: 0; }
 
-.consulting-page .process > h2 { margin-bottom: 3rem; }
+.consulting-page .process > h2 { margin-bottom: .75rem; }
 .consulting-page .process-steps { list-style: none; margin: 0 0 0 1.35rem; padding: 0; border-left: 2px solid #b4c6d5; }
 .consulting-page .process-steps li { position: relative; padding: 0 0 3.2rem 3.1rem; }
 .consulting-page .process-steps li:last-child { padding-bottom: 0; }
@@ -256,7 +256,7 @@ body.consulting-page {
   to { transform: scaleY(1); }
 }
 
-.consulting-page .principle { max-width: 100%; font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 650; line-height: 1.4; margin: 4.7rem 0 0; }
+.consulting-page .principle { max-width: 100%; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 400; line-height: 1.5; margin: 0 0 3rem; }
 
 .consulting-page .about-links { margin-top: 1.5rem; }
 .consulting-page .contact { padding-bottom: 3rem; }

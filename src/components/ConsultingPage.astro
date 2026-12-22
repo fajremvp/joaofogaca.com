@@ -23,7 +23,7 @@ const content = {
     nav: 'Navegação principal',
     language: 'Selecionar idioma',
     eyebrow: 'Consultor de Processos e Tecnologia',
-    hero: { before: 'A solução começa pela ', emphasis: 'compreensão do problema', after: '.' },
+    hero: { before: 'Tecnologia é o meio. ', emphasis: 'Resolver o problema é o objetivo', after: '.' },
     intro: 'Antes de escolher uma ferramenta ou iniciar um projeto, procuro entender o que acontece na empresa, onde estão as dificuldades e o que realmente precisa mudar.',
     heroLink: 'Conversar sobre meu negócio',
     problemsTitle: 'Alguma destas situações parece familiar?',
@@ -60,12 +60,12 @@ const content = {
       { name: 'Implementação e treinamento', detail: 'Apoio na configuração, nos testes, na documentação e na orientação de quem vai utilizar a solução.' },
     ],
     processTitle: 'Como trabalho',
+    principle: { before: 'A solução começa pela ', emphasis: 'compreensão do problema', after: '.' },
     steps: [
       { icon: 'search', title: 'O que acontece hoje?', text: 'Converso com as pessoas envolvidas e procuro entender as atividades, os sistemas e os pontos de dificuldade.' },
       { icon: 'compass', title: 'O que precisa mudar?', text: 'Organizo os requisitos, identifico alternativas e considero custos, limitações e prioridades.' },
       { icon: 'check', title: 'O que vale colocar em prática?', text: 'Quando faz sentido avançar, posso apoiar a implementação, os testes e a documentação dentro do escopo combinado.' },
     ],
-    principle: '"Tecnologia é o meio. Resolver o problema é o objetivo."',
     aboutTitle: 'Quem sou eu',
     about: 'Sou João Fogaça, estudante de Engenharia de Software na UDESC. Trabalho com processos, implantação de sistemas e integrações, apoiando a organização do atendimento e do pós-venda em uma empresa de máquinas industriais. Também tenho experiência com automação em Python, análise de dados e projetos de tecnologia. Procuro conectar o entendimento do negócio às possibilidades técnicas, sem pressupor que toda dificuldade precisa de um software novo.',
     aboutLinks: 'Veja minha trajetória no',
@@ -85,7 +85,7 @@ const content = {
     nav: 'Main navigation',
     language: 'Choose language',
     eyebrow: 'Business Process & Technology Consultant',
-    hero: { before: 'Good solutions begin with ', emphasis: 'understanding the problem', after: '.' },
+    hero: { before: 'Technology is a means to an end. ', emphasis: 'Solving the problem is what matters', after: '.' },
     intro: 'Before recommending software or starting a project, I take time to understand how the business operates, where things get difficult, and what actually needs to change.',
     heroLink: 'Let’s talk about your business',
     problemsTitle: 'Does any of this sound familiar?',
@@ -122,12 +122,12 @@ const content = {
       { name: 'Implementation and training', detail: 'Helping with setup, testing, documentation and guidance for the people using the tools.' },
     ],
     processTitle: 'How I work',
+    principle: { before: 'Good solutions begin with ', emphasis: 'understanding the problem', after: '.' },
     steps: [
       { icon: 'search', title: 'What is happening today?', text: 'I speak with the people involved and get to know the workflows, systems and recurring difficulties.' },
       { icon: 'compass', title: 'What needs to change?', text: 'I clarify requirements, explore alternatives and weigh costs, constraints and priorities.' },
       { icon: 'check', title: 'What is worth putting into practice?', text: 'When moving forward makes sense, I can help with implementation, testing and documentation within an agreed scope.' },
     ],
-    principle: 'Technology is a means to an end. Solving the problem is what matters.',
     aboutTitle: 'About me',
     about: 'I’m João Fogaça, a Software Engineering student at UDESC. My work includes business process mapping, system implementation and integrations, supporting customer service and after-sales operations at an industrial machinery company. I also have experience with Python automation, data analysis and technical projects. I’m interested in connecting business needs with practical technology choices, rather than assuming every problem calls for new software.',
     aboutLinks: 'More about my background in my',
@@ -231,6 +231,7 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
     <section class="section wrap process" id="process" aria-labelledby="process-title">
       <h2 id="process-title">{t.processTitle}</h2>
+      <p class="principle">{t.principle.before}<strong class="accent">{t.principle.emphasis}</strong>{t.principle.after}</p>
       <ol class="process-steps">
         {t.steps.map((step) => (
           <li>
@@ -244,7 +245,6 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
           </li>
         ))}
       </ol>
-      <p class="principle">{t.principle}</p>
     </section>
 
     <section class="section section-soft" id="about" aria-labelledby="about-title">
