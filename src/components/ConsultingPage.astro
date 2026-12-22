@@ -78,6 +78,7 @@ const content = {
     linkedinLabel: 'LinkedIn',
     contactTitle: { before: 'Uma conversa inicial, ', emphasis: 'sem custo', after: '' },
     contactIntro: 'Ofereço uma análise inicial gratuita, presencial ou online, para entender as necessidades da sua empresa, identificar oportunidades de melhoria e avaliar como posso contribuir.',
+    contactReassurance: 'Sem compromisso e sem pressão. Se eu não puder ajudar ou perceber que outra pessoa seria mais indicada, vou dizer isso com sinceridade.',
     whatsapp: 'Conversar pelo WhatsApp',
     email: 'Enviar um e-mail',
     whatsappMessage: 'Olá, João! Gostaria de conversar sobre uma análise inicial para minha empresa.',
@@ -143,6 +144,7 @@ const content = {
     linkedinLabel: 'LinkedIn',
     contactTitle: { before: 'Start with a ', emphasis: 'free', after: ' conversation' },
     contactIntro: 'I offer a free initial assessment, online or in person, to understand your business needs, identify potential improvements and see where I could contribute.',
+    contactReassurance: "No obligation, no pressure. If I can't help or believe someone else would be better suited to your needs, I'll be honest with you.",
     whatsapp: 'Message me on WhatsApp',
     email: 'Send me an email',
     whatsappMessage: 'Hi João! I would like to discuss a free initial assessment for my business.',
@@ -288,6 +290,7 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       <div class="narrow">
         <h2 id="contact-title">{t.contactTitle.before}<strong class="accent">{t.contactTitle.emphasis}</strong>{t.contactTitle.after}</h2>
         <p>{t.contactIntro}</p>
+        <p>{t.contactReassurance}</p>
         <div class="contact-actions">
           {pt && (
             <a class="contact-primary" href={whatsappHref}>

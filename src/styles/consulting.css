@@ -286,7 +286,7 @@ body.consulting-page {
 .consulting-page .about-links { margin-top: 1.5rem; }
 .consulting-page .contact { padding-bottom: 3rem; }
 .consulting-page .contact > .narrow { max-width: 100%; }
-.consulting-page .contact > .narrow > p:first-of-type { font-size: 1.15rem; color: #425469; }
+.consulting-page .contact > .narrow > p { font-size: 1.15rem; color: #425469; }
 .consulting-page .contact-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin: 2rem 0 0; }
 .consulting-page .contact-actions a { display: inline-flex; justify-content: center; align-items: center; gap: .65rem; min-height: 3.35rem; padding: .85rem 1.3rem; border: 1px solid #213a50; border-radius: .4rem; font-weight: 650; text-decoration: none; }
 .consulting-page .contact-actions .contact-primary { background: #213a50; color: #fff; }
