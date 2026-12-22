@@ -182,6 +182,7 @@ body.consulting-page {
   display: grid;
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   grid-template-areas: "portrait copy";
+  min-height: calc(100svh - var(--header-offset) - 1px);
   align-items: center;
 }
 .consulting-page .hero-copy {
@@ -235,13 +236,163 @@ body.consulting-page {
 .consulting-page .section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 0; }
 .consulting-page .section-heading { max-width: 100%; margin-bottom: 3rem; }
 .consulting-page .section-heading p { color: #435466; font-size: 1.08rem; }
-.consulting-page .problem-group { padding: 1.25rem 0 1.5rem; border-top: 1px solid #dfe5ea; }
-.consulting-page .problem-group:first-child { border-top: 0; }
-.consulting-page .problem-group:last-child { padding-bottom: 0; }
+/* Readable mural by default, including reduced-motion and older browsers. */
+.consulting-page .problem-groups { display: grid; gap: 2.5rem; }
 .consulting-page .problem-group h3 { color: #526578; margin: 0 0 1rem; }
-.consulting-page .problem-group ul { list-style: none; margin: 0; padding: 0; }
-.consulting-page .problem-group li { font-size: clamp(1.06rem, 2.2vw, 1.27rem); padding: .4rem 0; }
-.consulting-page .problem-group li::before { content: '—'; color: #627386; margin-right: .65rem; }
+.consulting-page .problem-group ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.consulting-page .problem-group li {
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(1.15rem, 2.4vw, 2rem);
+  border: 1px solid #dfe5ea;
+  border-radius: .6rem;
+  background: #f4f6f8;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(1.08rem, 2vw, 1.45rem);
+  font-weight: 550;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.consulting-page .problem-group li:nth-child(2) {
+  color: #fff;
+  background: #0055d4;
+  border-color: #0055d4;
+}
+.consulting-page .problem-group li:nth-child(3) {
+  color: #fff;
+  background: #182331;
+  border-color: #182331;
+}
+.consulting-page .problem-conclusion {
+  text-align: center;
+  padding-block: 3rem 0;
+}
+.consulting-page .problem-conclusion h2 {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.75rem);
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.consulting-page .problem-conclusion p {
+  color: #435466;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  max-width: 55ch;
+  margin: 0 auto;
+}
+
+@media (max-width: 42rem) {
+  .consulting-page .problem-group ul { grid-template-columns: 1fr; }
+}
+
+/* Scroll-driven sequence: three waves of four phrases, then the conclusion.
+   Keep the static layout on small/short screens and with reduced motion. */
+@media (min-width: 64rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: 5rem 0px) and (animation-timeline: --problem-story) and (animation-range: contain calc(0% + 2%) contain 25%) {
+    .consulting-page #problems { padding-block: 0; }
+    .consulting-page .problem-story {
+      min-height: 420svh;
+      view-timeline-name: --problem-story;
+      view-timeline-axis: block;
+      view-timeline-inset: calc(var(--header-offset) + 1px) 0px;
+    }
+    .consulting-page .problem-stage {
+      position: sticky;
+      top: calc(var(--header-offset) + 1px);
+      min-height: calc(100svh - var(--header-offset) - 1px);
+      display: grid;
+      align-content: center;
+      padding-block: 2rem;
+    }
+    .consulting-page .problem-groups,
+    .consulting-page .problem-conclusion { grid-area: 1 / 1; }
+    .consulting-page .problem-groups { gap: 0; }
+    .consulting-page .problem-group {
+      grid-area: 1 / 1;
+      align-self: center;
+      pointer-events: none;
+    }
+    .consulting-page .problem-group h3 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .consulting-page .problem-group ul {
+      gap: 2rem 3rem;
+      align-items: center;
+    }
+    .consulting-page .problem-group:nth-child(1) { --wave-start: 0%; }
+    .consulting-page .problem-group:nth-child(2) { --wave-start: 25%; }
+    .consulting-page .problem-group:nth-child(3) { --wave-start: 50%; }
+    .consulting-page .problem-group li {
+      --delay: 0%;
+      --enter-x: -1.5rem;
+      --enter-y: 1rem;
+      width: 92%;
+      min-height: 6rem;
+      font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+      animation: consulting-problem-float 1ms linear both;
+      animation-timeline: --problem-story;
+      animation-range: contain calc(var(--wave-start) + var(--delay)) contain calc(var(--wave-start) + 24%);
+    }
+    .consulting-page .problem-group li:nth-child(2) {
+      --delay: 4%;
+      --enter-x: 1.5rem;
+      --enter-y: -1rem;
+      justify-self: end;
+      width: 85%;
+    }
+    .consulting-page .problem-group li:nth-child(3) {
+      --delay: 8%;
+      --enter-x: -1rem;
+      justify-self: end;
+      width: 83%;
+    }
+    .consulting-page .problem-group li:nth-child(4) {
+      --delay: 12%;
+      --enter-x: 1rem;
+    }
+    /* The first quote is already readable as the mural enters the viewport. */
+    .consulting-page .problem-group:first-child li:first-child {
+      animation-name: consulting-problem-first;
+    }
+    .consulting-page .problem-conclusion {
+      padding: 0;
+      align-self: center;
+    }
+    .consulting-page .problem-conclusion h2,
+    .consulting-page .problem-conclusion p {
+      animation: consulting-problem-conclusion 1ms ease-out both;
+      animation-timeline: --problem-story;
+    }
+    .consulting-page .problem-conclusion h2 { animation-range: contain 75% contain 82%; }
+    .consulting-page .problem-conclusion p { animation-range: contain 87% contain 94%; }
+  }
+}
+
+@keyframes consulting-problem-float {
+  0% { opacity: 0; transform: translate(var(--enter-x), var(--enter-y)); }
+  18%, 80% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0, -.65rem); }
+}
+@keyframes consulting-problem-first {
+  0%, 80% { opacity: 1; transform: translate(0, 0); }
+  100% { opacity: 0; transform: translate(0, -.65rem); }
+}
+@keyframes consulting-problem-conclusion {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 .consulting-page .section-soft { background: #e9e9e9; border-color: #e8edf1; }
 .consulting-page .service-list { list-style: none; margin: 0; padding: 0; }
@@ -343,4 +494,8 @@ body.consulting-page {
 
 .consulting-page .hero h1 strong {
   font-weight: inherit;
+}
+
+@media (max-height: 26rem) {
+  .consulting-page .hero { min-height: 0; }
 }
