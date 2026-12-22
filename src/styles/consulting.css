@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* Loaded only on the consulting pages. No external fonts or scripts. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -206,8 +214,8 @@ body.consulting-page {
   to { opacity: 1; transform: translateY(0); }
 }
 
-.consulting-page .profession { font-size: .98rem; color: #46586b; font-weight: 650; margin-bottom: 1.5rem; }
-.consulting-page .hero h1 { max-width: 100%; overflow-wrap: anywhere; font-size: clamp(2.25rem, 4.4vw, 4.15rem); font-weight: 740; margin: 0 0 2rem; }
+.consulting-page .profession { font-size: 1.25rem; color: #1a5cac; font-weight: 700; margin-bottom: .65rem; }
+.consulting-page .hero h1 { font-family: "Inter", sans-serif; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(2.25rem, 4.1vw, 3.85rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; margin: 0 0 1.5rem; }
 .consulting-page .hero-intro { max-width: 100%; font-size: clamp(1.1rem, 2vw, 1.35rem); color: #394b5c; }
 .consulting-page a.text-cta,
 .consulting-page a.text-cta:visited {
@@ -326,4 +334,13 @@ body.consulting-page {
   .consulting-page .service-list li { grid-template-columns: 1fr; gap: .3rem; }
   .consulting-page .process-steps li { padding-left: 2.4rem; }
   .consulting-page .contact-actions { flex-direction: column; align-items: stretch; }
+}
+
+.consulting-page .hero h1 {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+}
+
+.consulting-page .hero h1 strong {
+  font-weight: inherit;
 }
