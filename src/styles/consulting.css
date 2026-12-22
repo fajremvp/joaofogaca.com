@@ -517,7 +517,6 @@ body.consulting-page {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1rem;
 }
-.consulting-page .service-marquee .service-marquee-copy { display: none; }
 .consulting-page .service-marquee .service-list li {
   display: flex;
   flex-direction: column;
@@ -564,50 +563,6 @@ body.consulting-page {
     width: min(80vw, 20rem);
     scroll-snap-align: start;
   }
-}
-
-/* Two seamless tracks, moving in opposite directions. */
-@media screen and (width > 62rem) and (prefers-reduced-motion: no-preference) {
-  @supports (overflow: clip) {
-    .consulting-page .service-marquee .service-marquee-rows {
-      width: 100%;
-    }
-    .consulting-page .service-marquee .service-marquee-viewport {
-      overflow: hidden;
-      overflow: clip;
-      /* Let the cards fade into the section at the outer edges only. */
-      mask-image: linear-gradient(to right, transparent, #000 min(5vw, 5rem), #000 calc(100% - min(5vw, 5rem)), transparent);
-    }
-    .consulting-page .service-marquee .service-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: consulting-service-marquee 64s linear infinite;
-    }
-    .consulting-page .service-marquee .service-marquee-viewport:nth-child(2) .service-marquee-track {
-      animation-duration: 54s;
-      animation-direction: reverse;
-    }
-    .consulting-page .service-marquee .service-marquee-list {
-      display: flex;
-      flex: none;
-      width: max-content;
-      padding-inline-end: 1rem;
-    }
-    .consulting-page .service-marquee .service-list li {
-      /* Even the shorter five-card row spans at least one full viewport. */
-      flex: 0 0 max(18rem, calc(100vw / 5 - 1rem));
-      width: max(18rem, calc(100vw / 5 - 1rem));
-    }
-    .consulting-page .service-marquee .service-marquee-viewport:hover .service-marquee-track,
-    .consulting-page .service-marquee .service-marquee-viewport:focus-within .service-marquee-track {
-      animation-play-state: paused;
-    }
-  }
-}
-
-@keyframes consulting-service-marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
 }
 
 /* Opening and challenges share one stage on sufficiently large screens.
@@ -657,4 +612,139 @@ body.consulting-page {
 @keyframes consulting-opening-crossfade {
   0% { opacity: 1; filter: blur(0); visibility: visible; }
   100% { opacity: 0; filter: blur(6px); visibility: hidden; }
+}
+
+/* Challenges hand off to services in the same viewport. Scroll controls
+   both the crossfade and the horizontal passage of the two service rows. */
+@media screen and (min-width: 64rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
+    body.consulting-page {
+      --services-handoff: 38svh;
+      --services-stage-height: calc(100svh - var(--header-offset) - 1px);
+      --services-overlap: calc(var(--services-stage-height) + var(--services-handoff));
+    }
+
+    .consulting-page .consulting-opening .problem-story {
+      /* Extend the sticky conclusion without changing the mural's timing. */
+      min-height: calc(420svh + var(--opening-transition) + var(--services-handoff));
+      view-timeline-inset: calc(var(--header-offset) + 1px - var(--opening-transition)) calc(-1 * var(--services-handoff));
+    }
+
+    .consulting-page #services {
+      position: relative;
+      z-index: 3;
+      margin-top: calc(-1 * var(--services-overlap));
+      padding-block: 0;
+      /* A direct Services link lands after the handoff, on the new title. */
+      scroll-margin-top: calc(var(--header-offset) + 1px - var(--services-handoff));
+      background: transparent;
+      animation: none;
+    }
+    .consulting-page .services-story {
+      min-height: 340svh;
+      view-timeline-name: --services-story;
+      view-timeline-axis: block;
+      view-timeline-inset: calc(var(--header-offset) + 1px) 0px;
+    }
+    .consulting-page .services-stage {
+      position: sticky;
+      top: calc(var(--header-offset) + 1px);
+      min-height: var(--services-stage-height);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: center;
+      gap: 1.5rem;
+      padding-block: 2rem;
+      background: #e9e9e9;
+      animation: consulting-services-crossfade 1ms linear both;
+      animation-timeline: --services-story;
+      animation-range: contain 0px contain var(--services-handoff);
+    }
+    .consulting-page .services-stage > .wrap {
+      align-self: start;
+      animation: consulting-services-heading-in 1ms ease-out both, consulting-services-heading-up 1ms ease-in-out both;
+      animation-timeline: --services-story, --services-story;
+      animation-range: contain calc(var(--services-handoff) * .35) contain var(--services-handoff),
+        contain var(--services-handoff) contain calc(var(--services-handoff) + 22svh);
+    }
+    .consulting-page .services-stage .section-heading {
+      text-align: center;
+      margin-bottom: 0;
+    }
+    .consulting-page .services-stage .section-heading h2 {
+      font-family: "Inter", sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.75rem);
+      max-width: 22ch;
+      margin-inline: auto;
+    }
+    .consulting-page .services-stage .section-heading p {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      max-width: 55ch;
+      margin: 0 auto;
+    }
+
+    .consulting-page .services-stage .service-marquee-rows {
+      width: 100%;
+    }
+    .consulting-page .services-stage .service-marquee-viewport {
+      container-type: inline-size;
+      overflow: clip;
+      mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+    }
+    .consulting-page .services-stage .service-marquee-track {
+      width: max-content;
+      animation: consulting-services-from-right 1ms linear both;
+      animation-timeline: --services-story;
+      animation-range: contain calc(var(--services-handoff) + 14svh) contain 90%;
+    }
+    .consulting-page .services-stage .service-marquee-viewport:nth-child(2) .service-marquee-track {
+      animation-name: consulting-services-from-left;
+    }
+    .consulting-page .services-stage .service-marquee-list {
+      display: flex;
+      width: max-content;
+      padding-inline: 1.5rem;
+    }
+    .consulting-page .services-stage .service-list li {
+      flex: 0 0 max(18rem, calc(100cqw / 5 - 1rem));
+      width: max(18rem, calc(100cqw / 5 - 1rem));
+    }
+
+    @supports (timeline-scope: --intro) and (animation-timeline: --problems) and (view-timeline-inset: 50% 49%) {
+      /* Switch both menu states at the start of the shared handoff. */
+      .consulting-page .section-nav a[href="#problems"] {
+        animation-range: cover calc(38svh + 55vh - var(--header-offset) - 1px)
+          cover calc(100% - var(--services-overlap) + 55vh - var(--header-offset) - 1px), 99% 100%;
+      }
+      .consulting-page .section-nav a[href="#services"] {
+        animation-range: cover calc(55vh - var(--header-offset) - 1px) cover 100%, 99% 100%;
+      }
+    }
+  }
+}
+
+@keyframes consulting-services-crossfade {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+
+@keyframes consulting-services-heading-in {
+  from { opacity: 0; filter: blur(5px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes consulting-services-heading-up {
+  from { transform: translateY(calc(var(--services-stage-height) / 2 - 50% - 2rem)); }
+  to { transform: translateY(0); }
+}
+
+@keyframes consulting-services-from-right {
+  from { transform: translateX(100cqw); }
+  to { transform: translateX(min(0px, calc(100cqw - 100%))); }
+}
+
+@keyframes consulting-services-from-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
 }

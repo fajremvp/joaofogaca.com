@@ -247,44 +247,45 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     </div>
 
     <section class="section section-soft" id="services" aria-labelledby="help-title">
-      <div class="wrap">
-        <div class="section-heading">
-          <h2 id="help-title">{t.helpTitle}</h2>
-          <p>{t.helpIntro}</p>
-        </div>
-      </div>
-      <div class="service-marquee">
-        <div class="service-marquee-rows">
-          {[t.services.slice(0, 6), t.services.slice(6)].map((services, row) => (
-            <div
-              class="service-marquee-viewport"
-              role="region"
-              aria-label={pt ? `Serviços — grupo ${row + 1}` : `Services — group ${row + 1}`}
-              tabindex="0"
-            >
-              <div class="service-marquee-track">
-                {[false, true].map((duplicate) => (
-                  <ul
-                    class:list={['service-list', 'service-marquee-list', { 'service-marquee-copy': duplicate }]}
-                    role="list"
-                    aria-hidden={duplicate ? 'true' : undefined}
-                  >
-                    {services.map((service) => (
-                      <li>
-                        <h3>
-                          <svg class="service-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
-                            {serviceIcons[service.icon].map((d) => <path d={d} />)}
-                          </svg>
-                          <span>{service.name}</span>
-                        </h3>
-                        <p>{service.detail}</p>
-                      </li>
-                    ))}
-                  </ul>
-                ))}
-              </div>
+      <div class="services-story">
+        <div class="services-stage">
+          <div class="wrap">
+            <div class="section-heading">
+              <h2 id="help-title">{t.helpTitle}</h2>
+              <p>{t.helpIntro}</p>
             </div>
-          ))}
+          </div>
+          <div class="service-marquee">
+            <div class="service-marquee-rows">
+              {[t.services.slice(0, 6), t.services.slice(6)].map((services, row) => (
+                <div
+                  class="service-marquee-viewport"
+                  role="region"
+                  aria-label={pt ? `Serviços — grupo ${row + 1}` : `Services — group ${row + 1}`}
+                  tabindex="0"
+                >
+                  <div class="service-marquee-track">
+                    <ul
+                      class="service-list service-marquee-list"
+                      role="list"
+                    >
+                      {services.map((service) => (
+                        <li>
+                          <h3>
+                            <svg class="service-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                              {serviceIcons[service.icon].map((d) => <path d={d} />)}
+                            </svg>
+                            <span>{service.name}</span>
+                          </h3>
+                          <p>{service.detail}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
