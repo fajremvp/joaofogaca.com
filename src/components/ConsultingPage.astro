@@ -23,7 +23,7 @@ const content = {
     nav: 'Navegação principal',
     language: 'Selecionar idioma',
     eyebrow: 'Consultor de Processos e Tecnologia',
-    hero: 'A solução começa pela compreensão do problema.',
+    hero: { before: 'A solução começa pela ', emphasis: 'compreensão do problema', after: '.' },
     intro: 'Antes de escolher uma ferramenta ou iniciar um projeto, procuro entender o que acontece na empresa, onde estão as dificuldades e o que realmente precisa mudar.',
     heroLink: 'Conversar sobre meu negócio',
     problemsTitle: 'Alguma destas situações parece familiar?',
@@ -72,7 +72,7 @@ const content = {
     cvLabel: 'currículo',
     and: 'ou no',
     linkedinLabel: 'LinkedIn',
-    contactTitle: 'Uma conversa inicial, sem custo',
+    contactTitle: { before: 'Uma conversa inicial, ', emphasis: 'sem custo', after: '' },
     contactIntro: 'Ofereço uma análise inicial gratuita, presencial ou online, para entender as necessidades da sua empresa, identificar oportunidades de melhoria e avaliar como posso contribuir. Não é necessário chegar com uma solução definida.',
     whatsapp: 'Conversar pelo WhatsApp',
     email: 'Enviar um e-mail',
@@ -85,7 +85,7 @@ const content = {
     nav: 'Main navigation',
     language: 'Choose language',
     eyebrow: 'Business Process & Technology Consultant',
-    hero: 'Good solutions begin with understanding the problem.',
+    hero: { before: 'Good solutions begin with ', emphasis: 'understanding the problem', after: '.' },
     intro: 'Before recommending software or starting a project, I take time to understand how the business operates, where things get difficult, and what actually needs to change.',
     heroLink: 'Let’s talk about your business',
     problemsTitle: 'Does any of this sound familiar?',
@@ -134,7 +134,7 @@ const content = {
     cvLabel: 'CV',
     and: 'or on',
     linkedinLabel: 'LinkedIn',
-    contactTitle: 'Start with a free conversation',
+    contactTitle: { before: 'Start with a ', emphasis: 'free', after: ' conversation' },
     contactIntro: 'I offer a free initial assessment, online or in person, to understand your business needs, identify potential improvements and see where I could contribute. You don’t need to have a solution in mind.',
     whatsapp: 'Message me on WhatsApp',
     email: 'Send me an email',
@@ -186,14 +186,14 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     <section class="hero wrap" id="intro" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="profession">{t.eyebrow}</p>
-        <h1 id="hero-title">{t.hero}</h1>
+        <h1 id="hero-title">{t.hero.before}<strong class="accent">{t.hero.emphasis}</strong>{t.hero.after}</h1>
         <p class="hero-intro">{t.intro}</p>
         <a class="text-cta" href="#contato">{t.heroLink}<span aria-hidden="true"> →</span></a>
       </div>
       <img
         class="hero-portrait"
         src="/images/consulting-portrait.webp"
-        alt="João Fogaça"
+        alt=""
         width="1330"
         height="1182"
         fetchpriority="high"
@@ -257,7 +257,7 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
     <section class="section contact wrap" id="contato" aria-labelledby="contact-title">
       <div class="narrow">
-        <h2 id="contact-title">{t.contactTitle}</h2>
+        <h2 id="contact-title">{t.contactTitle.before}<strong class="accent">{t.contactTitle.emphasis}</strong>{t.contactTitle.after}</h2>
         <p>{t.contactIntro}</p>
         <div class="contact-actions">
           {pt && (
