@@ -1,0 +1,285 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/consulting.css';
+
+interface Props {
+  lang: 'pt' | 'en';
+}
+
+const { lang } = Astro.props;
+const pt = lang === 'pt';
+const home = pt ? '/pt' : '/en';
+const cv = `${home}/cv`;
+const email = pt ? 'contato@joaofogaca.com' : 'contact@joaofogaca.com';
+
+// Replace NUMERO with your WhatsApp number in international format (digits only).
+// Example format: country code + area code + number, without '+' or punctuation.
+const whatsappNumber = 'NUMERO';
+
+const content = {
+  pt: {
+    title: 'Consultorias - João Fogaça',
+    description: 'Entenda seus processos, avalie alternativas e coloque melhorias em prática com apoio em tecnologia.',
+    nav: 'Navegação principal',
+    language: 'Selecionar idioma',
+    eyebrow: 'Consultor de Processos e Tecnologia',
+    hero: 'A solução começa pela compreensão do problema.',
+    intro: 'Antes de escolher uma ferramenta ou iniciar um projeto, procuro entender o que acontece na empresa, onde estão as dificuldades e o que realmente precisa mudar.',
+    heroLink: 'Conversar sobre meu negócio',
+    problemsTitle: 'Alguma destas situações parece familiar?',
+    problemsIntro: 'Nem sempre o desafio começa com uma questão técnica. Muitas vezes, ele aparece na rotina.',
+    problems: [
+      { title: 'Processos e gestão', items: [
+        'Tudo na empresa precisa passar por mim.',
+        'Nossa empresa cresceu, mas nossa tecnologia não acompanhou.',
+        'Precisamos de alguém para conduzir nossos projetos tecnológicos.',
+        'Precisamos de um sistema, mas não sabemos qual.',
+      ] },
+      { title: 'Sistemas e operação', items: [
+        'Nossas ferramentas não conversam entre si.',
+        'Queremos utilizar inteligência artificial, mas não sabemos como.',
+        'Gostaríamos de automatizar parte do nosso atendimento.',
+        'Não sabemos se nossos dados estão realmente protegidos.',
+      ] },
+      { title: 'Presença e crescimento', items: [
+        'Nossa empresa é boa no que faz, mas poucas pessoas nos conhecem.',
+        'Queremos fortalecer nossa presença digital.',
+        'Queremos escalar nossas vendas online.',
+        'Queremos transformar nosso negócio local em um negócio digital.',
+      ] },
+    ],
+    helpTitle: 'Como posso ajudar',
+    helpIntro: 'Minha atuação abrange desde o entendimento dos processos até a execução técnica, conforme as necessidades do projeto.',
+    services: [
+      { name: 'Processos', detail: 'Mapeamento de atividades, requisitos, gargalos e responsabilidades.' },
+      { name: 'Planejamento estratégico', detail: 'Organização de alternativas, prioridades e etapas para iniciativas de tecnologia.' },
+      { name: 'IA e automação', detail: 'Identificação de usos viáveis de inteligência artificial e de tarefas que podem ser automatizadas.' },
+      { name: 'Integrações', detail: 'Avaliação e planejamento da comunicação entre sistemas e APIs.' },
+      { name: 'Segurança da informação', detail: 'Levantamento de riscos e oportunidades de melhoria nas práticas de proteção de dados e acessos.' },
+      { name: 'Marketing e vendas online', detail: 'Análise de oportunidades para melhorar presença digital, canais de contato e processos comerciais.' },
+      { name: 'Implementação e treinamento', detail: 'Apoio na configuração, nos testes, na documentação e na orientação de quem vai utilizar a solução.' },
+    ],
+    processTitle: 'Como trabalho',
+    steps: [
+      { icon: 'search', title: 'O que acontece hoje?', text: 'Converso com as pessoas envolvidas e procuro entender as atividades, os sistemas e os pontos de dificuldade.' },
+      { icon: 'compass', title: 'O que precisa mudar?', text: 'Organizo os requisitos, identifico alternativas e considero custos, limitações e prioridades.' },
+      { icon: 'check', title: 'O que vale colocar em prática?', text: 'Quando faz sentido avançar, posso apoiar a implementação, os testes e a documentação dentro do escopo combinado.' },
+    ],
+    principle: '"Tecnologia é o meio. Resolver o problema é o objetivo."',
+    aboutTitle: 'Quem sou eu',
+    about: 'Sou João Fogaça, estudante de Engenharia de Software na UDESC. Trabalho com processos, implantação de sistemas e integrações, apoiando a organização do atendimento e do pós-venda em uma empresa de máquinas industriais. Também tenho experiência com automação em Python, análise de dados e projetos de tecnologia. Procuro conectar o entendimento do negócio às possibilidades técnicas, sem pressupor que toda dificuldade precisa de um software novo.',
+    aboutLinks: 'Veja minha trajetória no',
+    cvLabel: 'currículo',
+    and: 'ou no',
+    linkedinLabel: 'LinkedIn',
+    contactTitle: 'Uma conversa inicial, sem custo',
+    contactIntro: 'Ofereço uma análise inicial gratuita, presencial ou online, para entender as necessidades da sua empresa, identificar oportunidades de melhoria e avaliar como posso contribuir. Não é necessário chegar com uma solução definida.',
+    whatsapp: 'Conversar pelo WhatsApp',
+    email: 'Enviar um e-mail',
+    whatsappMessage: 'Olá, João! Gostaria de conversar sobre uma análise inicial para minha empresa.',
+    contactNote: 'Podemos começar por uma descrição simples do que está acontecendo na empresa.',
+  },
+  en: {
+    title: 'Consulting - João Fogaça',
+    description: 'A practical approach to understanding business operations, assessing options and implementing worthwhile improvements.',
+    nav: 'Main navigation',
+    language: 'Choose language',
+    eyebrow: 'Business Process & Technology Consultant',
+    hero: 'Good solutions begin with understanding the problem.',
+    intro: 'Before recommending software or starting a project, I take time to understand how the business operates, where things get difficult, and what actually needs to change.',
+    heroLink: 'Let’s talk about your business',
+    problemsTitle: 'Does any of this sound familiar?',
+    problemsIntro: 'Technology challenges often show up as everyday operational problems.',
+    problems: [
+      { title: 'Operations and decision-making', items: [
+        'Every decision seems to end up on my desk.',
+        'Our business has grown, but our technology hasn’t kept up.',
+        'We need someone to take the lead on our technology projects.',
+        'We know we need a system, but we’re not sure which one.',
+      ] },
+      { title: 'Systems and workflows', items: [
+        'Our tools don’t work well together.',
+        'We want to use AI, but don’t know where it would help.',
+        'We would like to automate some of our customer support.',
+        'We’re not sure how well our data is protected.',
+      ] },
+      { title: 'Visibility and growth', items: [
+        'We do great work, but not enough people know about us.',
+        'We want a stronger online presence.',
+        'We want to grow our online sales.',
+        'We want to bring more of our local business online.',
+      ] },
+    ],
+    helpTitle: 'How I can help',
+    helpIntro: 'I can support a project from understanding its workflows through to technical implementation, depending on what is needed.',
+    services: [
+      { name: 'Business processes', detail: 'Mapping workflows, requirements, bottlenecks and responsibilities.' },
+      { name: 'Strategic planning', detail: 'Working through options, priorities and practical steps for technology initiatives.' },
+      { name: 'AI and automation', detail: 'Exploring useful AI applications and opportunities to automate repetitive work.' },
+      { name: 'Integrations', detail: 'Assessing and planning connections between systems and APIs.' },
+      { name: 'Information security', detail: 'Reviewing risks and identifying ways to improve data and access protection.' },
+      { name: 'Online marketing and sales', detail: 'Exploring improvements to your digital presence, contact channels and sales processes.' },
+      { name: 'Implementation and training', detail: 'Helping with setup, testing, documentation and guidance for the people using the tools.' },
+    ],
+    processTitle: 'How I work',
+    steps: [
+      { icon: 'search', title: 'What is happening today?', text: 'I speak with the people involved and get to know the workflows, systems and recurring difficulties.' },
+      { icon: 'compass', title: 'What needs to change?', text: 'I clarify requirements, explore alternatives and weigh costs, constraints and priorities.' },
+      { icon: 'check', title: 'What is worth putting into practice?', text: 'When moving forward makes sense, I can help with implementation, testing and documentation within an agreed scope.' },
+    ],
+    principle: 'Technology is a means to an end. Solving the problem is what matters.',
+    aboutTitle: 'About me',
+    about: 'I’m João Fogaça, a Software Engineering student at UDESC. My work includes business process mapping, system implementation and integrations, supporting customer service and after-sales operations at an industrial machinery company. I also have experience with Python automation, data analysis and technical projects. I’m interested in connecting business needs with practical technology choices, rather than assuming every problem calls for new software.',
+    aboutLinks: 'More about my background in my',
+    cvLabel: 'CV',
+    and: 'or on',
+    linkedinLabel: 'LinkedIn',
+    contactTitle: 'Start with a free conversation',
+    contactIntro: 'I offer a free initial assessment, online or in person, to understand your business needs, identify potential improvements and see where I could contribute. You don’t need to have a solution in mind.',
+    whatsapp: 'Message me on WhatsApp',
+    email: 'Send me an email',
+    whatsappMessage: 'Hi João! I would like to discuss a free initial assessment for my business.',
+    contactNote: 'A short description of what is happening in your business is enough to get started.',
+  },
+} as const;
+
+const t = content[lang];
+const alternatePath = pt ? '/en/consulting' : '/pt/consultorias';
+const sections = [
+  { id: 'intro', label: pt ? 'Início' : 'Home' },
+  { id: 'problems', label: pt ? 'Desafios' : 'Challenges' },
+  { id: 'services', label: pt ? 'Serviços' : 'Services' },
+  { id: 'process', label: pt ? 'Método' : 'Approach' },
+  { id: 'about', label: pt ? 'Sobre' : 'About' },
+  { id: 'contato', label: pt ? 'Contato' : 'Contact' },
+];
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t.whatsappMessage)}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternatePath={alternatePath}
+  bodyClass="consulting-page"
+>
+  <a class="skip-link" href="#content">{pt ? 'Ir para o conteúdo' : 'Skip to content'}</a>
+
+  <header class="consulting-header">
+    <div class="header-inner wrap">
+      <a class="site-name" href={home}>João Fogaça</a>
+      <nav class="section-nav" aria-label={t.nav}>
+        <ul>
+          {sections.map(({ id, label }) => (
+            <li><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label={t.language} class="locale-switch">
+        {pt ? <><span aria-current="page">PT</span><span aria-hidden="true">/</span><a href={alternatePath} lang="en" hreflang="en">EN</a></>
+            : <><a href={alternatePath} lang="pt-BR" hreflang="pt-BR">PT</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></>}
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero wrap" id="intro" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="profession">{t.eyebrow}</p>
+        <h1 id="hero-title">{t.hero}</h1>
+        <p class="hero-intro">{t.intro}</p>
+        <a class="text-cta" href="#contato">{t.heroLink}<span aria-hidden="true"> →</span></a>
+      </div>
+      <img
+        class="hero-portrait"
+        src="/images/consulting-portrait.webp"
+        alt="João Fogaça"
+        width="1330"
+        height="1182"
+        fetchpriority="high"
+      />
+    </section>
+
+    <section class="section wrap" id="problems" aria-labelledby="problems-title">
+      <div class="section-heading">
+        <h2 id="problems-title">{t.problemsTitle}</h2>
+        <p>{t.problemsIntro}</p>
+      </div>
+      <div class="problem-groups">
+        {t.problems.map((group) => (
+          <div class="problem-group">
+            <h3>{group.title}</h3>
+            <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section section-soft" id="services" aria-labelledby="help-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="help-title">{t.helpTitle}</h2>
+          <p>{t.helpIntro}</p>
+        </div>
+        <ul class="service-list">
+          {t.services.map((service) => (
+            <li><h3>{service.name}</h3><p>{service.detail}</p></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section wrap process" id="process" aria-labelledby="process-title">
+      <h2 id="process-title">{t.processTitle}</h2>
+      <ol class="process-steps">
+        {t.steps.map((step) => (
+          <li>
+            <span class="step-marker" aria-hidden="true">
+              {step.icon === 'search' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg>}
+              {step.icon === 'compass' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/></svg>}
+              {step.icon === 'check' && <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>}
+            </span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="principle">{t.principle}</p>
+    </section>
+
+    <section class="section section-soft" id="about" aria-labelledby="about-title">
+      <div class="wrap narrow">
+        <h2 id="about-title">{t.aboutTitle}</h2>
+        <p>{t.about}</p>
+        <p class="about-links">{t.aboutLinks} <a href={cv}>{t.cvLabel}</a> {t.and} <a href="https://linkedin.com/in/joaofogaça" rel="me noreferrer">{t.linkedinLabel}</a>.</p>
+      </div>
+    </section>
+
+    <section class="section contact wrap" id="contato" aria-labelledby="contact-title">
+      <div class="narrow">
+        <h2 id="contact-title">{t.contactTitle}</h2>
+        <p>{t.contactIntro}</p>
+        <div class="contact-actions">
+          {pt && (
+            <a class="contact-primary" href={whatsappHref}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.1 7.3L3 20.4l1.7-5A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.8 8.6c-.3 1.8 2.9 5.4 5.8 6 .7.1 1.6-.8 1.8-1.3l-2-1-1 1c-1.3-.5-2.2-1.5-2.9-2.8l.9-1.1-1.2-1.9c-.5-.1-1.2.5-1.4 1.1Z"/></svg>
+              {t.whatsapp}
+            </a>
+          )}
+          <a class={pt ? 'contact-secondary' : 'contact-primary'} href={`mailto:${email}`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+            {t.email}
+          </a>
+          {!pt && (
+            <a class="contact-secondary" href={whatsappHref}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.1 7.3L3 20.4l1.7-5A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.8 8.6c-.3 1.8 2.9 5.4 5.8 6 .7.1 1.6-.8 1.8-1.3l-2-1-1 1c-1.3-.5-2.2-1.5-2.9-2.8l.9-1.1-1.2-1.9c-.5-.1-1.2.5-1.4 1.1Z"/></svg>
+              {t.whatsapp}
+            </a>
+          )}
+        </div>
+        <p class="contact-email"><a href={`mailto:${email}`}>{email}</a></p>
+        <p class="contact-note">{t.contactNote}</p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
