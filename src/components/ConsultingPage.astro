@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/consulting.css';
+import 'lenis/dist/lenis.css';
 
 interface Props {
   lang: 'pt' | 'en';
@@ -173,11 +174,78 @@ const sections = [
   { id: 'problems', label: pt ? 'Desafios' : 'Challenges' },
   { id: 'services', label: pt ? 'Serviços' : 'Services' },
   { id: 'process', label: pt ? 'Método' : 'Approach' },
-  { id: 'about', label: pt ? 'Sobre' : 'About' },
-  { id: 'contato', label: pt ? 'Contato' : 'Contact' },
+  { id: 'contato', label: pt ? 'Sobre e contato' : 'About & contact' },
 ];
 const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t.whatsappMessage)}`;
 ---
+
+
+<script>
+  import type Lenis from 'lenis';
+
+  // Only enhance wheel scrolling on desktop-sized viewports with a precise pointer.
+  const desktop = window.matchMedia(
+    '(min-width: 64rem) and (min-height: 50rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+  );
+
+  let scroller: Lenis | undefined;
+  let loading = false;
+
+  async function updateScroll() {
+    if (!desktop.matches) {
+      scroller?.destroy();
+      scroller = undefined;
+      return;
+    }
+
+    if (scroller || loading) return;
+    loading = true;
+
+    try {
+      const { default: SmoothScroll } = await import('lenis');
+      if (!desktop.matches || scroller) return;
+
+      scroller = new SmoothScroll({
+        autoRaf: true,
+        lerp: 0.075,
+        smoothWheel: true,
+        syncTouch: false,
+        smoothKeyboard: false,
+        anchors: false,
+        stopInertiaOnNavigate: true,
+        respectReducedMotion: true,
+      });
+    } catch {
+      // Native scrolling and CSS animations remain available if loading fails.
+    } finally {
+      loading = false;
+    }
+  }
+
+  // Keep the browser's fragment links, scroll margins, focus and history intact.
+  // Cancel residual wheel inertia before native anchor navigation.
+  document.addEventListener('click', (event) => {
+    if (
+      !scroller || event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+      !(event.target instanceof Element)
+    ) return;
+
+    const link = event.target.closest('a[href^="#"]');
+    if (link) scroller.reset();
+  });
+
+  // Keyboard scrolling stays native even if wheel inertia is still running.
+  window.addEventListener('keydown', (event) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+      scroller?.reset();
+    }
+  });
+
+  window.addEventListener('popstate', () => scroller?.reset());
+  desktop.addEventListener('change', updateScroll);
+  void updateScroll();
+</script>
 
 <BaseLayout
   lang={lang}
@@ -212,7 +280,7 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
           <p class="profession">{t.eyebrow}</p>
           <h1 id="hero-title">{t.hero.before}<strong class="accent">{t.hero.emphasis}</strong>{t.hero.after}</h1>
           <p class="hero-intro">{t.intro}</p>
-          <a class="text-cta" href="#contato">{t.heroLink}<span aria-hidden="true"> →</span></a>
+          <a class="text-cta" href="#contato">{t.heroLink}</a>
         </div>
         <img
           class="hero-portrait"
@@ -318,36 +386,37 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       </div>
     </section>
 
-    <section class="section section-soft" id="about" aria-labelledby="about-title">
-      <div class="wrap narrow">
-        <h2 id="about-title">{t.aboutTitle}</h2>
-        <p>{t.about}</p>
-        <p class="about-links">{t.aboutLinks} <a href={cv}>{t.cvLabel}</a> {t.and} <a href="https://linkedin.com/in/joaofogaça" rel="me noreferrer">{t.linkedinLabel}</a>.</p>
-      </div>
-    </section>
-
-    <section class="section contact wrap" id="contato" aria-labelledby="contact-title">
-      <div class="narrow">
-        <h2 id="contact-title">{t.contactTitle.before}<strong class="accent">{t.contactTitle.emphasis}</strong>{t.contactTitle.after}</h2>
-        <p>{t.contactIntro}</p>
-        <p>{t.contactReassurance}</p>
-        <div class="contact-actions">
-          {pt && (
-            <a class="contact-primary" href={whatsappHref}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.1 7.3L3 20.4l1.7-5A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.8 8.6c-.3 1.8 2.9 5.4 5.8 6 .7.1 1.6-.8 1.8-1.3l-2-1-1 1c-1.3-.5-2.2-1.5-2.9-2.8l.9-1.1-1.2-1.9c-.5-.1-1.2.5-1.4 1.1Z"/></svg>
-              {t.whatsapp}
+    <section class="section section-soft closing" id="contato" aria-labelledby="about-title contact-title">
+      <div class="closing-stage">
+        <div class="wrap closing-grid">
+          <div class="closing-about" id="about">
+            <h2 id="about-title">{t.aboutTitle}</h2>
+            <p>{t.about}</p>
+            <p class="about-links">{t.aboutLinks} <a href={cv}>{t.cvLabel}</a> {t.and} <a href="https://linkedin.com/in/joaofogaça" rel="me noreferrer">{t.linkedinLabel}</a>.</p>
+          </div>
+          <div class="closing-contact">
+            <h2 id="contact-title">{t.contactTitle.before}<strong class="accent">{t.contactTitle.emphasis}</strong>{t.contactTitle.after}</h2>
+            <p>{t.contactIntro}</p>
+            <p>{t.contactReassurance}</p>
+          </div>
+          <div class="contact-actions">
+            {pt && (
+              <a class="contact-primary" href={whatsappHref}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.1 7.3L3 20.4l1.7-5A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.8 8.6c-.3 1.8 2.9 5.4 5.8 6 .7.1 1.6-.8 1.8-1.3l-2-1-1 1c-1.3-.5-2.2-1.5-2.9-2.8l.9-1.1-1.2-1.9c-.5-.1-1.2.5-1.4 1.1Z"/></svg>
+                {t.whatsapp}
+              </a>
+            )}
+            <a class={pt ? 'contact-secondary' : 'contact-primary'} href={`mailto:${email}`}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+              {t.email}
             </a>
-          )}
-          <a class={pt ? 'contact-secondary' : 'contact-primary'} href={`mailto:${email}`}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
-            {t.email}
-          </a>
-          {!pt && (
-            <a class="contact-secondary" href={whatsappHref}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.1 7.3L3 20.4l1.7-5A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.8 8.6c-.3 1.8 2.9 5.4 5.8 6 .7.1 1.6-.8 1.8-1.3l-2-1-1 1c-1.3-.5-2.2-1.5-2.9-2.8l.9-1.1-1.2-1.9c-.5-.1-1.2.5-1.4 1.1Z"/></svg>
-              {t.whatsapp}
-            </a>
-          )}
+            {!pt && (
+              <a class="contact-secondary" href={whatsappHref}>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.1 7.3L3 20.4l1.7-5A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.8 8.6c-.3 1.8 2.9 5.4 5.8 6 .7.1 1.6-.8 1.8-1.3l-2-1-1 1c-1.3-.5-2.2-1.5-2.9-2.8l.9-1.1-1.2-1.9c-.5-.1-1.2.5-1.4 1.1Z"/></svg>
+                {t.whatsapp}
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

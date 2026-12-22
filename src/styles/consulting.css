@@ -96,7 +96,7 @@ body.consulting-page {
 
 @supports (animation-timeline: --intro) and (timeline-scope: --intro) and (view-timeline-inset: 50% 49%) {
   .consulting-page {
-    timeline-scope: --intro, --problems, --services, --process, --about, --contact;
+    timeline-scope: --intro, --problems, --services, --process, --contact;
   }
   /* A narrow visibility band avoids highlighting two sections at once. */
   .consulting-page main > section, .consulting-page .consulting-opening > section {
@@ -107,7 +107,6 @@ body.consulting-page {
   .consulting-page #problems { view-timeline-name: --problems; }
   .consulting-page #services { view-timeline-name: --services; }
   .consulting-page #process { view-timeline-name: --process; }
-  .consulting-page #about { view-timeline-name: --about; }
   .consulting-page #contato { view-timeline-name: --contact; }
 
   .consulting-page .section-nav a {
@@ -120,7 +119,6 @@ body.consulting-page {
   .consulting-page .section-nav a[href="#problems"] { --section-timeline: --problems; }
   .consulting-page .section-nav a[href="#services"] { --section-timeline: --services; }
   .consulting-page .section-nav a[href="#process"] { --section-timeline: --process; }
-  .consulting-page .section-nav a[href="#about"] { --section-timeline: --about; }
   .consulting-page .section-nav a[href="#contato"] {
     --section-timeline: --contact;
     animation-name: consulting-current, consulting-current;
@@ -218,20 +216,13 @@ body.consulting-page {
 .consulting-page .profession { font-size: 1.25rem; color: #0067ff; font-weight: 700; margin-bottom: .65rem; }
 .consulting-page .hero h1 { font-family: "Inter", sans-serif; max-width: 100%; overflow-wrap: anywhere; font-size: clamp(2.25rem, 4.1vw, 3.85rem); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; margin: 0 0 1.5rem; }
 .consulting-page .hero-intro { max-width: 100%; font-size: clamp(1.1rem, 2vw, 1.35rem); color: #394b5c; }
-.consulting-page a.text-cta,
-.consulting-page a.text-cta:visited {
-  display: inline-block;
+.consulting-page a.text-cta {
+  display: inline-flex;
   max-width: 100%;
+  min-height: 3.5rem;
   margin-top: 1rem;
-  padding: .875rem 1.5rem;
-  border-radius: .375rem;
-  background: #0067ff;
-  color: #fff;
-  font-weight: 650;
-  text-decoration: none;
-  text-align: center;
+  padding: .875rem 1.25rem;
 }
-.consulting-page a.text-cta:hover { background: #0055d4; }
 
 .consulting-page .section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 0; }
 .consulting-page .section-heading { max-width: 100%; margin-bottom: 3rem; }
@@ -443,15 +434,97 @@ body.consulting-page {
 .consulting-page .principle { max-width: 100%; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 400; line-height: 1.5; margin: 0 0 3rem; }
 
 .consulting-page .about-links { margin-top: 1.5rem; }
-.consulting-page .contact { padding-bottom: 3rem; }
-.consulting-page .contact > .narrow { max-width: 100%; }
-.consulting-page .contact > .narrow > p { font-size: 1.15rem; color: #425469; }
-.consulting-page .contact-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin: 2rem 0 0; }
-.consulting-page .contact-actions a { display: inline-flex; justify-content: center; align-items: center; gap: .65rem; min-height: 3.35rem; padding: .85rem 1.3rem; border: 1px solid #213a50; border-radius: .4rem; font-weight: 650; text-decoration: none; }
-.consulting-page .contact-actions .contact-primary { background: #213a50; color: #fff; }
-.consulting-page .contact-actions .contact-primary:hover { background: #304f69; }
-.consulting-page .contact-actions .contact-secondary:hover { background: #edf2f6; }
-.consulting-page .contact-actions svg { width: 1.3rem; height: 1.3rem; flex: none; }
+.consulting-page .closing {
+  background: #e9e9e9;
+  padding-block: 0;
+}
+.consulting-page .closing-stage {
+  display: grid;
+  align-content: center;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: #e9e9e9;
+}
+.consulting-page .closing-grid {
+  display: grid;
+  gap: 2rem;
+}
+.consulting-page .closing-about,
+.consulting-page .closing-contact { min-width: 0; }
+.consulting-page .closing-about { scroll-margin-top: calc(var(--header-offset) + .75rem); }
+.consulting-page .closing-about p:last-child,
+.consulting-page .closing-contact p:last-child { margin-bottom: 0; }
+.consulting-page .closing-contact > h2 {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(2rem, 3.6vw, 3.15rem);
+  line-height: 1.12;
+}
+.consulting-page .closing-contact > p { color: #425469; font-size: 1.08rem; }
+.consulting-page .contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid #b4c6d5;
+}
+.consulting-page .contact-actions a {
+  display: flex;
+  min-height: 5.5rem;
+  padding: 1.25rem;
+}
+.consulting-page a.text-cta,
+.consulting-page .contact-actions a {
+  align-items: center;
+  gap: .75rem;
+  font-weight: 650;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.consulting-page a.text-cta::after,
+.consulting-page .contact-actions a::after {
+  content: "";
+  width: .8rem;
+  height: .8rem;
+  margin-inline-start: auto;
+  flex: none;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.consulting-page a.text-cta,
+.consulting-page a.text-cta:visited,
+.consulting-page .contact-actions .contact-primary,
+.consulting-page .contact-actions .contact-primary:visited { background: #0055d4; color: #fff; }
+.consulting-page .contact-actions .contact-secondary:hover,
+.consulting-page .contact-actions .contact-secondary:focus-visible { background: #fff; }
+.consulting-page a.text-cta:hover,
+.consulting-page a.text-cta:focus-visible,
+.consulting-page .contact-actions .contact-primary:hover,
+.consulting-page .contact-actions .contact-primary:focus-visible { background: #0048b7; }
+.consulting-page a.text-cta:focus-visible,
+.consulting-page .contact-actions a:focus-visible { position: relative; z-index: 1; outline-offset: -5px; }
+.consulting-page a.text-cta:focus-visible,
+.consulting-page .contact-actions .contact-primary:focus-visible { outline-color: #fff; }
+.consulting-page .contact-actions svg { width: 1.5rem; height: 1.5rem; flex: none; }
+@media (min-width: 48rem) {
+  .consulting-page .closing-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem) 0;
+  }
+  .consulting-page .closing-about { padding-inline-end: clamp(1.5rem, 4vw, 3rem); }
+  .consulting-page .closing-contact {
+    padding-inline-start: clamp(1.5rem, 4vw, 3rem);
+    border-inline-start: 1px solid #b4c6d5;
+  }
+  .consulting-page .closing-grid .contact-actions { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .consulting-page a.text-cta,
+  .consulting-page .contact-actions a { transition: background-color .2s ease; }
+  .consulting-page a.text-cta::after,
+  .consulting-page .contact-actions a::after { transition: transform .2s ease; }
+  .consulting-page a.text-cta:is(:hover, :focus-visible)::after,
+  .consulting-page .contact-actions a:hover::after { transform: translateX(.25rem) rotate(45deg); }
+}
 
 @media (width > 48rem) {
   .consulting-page .hero-portrait {
@@ -484,7 +557,7 @@ body.consulting-page {
   .consulting-page .section-heading { margin-bottom: 2rem; }
   .consulting-page .service-list li { grid-template-columns: 1fr; gap: .3rem; }
   .consulting-page .process-steps li { padding-left: 2.4rem; }
-  .consulting-page .contact-actions { flex-direction: column; align-items: stretch; }
+  .consulting-page .contact-actions { grid-template-columns: minmax(0, 1fr); }
 }
 
 .consulting-page .hero h1 {
@@ -755,16 +828,10 @@ body.consulting-page {
   .consulting-page {
     --section-screen: calc(100svh - var(--header-offset) - 1px);
   }
-  .consulting-page :is(#problems, #services, #process, #about, #contato) {
+  .consulting-page :is(#problems, #services, #process, #contato) {
     min-height: var(--section-screen);
   }
-  .consulting-page #about,
-  .consulting-page #contato {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
-    scroll-margin-top: calc(var(--header-offset) + 1px);
-  }
+  .consulting-page .closing-stage { min-height: var(--section-screen); }
 }
 
 /* The method slides down over the final services frame like a curtain.
@@ -887,7 +954,33 @@ body.consulting-page {
     .consulting-page .process-stage .process-steps li:nth-child(2)::before {
       animation-range: contain 59% contain 72%;
     }
-    /* Give readers a moment with the complete method before normal scrolling. */
+    /* Footer reveal: the closing stage waits underneath the method.
+       Once the method unpins, its opaque curtain moves away with the page. */
+    .consulting-page #contato {
+      position: relative;
+      z-index: 1;
+      margin-top: calc(-1 * var(--section-screen));
+      background: transparent;
+      /* Direct links land on the fully revealed stage. */
+      scroll-margin-top: calc(var(--header-offset) + 1px - var(--section-screen));
+    }
+    /* In-flow space lets the sticky stage travel until the end of the page. */
+    .consulting-page #contato::after {
+      content: "";
+      display: block;
+      height: var(--section-screen);
+    }
+    .consulting-page .closing-stage {
+      position: sticky;
+      top: calc(var(--header-offset) + 1px);
+    }
+    /* Keyboard navigation must never leave focused actions behind the curtain. */
+    .consulting-page #contato:focus-within { z-index: 4; }
+    .consulting-page .closing-about {
+      scroll-margin-top: calc(var(--header-offset) + 1px - var(--section-screen));
+    }
+
+    /* Give readers a moment with the complete method before the reveal. */
 
     @supports (timeline-scope: --process-story) and (animation-timeline: --process-story) and (view-timeline-inset: 50% 49%) {
       .consulting-page .section-nav a[href="#services"] {
@@ -896,6 +989,9 @@ body.consulting-page {
       }
       .consulting-page .section-nav a[href="#process"] {
         animation-range: cover calc(55vh - var(--header-offset) - 1px) cover 100%, 99% 100%;
+      }
+      .consulting-page .section-nav a[href="#contato"] {
+        animation-range: cover var(--section-screen) cover 100%, 99% 100%;
       }
     }
   }
