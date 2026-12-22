@@ -221,17 +221,103 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     }
   }
 
-  // Keep the browser's fragment links, scroll margins, focus and history intact.
-  // Cancel residual wheel inertia before native anchor navigation.
+  // Sticky stages do not have stable visual offsets. Use their in-flow stories
+  // and the same containment ranges as the CSS scroll-driven animations.
+  function sectionDestination(hash: string): number | undefined {
+    const root = document.scrollingElement;
+    if (!root) return;
+    const maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+    const clamp = (y: number) => Math.max(0, Math.min(maxScroll, y));
+    const topOf = (element: Element) => element.getBoundingClientRect().top + window.scrollY;
+    const scrollMargin = (element: Element) => parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+    const viewportHeight = root.clientHeight;
+
+    if (hash === '#intro') return 0;
+
+    const section = document.getElementById(hash.slice(1));
+    if (!section) return;
+
+    if (hash === '#contato') {
+      const stage = section.querySelector('.closing-stage');
+      if (stage && getComputedStyle(stage).position === 'sticky') return maxScroll;
+      return; // Keep normal fragment navigation in the stacked/mobile layout.
+    }
+
+    const storyClasses: Record<string, string> = {
+      '#problems': 'problem',
+      '#services': 'services',
+      '#process': 'process',
+    };
+    const storyClass = storyClasses[hash];
+    if (!storyClass) return;
+    const story = section.querySelector(`.${storyClass}-story`);
+    const stage = section.querySelector(`.${storyClass}-stage`);
+    if (!story || !stage || getComputedStyle(stage).position !== 'sticky') return;
+
+    const stickyTop = parseFloat(getComputedStyle(stage).top);
+    if (!Number.isFinite(stickyTop)) return;
+
+    if (hash === '#problems') {
+      // The first phrase is already opaque at the beginning of its timeline.
+      // The section margin includes the opening handoff when it is enabled.
+      return clamp(topOf(story) - Math.min(stickyTop, scrollMargin(section)) + 2);
+    }
+
+    const start = topOf(story) - stickyTop;
+    let endInset = 0;
+    if (hash === '#services') {
+      // The method overlaps the services story; its anchor margin encodes
+      // the handoff distance used as the negative bottom view-timeline inset.
+      const process = document.getElementById('process');
+      if (process && getComputedStyle(process.querySelector('.process-stage') ?? process).position === 'sticky') {
+        endInset = Math.max(0, stickyTop - scrollMargin(process));
+      }
+    }
+    const travel = Math.max(0, story.getBoundingClientRect().height - (viewportHeight - stickyTop + endInset));
+    // Services: two rows substantially in view, heading at the top.
+    // Method: all three steps and connectors fully revealed.
+    const progress = hash === '#services' ? 0.77 : 0.86;
+    return clamp(start + progress * travel);
+  }
+
+  // Preserve ordinary links and modified clicks. Only the navigation and the
+  // hero CTA use the deliberately chosen scroll positions.
   document.addEventListener('click', (event) => {
     if (
-      !scroller || event.defaultPrevented || event.button !== 0 ||
+      event.defaultPrevented || event.button !== 0 ||
       event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
       !(event.target instanceof Element)
     ) return;
 
-    const link = event.target.closest('a[href^="#"]');
-    if (link) scroller.reset();
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    scroller?.reset();
+
+    if (!link.matches('.section-nav a, a.text-cta')) return;
+    const hash = link.hash;
+    const destination = sectionDestination(hash);
+    if (destination === undefined) return;
+
+    event.preventDefault();
+    if (window.location.hash !== hash) history.pushState(null, '', hash);
+
+    // Keep the destination reachable from the keyboard without triggering
+    // another native scroll to the sticky section.
+    const focusDestination = () => {
+      if (event.detail !== 0) return;
+      const section = document.getElementById(hash.slice(1));
+      if (!section || document.activeElement !== link) return;
+      section.setAttribute('tabindex', '-1');
+      section.focus({ preventScroll: true });
+    };
+
+    if (scroller) {
+      scroller.scrollTo(destination, { onComplete: focusDestination });
+    } else {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: destination, behavior: reduced ? 'instant' : 'smooth' });
+      focusDestination();
+    }
   });
 
   // Keyboard scrolling stays native even if wheel inertia is still running.
