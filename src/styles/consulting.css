@@ -68,8 +68,6 @@ body.consulting-page {
 }
 .consulting-page .section-nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .consulting-page #content, .consulting-page main > section { scroll-margin-top: calc(var(--header-offset) + .75rem); }
-/* Keep the final section visible at the reading line even at the end of the page. */
-.consulting-page main > .contact { min-height: calc(45vh + 2px); }
 
 /* Progress and section highlighting are progressive enhancements, without JS. */
 @supports (animation-timeline: scroll(root block)) {
@@ -105,22 +103,34 @@ body.consulting-page {
   .consulting-page #contato { view-timeline-name: --contact; }
 
   .consulting-page .section-nav a {
-    animation: consulting-current 1ms linear;
-    animation-timeline: var(--section-timeline);
-    animation-range: cover;
+    /* At the end of the page, select Contact even if it is shorter than the reading band. */
+    animation: consulting-current 1ms linear, consulting-nav-inactive 1ms linear forwards;
+    animation-timeline: var(--section-timeline), scroll(root block);
+    animation-range: cover, 99% 100%;
   }
   .consulting-page .section-nav a[href="#intro"] { --section-timeline: --intro; }
   .consulting-page .section-nav a[href="#problems"] { --section-timeline: --problems; }
   .consulting-page .section-nav a[href="#services"] { --section-timeline: --services; }
   .consulting-page .section-nav a[href="#process"] { --section-timeline: --process; }
   .consulting-page .section-nav a[href="#about"] { --section-timeline: --about; }
-  .consulting-page .section-nav a[href="#contato"] { --section-timeline: --contact; }
+  .consulting-page .section-nav a[href="#contato"] {
+    --section-timeline: --contact;
+    animation-name: consulting-current, consulting-current;
+  }
 }
 @keyframes consulting-current {
   from, to {
     color: #174b82;
     background-color: #edf4fa;
     border-bottom-color: #1a5cac;
+  }
+}
+
+@keyframes consulting-nav-inactive {
+  from, to {
+    color: inherit;
+    background-color: transparent;
+    border-bottom-color: transparent;
   }
 }
 
@@ -228,6 +238,10 @@ body.consulting-page {
 .consulting-page .section-soft { background: #e9e9e9; border-color: #e8edf1; }
 .consulting-page .service-list { list-style: none; margin: 0; padding: 0; }
 .consulting-page .service-list li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.25rem 2rem; padding: 1.35rem 0; border-top: 1px solid #d7e0e6; }
+.consulting-page .service-list li:first-child { border-top: 0; }
+.consulting-page .service-list h3 { display: flex; align-items: flex-start; gap: .65rem; }
+.consulting-page .service-list h3 span { min-width: 0; overflow-wrap: anywhere; }
+.consulting-page .service-icon { display: block; width: 1.4rem; height: 1.4rem; flex: none; color: #1a5cac; }
 .consulting-page .service-list p { color: #425469; margin: 0; }
 
 .consulting-page .process > h2 { margin-bottom: .75rem; }
@@ -273,7 +287,7 @@ body.consulting-page {
 .consulting-page .contact { padding-bottom: 3rem; }
 .consulting-page .contact > .narrow { max-width: 100%; }
 .consulting-page .contact > .narrow > p:first-of-type { font-size: 1.15rem; color: #425469; }
-.consulting-page .contact-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin: 2rem 0 1.2rem; }
+.consulting-page .contact-actions { display: flex; flex-wrap: wrap; gap: .85rem; margin: 2rem 0 0; }
 .consulting-page .contact-actions a { display: inline-flex; justify-content: center; align-items: center; gap: .65rem; min-height: 3.35rem; padding: .85rem 1.3rem; border: 1px solid #213a50; border-radius: .4rem; font-weight: 650; text-decoration: none; }
 .consulting-page .contact-actions .contact-primary { background: #213a50; color: #fff; }
 .consulting-page .contact-actions .contact-primary:hover { background: #304f69; }
