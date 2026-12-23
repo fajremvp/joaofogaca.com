@@ -128,7 +128,8 @@ body.consulting-page {
   from, to {
     color: #0055d4;
     background-color: #eaf2ff;
-    border-bottom-color: #0067ff;
+    border-bottom-color: var(--nav-active-bottom, #0067ff);
+    border-right-color: var(--nav-active-right, transparent);
   }
 }
 
@@ -136,12 +137,14 @@ body.consulting-page {
   from {
     color: #0055d4;
     background-color: #eaf2ff;
-    border-bottom-color: #0067ff;
+    border-bottom-color: var(--nav-active-bottom, #0067ff);
+    border-right-color: var(--nav-active-right, transparent);
   }
   to {
     color: inherit;
     background-color: transparent;
     border-bottom-color: transparent;
+    border-right-color: transparent;
   }
 }
 
@@ -150,22 +153,122 @@ body.consulting-page {
     color: inherit;
     background-color: transparent;
     border-bottom-color: transparent;
+    border-right-color: transparent;
   }
 }
 
-@media (max-width: 62rem) {
-  body.consulting-page { --header-offset: 8.1rem; }
+.consulting-page .mobile-menu { display: none; }
+
+@media (width < 64rem) {
+  body.consulting-page { --header-offset: 4rem; }
   .consulting-page .header-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: .35rem 1rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: .5rem;
   }
-  .consulting-page .section-nav { grid-column: 1 / -1; grid-row: 2; }
-  .consulting-page .locale-switch { grid-column: 2; grid-row: 1; }
-  .consulting-page .section-nav ul { justify-content: flex-start; }
-}
-@media (max-width: 34rem) {
-  .consulting-page .section-nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .15rem; }
-  .consulting-page .section-nav a { padding-inline: .15rem; }
+  .consulting-page .header-inner.wrap {
+    width: 100%;
+    margin-inline: 0;
+    padding-inline: 0 1.15rem;
+  }
+  .consulting-page .header-inner > :is(.section-nav, .locale-switch) { display: none; }
+  .consulting-page .header-inner > .site-name {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .consulting-page .mobile-menu {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .consulting-page .mobile-menu summary {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 3rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .consulting-page .mobile-menu summary::-webkit-details-marker { display: none; }
+  .consulting-page .mobile-menu summary:focus-visible { outline: 3px solid #0067ff; outline-offset: 2px; }
+  .consulting-page .mobile-menu summary svg { width: 1.5rem; height: 1.5rem; }
+  .consulting-page .mobile-menu .menu-close-icon,
+  .consulting-page .mobile-menu[open] .menu-open-icon { display: none; }
+  .consulting-page .mobile-menu[open] .menu-close-icon { display: block; }
+  /* Dim the uncovered page; clicking outside the drawer closes the menu. */
+  .consulting-page .consulting-header:has(.mobile-menu[open])::before {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100dvh - var(--header-offset) - 1px);
+    background: rgb(0 0 0 / .24);
+  }
+  .consulting-page .mobile-menu-panel {
+    position: absolute;
+    z-index: 1;
+    inset: 100% auto auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    width: min(100%, max(50%, 12rem));
+    height: calc(100dvh - var(--header-offset) - 1px);
+    background: #fff;
+    padding: .75rem .85rem max(.75rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .consulting-page .mobile-menu:not([open]) .mobile-menu-panel { display: none; }
+  .consulting-page .mobile-menu-panel > nav { flex-shrink: 0; }
+  .consulting-page .mobile-menu .section-nav {
+    /* Let each label start at the left edge of the drawer. */
+    display: block;
+    align-self: stretch;
+    margin-inline: -.85rem;
+  }
+  .consulting-page .mobile-menu .section-nav ul {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: start;
+    justify-items: start;
+    gap: .15rem;
+    margin: 0;
+    padding: 0;
+  }
+  .consulting-page .mobile-menu .section-nav li {
+    width: auto;
+    max-width: 100%;
+    margin: 0;
+  }
+  .consulting-page .mobile-menu .section-nav a {
+    --nav-active-bottom: transparent;
+    --nav-active-right: #0067ff;
+    border-bottom: 0;
+    border-right: 3px solid transparent;
+    justify-content: flex-start;
+    width: max-content;
+    max-width: 100%;
+    min-height: 3rem;
+    padding: .65rem .75rem;
+    font-size: 1rem;
+    text-align: left;
+  }
+  .consulting-page .mobile-menu .section-nav a:focus-visible { outline-offset: -3px; }
+  .consulting-page .mobile-menu .locale-switch {
+    justify-content: center;
+    border-top: 1px solid #dfe5ea;
+    margin-top: auto;
+    padding-top: .5rem;
+  }
+  .consulting-page .mobile-menu .locale-switch a,
+  .consulting-page .mobile-menu .locale-switch [aria-current] {
+    display: grid;
+    place-items: center;
+    min-width: 3rem;
+    min-height: 3rem;
+  }
 }
 @media (max-height: 26rem) {
   /* On very short viewports, preserve usable reading and keyboard space. */
@@ -297,8 +400,8 @@ body.consulting-page {
 }
 
 /* Scroll-driven sequence: three waves of four phrases, then the conclusion.
-   Keep the static layout on small/short screens and with reduced motion. */
-@media (min-width: 64rem) and (min-height: 42rem) and (prefers-reduced-motion: no-preference) {
+   Keep the static layout on very short/narrow screens and with reduced motion. */
+@media (min-width: 20rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
   @supports (view-timeline-name: --problem-story) and (view-timeline-inset: 5rem 0px) and (animation-timeline: --problem-story) and (animation-range: contain calc(0% + 2%) contain 25%) {
     .consulting-page #problems { padding-block: 0; }
     .consulting-page .problem-story {
@@ -627,7 +730,7 @@ body.consulting-page {
   animation: none;
 }
 
-/* On touch-sized screens, allow manual swiping rather than autoplay. */
+/* Manual touch swiping is the fallback when the pinned scenes are unavailable. */
 @media screen and (max-width: 62rem) and (prefers-reduced-motion: no-preference) {
   .consulting-page .service-marquee-rows { width: 100%; }
   .consulting-page .service-marquee-viewport {
@@ -648,10 +751,10 @@ body.consulting-page {
   }
 }
 
-/* Opening and challenges share one stage on sufficiently large screens.
+/* Opening and challenges share one stage on suitable viewports.
    The wheel advances the crossfade, not the vertical position of either layer. */
-@media screen and (min-width: 64rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
-  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) {
+@media screen and (min-width: 20rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
     .consulting-page .consulting-opening {
       --opening-transition: 38svh;
       display: grid;
@@ -702,7 +805,7 @@ body.consulting-page {
 
 /* Challenges hand off to services in the same viewport. Scroll controls
    both the crossfade and the horizontal passage of the two service rows. */
-@media screen and (min-width: 64rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
+@media screen and (min-width: 20rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
   @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
     body.consulting-page {
       --services-handoff: 38svh;
@@ -900,7 +1003,7 @@ body.consulting-page {
 }
 
 @keyframes consulting-services-heading-up {
-  from { transform: translateY(clamp(8rem, 22svh, 15rem)); }
+  from { transform: translateY(var(--services-heading-shift, clamp(8rem, 22svh, 15rem))); }
   to { transform: translateY(0); }
 }
 
@@ -914,9 +1017,9 @@ body.consulting-page {
   to { transform: translateX(0); }
 }
 
-/* On large viewports, give each section at least one complete screen
+/* On suitable viewports, give each section at least one complete screen
    below the sticky header. Content can still grow when it needs more room. */
-@media screen and (min-width: 64rem) and (min-height: 50rem) {
+@media screen and (min-width: 20rem) and (min-height: 36rem) {
   .consulting-page {
     --section-screen: calc(100svh - var(--header-offset) - 1px);
   }
@@ -928,7 +1031,7 @@ body.consulting-page {
 
 /* The method slides down over the final services frame like a curtain.
    Both stages stay pinned during the transition; only the curtain moves. */
-@media screen and (min-width: 64rem) and (min-height: 50rem) and (prefers-reduced-motion: no-preference) {
+@media screen and (min-width: 20rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
   @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
     body.consulting-page {
       --process-handoff: 38svh;
@@ -1101,4 +1204,120 @@ body.consulting-page {
 @keyframes consulting-process-marker-reveal {
   from { opacity: 0; transform: scale(.78); }
   to { opacity: 1; transform: scale(1); }
+}
+
+
+/* Compact scenes: keep the desktop choreography, not its desktop dimensions.
+   The static layout remains available for very short/narrow screens,
+   reduced motion and browsers without scroll-driven animations. */
+@media screen and (min-width: 20rem) and (width < 64rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
+    body.consulting-page {
+      --services-heading-shift: clamp(6rem, 24svh, 13rem);
+    }
+
+    .consulting-page .problem-stage { padding-block: 1rem; }
+    .consulting-page .problem-group ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    .consulting-page .problem-group li:nth-child(n) {
+      width: 100%;
+      min-height: 4.5rem;
+      padding: .8rem;
+      font-size: clamp(.94rem, 2.6vw, 1.25rem);
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .consulting-page .services-stage {
+      padding-block: 1rem;
+      gap: clamp(1rem, 3svh, 2rem);
+    }
+    .consulting-page .services-stage .service-marquee { min-width: 0; }
+    .consulting-page .services-stage .service-marquee-rows { gap: .7rem; }
+    .consulting-page .services-stage .service-marquee-viewport {
+      overflow: clip;
+      scroll-snap-type: none;
+      padding-block-end: 0;
+    }
+    .consulting-page .services-stage .service-list li {
+      flex-basis: min(82cqw, 20rem);
+      width: min(82cqw, 20rem);
+      padding: .9rem;
+      gap: .5rem;
+    }
+    .consulting-page .services-stage .service-list h3 { font-size: 1.05rem; gap: .4rem; }
+    .consulting-page .services-stage .service-list p { font-size: .94rem; line-height: 1.45; }
+    .consulting-page .services-stage .service-icon { width: 1.4rem; height: 1.4rem; }
+
+    .consulting-page .process-curtain { padding-block: 1rem; }
+    .consulting-page .process-content { gap: clamp(1.25rem, 4svh, 2rem); }
+    .consulting-page .process-stage .process-steps li { padding-bottom: 1.35rem; }
+    .consulting-page .process-stage .process-steps li:last-child { padding-bottom: 0; }
+    .consulting-page .process-stage .process-steps p { margin-bottom: 0; }
+  }
+}
+
+@media screen and (min-width: 20rem) and (max-width: 48rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
+    .consulting-page .hero {
+      min-height: min-content;
+      height: var(--services-stage-height);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .consulting-page .hero-copy { padding-block: clamp(1rem, 3svh, 2rem) .5rem; }
+    .consulting-page .hero h1 { font-size: clamp(1.85rem, 7vw, 3.5rem); margin-bottom: .9rem; }
+    .consulting-page .profession { font-size: 1rem; margin-bottom: .5rem; }
+    .consulting-page .hero-intro { font-size: clamp(.98rem, 2.5vw, 1.15rem); line-height: 1.5; margin-bottom: .5rem; }
+    .consulting-page .hero a.text-cta { min-height: 3rem; margin-top: .25rem; padding: .65rem .85rem; }
+    .consulting-page .hero-portrait {
+      min-height: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+    }
+
+    .consulting-page :is(.problem-conclusion, .services-stage .section-heading, .process-heading) h2 {
+      font-size: clamp(1.7rem, 6.5vw, 3rem);
+      margin-bottom: .65rem;
+    }
+    .consulting-page :is(.problem-conclusion, .services-stage .section-heading, .process-heading) p {
+      font-size: clamp(.98rem, 2.5vw, 1.2rem);
+      line-height: 1.45;
+    }
+
+    .consulting-page .process-content { gap: 1.5rem; }
+    .consulting-page .process-stage .process-steps { margin-left: 1rem; }
+    .consulting-page .process-stage .process-steps li { padding-left: 2rem; }
+    .consulting-page .process-stage .step-marker { left: -1.1rem; width: 2.1rem; height: 2.1rem; }
+    .consulting-page .process-stage .step-marker svg { width: 1rem; height: 1rem; }
+    .consulting-page .process-stage .process-steps h3 { font-size: 1.05rem; margin-bottom: .35rem; }
+    .consulting-page .process-stage .process-steps p { font-size: .94rem; line-height: 1.45; }
+
+    .consulting-page .closing-stage { padding-block: 2rem; }
+    .consulting-page .closing-grid { gap: 1.5rem; }
+    .consulting-page .contact-actions a { min-height: 3.5rem; padding: .9rem; }
+  }
+}
+
+
+@media screen and (min-width: 20rem) and (max-width: 48rem) and (min-height: 36rem) and (max-height: 44rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
+    .consulting-page .services-stage { padding-block: .75rem; gap: .8rem; }
+    .consulting-page .services-stage .service-marquee-list { padding-inline: .75rem; }
+    .consulting-page .services-stage .service-list li {
+      flex-basis: min(90cqw, 20rem);
+      width: min(90cqw, 20rem);
+      padding: .7rem;
+      gap: .4rem;
+    }
+    .consulting-page .services-stage .service-list h3 { font-size: 1rem; }
+    .consulting-page .services-stage .service-list p { font-size: .9rem; line-height: 1.4; }
+    .consulting-page .process-content { gap: 1rem; }
+    .consulting-page .process-stage .process-steps li { padding-bottom: 1rem; }
+    .consulting-page .process-stage .process-steps li:last-child { padding-bottom: 0; }
+  }
 }

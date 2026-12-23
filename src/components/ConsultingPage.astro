@@ -195,9 +195,9 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 <script>
   import type Lenis from 'lenis';
 
-  // Only enhance wheel scrolling on desktop-sized viewports with a precise pointer.
+  // Enhance wheel scrolling on suitable viewports with a precise pointer; keep native touch scrolling.
   const desktop = window.matchMedia(
-    '(min-width: 64rem) and (min-height: 50rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    '(min-width: 20rem) and (min-height: 36rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
   );
 
   let scroller: Lenis | undefined;
@@ -289,9 +289,34 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     const travel = Math.max(0, story.getBoundingClientRect().height - (viewportHeight - stickyTop + endInset));
     // Services: two rows substantially in view, heading at the top.
     // Method: all three steps and connectors fully revealed.
-    const progress = hash === '#services' ? 0.77 : 0.86;
+    // On narrow screens, land near the first complete service card.
+    const compact = window.matchMedia('(width < 64rem)').matches;
+    const progress = hash === '#services' ? (compact ? 0.34 : 0.77) : 0.86;
     return clamp(start + progress * travel);
   }
+
+  const mobileMenu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  const menuToggle = mobileMenu?.querySelector('summary');
+  const compactHeader = window.matchMedia('(width < 64rem)');
+
+  function closeMobileMenu(restoreFocus = false) {
+    if (!mobileMenu?.open) return;
+    mobileMenu.open = false;
+    if (restoreFocus) menuToggle?.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (mobileMenu?.open && event.target instanceof Node && !mobileMenu.contains(event.target)) {
+      closeMobileMenu(mobileMenu.contains(document.activeElement));
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu?.open) {
+      event.preventDefault();
+      closeMobileMenu(true);
+    }
+  });
+  compactHeader.addEventListener('change', () => closeMobileMenu());
 
   // Preserve ordinary links and modified clicks. Only the navigation and the
   // hero CTA use the deliberately chosen scroll positions.
@@ -343,6 +368,9 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         window.scrollTo({ top: destination, behavior: 'instant' });
       }
       focusDestination();
+      if (mobileMenu?.contains(link)) {
+        closeMobileMenu(mobileMenu.contains(document.activeElement));
+      }
     } else if (scroller) {
       scroller.scrollTo(destination, { onComplete: focusDestination });
     } else {
@@ -387,6 +415,27 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         {pt ? <><span aria-current="page">PT</span><span aria-hidden="true">/</span><a href={alternatePath} lang="en" hreflang="en">EN</a></>
             : <><a href={alternatePath} lang="pt-BR" hreflang="pt-BR">PT</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></>}
       </nav>
+      <details class="mobile-menu">
+        <summary aria-label={pt ? 'Menu de navegação' : 'Navigation menu'}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path class="menu-open-icon" d="M3 6h18M3 12h18M3 18h18"/>
+            <path class="menu-close-icon" d="m5 5 14 14M19 5 5 19"/>
+          </svg>
+        </summary>
+        <div class="mobile-menu-panel" data-lenis-prevent>
+          <nav class="section-nav" aria-label={t.nav}>
+            <ul>
+              {sections.map(({ id, label }) => (
+                <li><a href={`#${id}`}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <nav class="locale-switch" aria-label={t.language}>
+            {pt ? <><span aria-current="page">PT</span><span aria-hidden="true">/</span><a href={alternatePath} lang="en" hreflang="en">EN</a></>
+                : <><a href={alternatePath} lang="pt-BR" hreflang="pt-BR">PT</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></>}
+          </nav>
+        </div>
+      </details>
     </div>
   </header>
 
