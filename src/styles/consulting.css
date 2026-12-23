@@ -771,6 +771,58 @@ body.consulting-page {
       margin: 0 auto;
     }
 
+    /* A staggered vertical letter flip replaces the heading crossfade.
+       The outgoing title uses the same timeline as the incoming title. */
+    @supports (timeline-scope: --services-story) {
+      body.consulting-page {
+        timeline-scope: --intro, --problems, --services, --process, --contact, --services-story;
+      }
+      .consulting-page .services-stage {
+        animation-name: consulting-services-surface;
+      }
+      .consulting-page .services-stage > .wrap {
+        animation: consulting-services-heading-up 1ms ease-in-out both;
+        animation-timeline: --services-story;
+        animation-range: contain var(--services-handoff)
+          contain calc(var(--services-handoff) + 22svh);
+      }
+
+      .consulting-page :is(#problems-title, #help-title) .title-word {
+        display: inline-block;
+        white-space: nowrap;
+      }
+      .consulting-page :is(#problems-title, #help-title) .title-letter {
+        display: inline-block;
+        transform-origin: center;
+        animation-duration: 1ms;
+        animation-timing-function: ease-in-out;
+        animation-fill-mode: both;
+        animation-timeline: --services-story;
+      }
+      .consulting-page #problems-title .title-letter {
+        animation-name: consulting-letter-out;
+        animation-range: contain calc(var(--services-handoff) * (.02 + .19 * var(--letter-progress)))
+          contain calc(var(--services-handoff) * (.26 + .19 * var(--letter-progress)));
+      }
+      .consulting-page #help-title .title-letter {
+        animation-name: consulting-letter-in;
+        animation-range: contain calc(var(--services-handoff) * (.36 + .22 * var(--letter-progress)))
+          contain calc(var(--services-handoff) * (.72 + .22 * var(--letter-progress)));
+      }
+      .consulting-page .problem-conclusion p {
+        animation: consulting-problem-conclusion 1ms ease-out both,
+          consulting-subtitle-out 1ms ease-in-out forwards;
+        animation-timeline: --problem-story, --services-story;
+        animation-range: contain 87% contain 94%,
+          contain 0px contain calc(var(--services-handoff) * .30);
+      }
+      .consulting-page .services-stage .section-heading p {
+        animation: consulting-subtitle-in 1ms ease-out both;
+        animation-timeline: --services-story;
+        animation-range: contain calc(var(--services-handoff) * .66) contain var(--services-handoff);
+      }
+    }
+
     .consulting-page .services-stage .service-marquee-rows {
       width: 100%;
     }
@@ -814,6 +866,32 @@ body.consulting-page {
 @keyframes consulting-services-crossfade {
   from { opacity: 0; visibility: hidden; }
   to { opacity: 1; visibility: visible; }
+}
+
+@keyframes consulting-services-surface {
+  0% { background-color: transparent; visibility: hidden; }
+  32% { background-color: transparent; visibility: visible; }
+  80%, 100% { background-color: #e9e9e9; visibility: visible; }
+}
+
+@keyframes consulting-letter-out {
+  from { transform: perspective(8em) rotateX(0deg); }
+  to { transform: perspective(8em) rotateX(-90deg) scaleY(0); }
+}
+
+@keyframes consulting-letter-in {
+  from { transform: perspective(8em) rotateX(90deg) scaleY(0); }
+  to { transform: perspective(8em) rotateX(0deg); }
+}
+
+@keyframes consulting-subtitle-out {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes consulting-subtitle-in {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @keyframes consulting-services-heading-in {

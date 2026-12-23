@@ -22,7 +22,7 @@ const content = {
     description: 'Entenda seus processos, avalie alternativas e coloque melhorias em prática com apoio em tecnologia.',
     nav: 'Navegação principal',
     language: 'Selecionar idioma',
-    eyebrow: 'Olá, sou João Fogaça.',
+    eyebrow: 'Olá, sou João Fogaça',
     hero: { before: 'Tecnologia é o meio. ', emphasis: 'Resolver o problema é o objetivo', after: '.' },
     intro: 'Atuo como consultor de processos e tecnologia, ajudando empresas a organizar suas operações, tomar decisões tecnológicas e implementar soluções adequadas às suas necessidades.',
     heroLink: 'Agendar uma conversa gratuita',
@@ -88,7 +88,7 @@ const content = {
     description: 'A practical approach to understanding business operations, assessing options and implementing worthwhile improvements.',
     nav: 'Main navigation',
     language: 'Choose language',
-    eyebrow: 'Hi, I’m João Fogaça.',
+    eyebrow: 'Hi, I’m João Fogaça',
     hero: { before: 'Technology is a means to an end. ', emphasis: 'Solving the problem is what matters', after: '.' },
     intro: 'As a business process and technology consultant, I help companies organize their operations, make informed technology decisions and implement solutions that fit their needs.',
     heroLink: 'Schedule a free consultation',
@@ -167,6 +167,19 @@ const serviceIcons = {
 } as const;
 
 const t = content[lang];
+
+// Keep words intact while assigning a scroll stagger to each letter.
+function titleWords(title: string) {
+  const count = Array.from(title.replace(/ /g, '')).length;
+  let index = 0;
+  return title.split(' ').map((word) =>
+    Array.from(word).map((letter) => ({
+      letter,
+      progress: index++ / Math.max(1, count - 1),
+    }))
+  );
+}
+
 const alternatePath = pt ? '/en/consulting' : '/pt/consultorias';
 const sections = [
   { id: 'intro', label: pt ? 'Início' : 'Home' },
@@ -295,7 +308,18 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
     if (!link.matches('.section-nav a, a.text-cta')) return;
     const hash = link.hash;
-    const destination = sectionDestination(hash);
+    const isMenuLink = link.matches('.section-nav a');
+    let destination = sectionDestination(hash);
+
+    // Also jump directly in the normal stacked/mobile layout.
+    if (destination === undefined && isMenuLink) {
+      const section = document.getElementById(hash.slice(1));
+      if (section) {
+        const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+        destination = Math.max(0, section.getBoundingClientRect().top + window.scrollY - margin);
+      }
+    }
+
     if (destination === undefined) return;
 
     event.preventDefault();
@@ -311,7 +335,15 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       section.focus({ preventScroll: true });
     };
 
-    if (scroller) {
+    if (isMenuLink) {
+      // Skip intermediate scroll-driven scenes and land on the selected frame.
+      if (scroller) {
+        scroller.scrollTo(destination, { immediate: true });
+      } else {
+        window.scrollTo({ top: destination, behavior: 'instant' });
+      }
+      focusDestination();
+    } else if (scroller) {
       scroller.scrollTo(destination, { onComplete: focusDestination });
     } else {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -391,7 +423,9 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
               ))}
             </div>
             <div class="problem-conclusion">
-              <h2 id="problems-title">{t.problemsTitle}</h2>
+              <h2 id="problems-title" aria-label={t.problemsTitle}>
+                <span aria-hidden="true">{titleWords(t.problemsTitle).map((word, i) => <>{i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>
+              </h2>
               <p>{t.problemsIntro}</p>
             </div>
           </div>
@@ -404,7 +438,9 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         <div class="services-stage">
           <div class="wrap">
             <div class="section-heading">
-              <h2 id="help-title">{t.helpTitle}</h2>
+              <h2 id="help-title" aria-label={t.helpTitle}>
+                <span aria-hidden="true">{titleWords(t.helpTitle).map((word, i) => <>{i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>
+              </h2>
               <p>{t.helpIntro}</p>
             </div>
           </div>
