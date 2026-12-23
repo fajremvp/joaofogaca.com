@@ -1,0 +1,531 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/consulting.css';
+import 'lenis/dist/lenis.css';
+
+interface Props {
+  lang: 'pt' | 'en';
+}
+
+const { lang } = Astro.props;
+const pt = lang === 'pt';
+const home = pt ? '/pt' : '/en';
+const cv = `${home}/cv`;
+const email = pt ? 'contato@joaofogaca.com' : 'contact@joaofogaca.com';
+
+const whatsappDisplay = '+55 (49) 99154-7910';
+const whatsappNumber = whatsappDisplay.replace(/\D/g, '');
+
+const content = {
+  pt: {
+    title: 'Consultorias - João Fogaça',
+    description: 'Entenda seus processos, avalie alternativas e coloque melhorias em prática com apoio em tecnologia.',
+    nav: 'Navegação principal',
+    language: 'Selecionar idioma',
+    eyebrow: 'Olá, sou João Fogaça',
+    hero: { before: 'Tecnologia é o meio. ', emphasis: 'Resolver o problema é o objetivo', after: '.' },
+    intro: 'Atuo como consultor de processos e tecnologia, ajudando empresas a organizar suas operações, tomar decisões tecnológicas e implementar soluções adequadas às suas necessidades.',
+    heroLink: 'Agendar uma conversa gratuita',
+    problemsTitle: 'Alguma destas situações parece familiar?',
+    problemsIntro: 'Nem sempre o desafio começa com uma questão técnica. Muitas vezes, ele aparece na rotina.',
+    problems: [
+      { title: 'Processos e gestão', items: [
+        'Tudo na empresa precisa passar por mim.',
+        'Nossa empresa cresceu, mas nossa tecnologia não acompanhou.',
+        'Precisamos de alguém para conduzir nossos projetos tecnológicos.',
+        'Precisamos de um sistema, mas não sabemos qual.',
+      ] },
+      { title: 'Sistemas e operação', items: [
+        'Nossas ferramentas não conversam entre si.',
+        'Queremos utilizar inteligência artificial, mas não sabemos como.',
+        'Gostaríamos de automatizar parte do nosso atendimento.',
+        'Não sabemos se nossos dados estão realmente protegidos.',
+      ] },
+      { title: 'Presença e crescimento', items: [
+        'Nossa empresa é boa no que faz, mas poucas pessoas nos conhecem.',
+        'Queremos fortalecer nossa presença digital.',
+        'Queremos escalar nossas vendas online.',
+        'Queremos transformar nosso negócio local em um negócio digital.',
+      ] },
+    ],
+    helpTitle: 'Como posso ajudar?',
+    helpIntro: 'Minha atuação abrange desde o entendimento dos processos até a execução técnica, conforme as necessidades do projeto.',
+    services: [
+      { icon: 'processes', name: 'Processos', detail: 'Mapeamento de atividades, requisitos, gargalos e responsabilidades.' },
+      { icon: 'strategy', name: 'Planejamento estratégico', detail: 'Avaliação de viabilidade, organização de alternativas, prioridades e etapas para iniciativas de tecnologia.' },
+      { icon: 'automation', name: 'IA e automação', detail: 'Identificação de aplicações de inteligência artificial e automatização de atividades repetitivas e processos operacionais.' },
+      { icon: 'management', name: 'Sistemas de gestão empresarial', detail: 'Avaliação, seleção e implantação de ferramentas de gestão, atendimento e relacionamento com clientes.' },
+      { icon: 'software', name: 'Desenvolvimento de software', detail: 'Planejamento e desenvolvimento de soluções personalizadas para necessidades específicas do negócio.' },
+      { icon: 'integrations', name: 'Integrações', detail: 'Avaliação e implementação da comunicação entre sistemas, plataformas e APIs.' },
+      { icon: 'data', name: 'Dados e informações', detail: 'Organização, tratamento e análise de dados para apoiar operações e decisões empresariais.' },
+      { icon: 'infrastructure', name: 'Infraestrutura de TI', detail: 'Avaliação e planejamento de servidores, redes, ambientes virtualizados, armazenamento e estratégias de backup.' },
+      { icon: 'security', name: 'Segurança da informação', detail: 'Levantamento de riscos e melhoria das práticas de proteção de dados, controle de acessos e segurança dos sistemas.' },
+      { icon: 'presence', name: 'Presença digital e canais comerciais', detail: 'Análise de oportunidades para melhorar presença digital, canais de contato e processos comerciais.' },
+      { icon: 'training', name: 'Implementação e treinamento', detail: 'Apoio na configuração, nos testes, na documentação e na orientação de quem vai utilizar a solução.' },
+    ],
+    aboutTitle: 'Quem sou eu',
+    about: 'Sou João Fogaça, consultor de processos e tecnologia e estudante de Engenharia de Software na UDESC. Tenho experiência com processos empresariais, implantação de sistemas, integrações, automação e análise de dados. Meu trabalho é conectar as necessidades do negócio às possibilidades da tecnologia.',
+    aboutLinks: 'Veja minha trajetória no',
+    cvLabel: 'currículo',
+    and: 'ou no',
+    linkedinLabel: 'LinkedIn',
+    contactTitle: { before: 'Uma conversa inicial, ', emphasis: 'sem custo', after: '' },
+    contactIntro: 'A solução começa pela compreensão do problema. Ofereço uma análise inicial gratuita, presencial ou online, para entender as necessidades da sua empresa, identificar oportunidades de melhoria e avaliar como posso contribuir.',
+    contactReassurance: 'Sem compromisso e sem pressão. Se eu não puder ajudar ou perceber que outra pessoa seria mais indicada, vou dizer isso com sinceridade.',
+    whatsapp: 'Conversar pelo WhatsApp',
+    email: 'Enviar um e-mail',
+    whatsappMessage: 'Olá, João! Gostaria de conversar sobre uma análise inicial para minha empresa.',
+  },
+  en: {
+    title: 'Consulting - João Fogaça',
+    description: 'A practical approach to understanding business operations, assessing options and implementing worthwhile improvements.',
+    nav: 'Main navigation',
+    language: 'Choose language',
+    eyebrow: 'Hi, I’m João Fogaça',
+    hero: { before: 'Technology is a means to an end. ', emphasis: 'Solving the problem is what matters', after: '.' },
+    intro: 'As a business process and technology consultant, I help companies organize their operations, make informed technology decisions and implement solutions that fit their needs.',
+    heroLink: 'Schedule a free consultation',
+    problemsTitle: 'Does any of this sound familiar?',
+    problemsIntro: 'Technology challenges often show up as everyday operational problems.',
+    problems: [
+      { title: 'Operations and decision-making', items: [
+        'Every decision seems to end up on my desk.',
+        'Our business has grown, but our technology hasn’t kept up.',
+        'We need someone to take the lead on our technology projects.',
+        'We know we need a system, but we’re not sure which one.',
+      ] },
+      { title: 'Systems and workflows', items: [
+        'Our tools don’t work well together.',
+        'We want to use AI, but don’t know where it would help.',
+        'We would like to automate some of our customer support.',
+        'We’re not sure how well our data is protected.',
+      ] },
+      { title: 'Visibility and growth', items: [
+        'We do great work, but not enough people know about us.',
+        'We want a stronger online presence.',
+        'We want to grow our online sales.',
+        'We want to bring more of our local business online.',
+      ] },
+    ],
+    helpTitle: 'How can I help?',
+    helpIntro: 'I can support a project from understanding its workflows through to technical implementation, depending on what is needed.',
+    services: [
+      { icon: 'processes', name: 'Business processes', detail: 'Mapping workflows, requirements, bottlenecks and responsibilities.' },
+      { icon: 'strategy', name: 'Strategic planning', detail: 'Assessing feasibility, comparing options and defining priorities and practical steps for technology initiatives.' },
+      { icon: 'automation', name: 'AI and automation', detail: 'Identifying practical uses for artificial intelligence and automating repetitive tasks and operational workflows.' },
+      { icon: 'management', name: 'Business management systems', detail: 'Evaluating, selecting and implementing tools for business management, customer service and customer relationship management.' },
+      { icon: 'software', name: 'Software development', detail: 'Planning and developing custom software to meet specific business needs.' },
+      { icon: 'integrations', name: 'Integrations', detail: 'Assessing and implementing connections between systems, platforms and APIs.' },
+      { icon: 'data', name: 'Data and information', detail: 'Organizing, processing and analyzing data to support business operations and decision-making.' },
+      { icon: 'infrastructure', name: 'IT infrastructure', detail: 'Assessing and planning servers, networks, virtualized environments, storage and backup strategies.' },
+      { icon: 'security', name: 'Information security', detail: 'Identifying risks and improving practices for data protection, access control and system security.' },
+      { icon: 'presence', name: 'Digital presence and sales channels', detail: 'Exploring opportunities to improve online visibility, customer contact channels and sales processes.' },
+      { icon: 'training', name: 'Implementation and training', detail: 'Helping with setup, testing, documentation and guidance for the people using the tools.' },
+    ],
+    aboutTitle: 'About me',
+    about: 'I’m João Fogaça, a business process and technology consultant and a Software Engineering student at UDESC. I have experience in business processes, system implementation, integrations, automation and data analysis. My work is about connecting business needs with what technology can make possible.',
+    aboutLinks: 'More about my background in my',
+    cvLabel: 'CV',
+    and: 'or on',
+    linkedinLabel: 'LinkedIn',
+    contactTitle: { before: 'Start with a ', emphasis: 'free', after: ' conversation' },
+    contactIntro: 'Good solutions begin with understanding the problem. I offer a free initial assessment, online or in person, to understand your business needs, identify potential improvements and see where I could contribute.',
+    contactReassurance: "No obligation, no pressure. If I can't help or believe someone else would be better suited to your needs, I'll be honest with you.",
+    whatsapp: 'Message me on WhatsApp',
+    email: 'Send me an email',
+    whatsappMessage: 'Hi João! I would like to discuss a free initial assessment for my business.',
+  },
+} as const;
+
+// Decorative line icons, shared across both languages.
+const serviceIcons = {
+  processes: ['M3 3h6v6H3zM15 9h6v6h-6zM3 15h6v6H3zM9 6h3v6h3M9 18h3v-6'],
+  strategy: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z', 'm15.5 8.5-2 5-5 2 2-5 5-2Z'],
+  automation: ['M7 7h10v10H7zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4', 'm13 9-3 4h4l-3 3'],
+  management: ['M3 4h18v16H3zM3 9h18M9 9v11M12 13h6M12 16h3'],
+  software: ['m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16'],
+  integrations: ['M3 4h6v6H3zM15 14h6v6h-6zM9 7h6a3 3 0 0 1 3 3v4M6 10v4a3 3 0 0 0 3 3h6'],
+  data: ['M20 6c0 2-3.6 3-8 3S4 8 4 6s3.6-3 8-3 8 1 8 3Z', 'M4 6v12c0 2 3.6 3 8 3s8-1 8-3V6M4 12c0 2 3.6 3 8 3s8-1 8-3'],
+  infrastructure: ['M3 4h18v7H3zM3 13h18v7H3zM6 7.5h.01M6 16.5h.01M10 7.5h7M10 16.5h7'],
+  security: ['M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6l-8-3Z'],
+  presence: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z', 'M2 12h20M12 2c6 6 6 14 0 20M12 2c-6 6-6 14 0 20'],
+  training: ['M8 5H5v16h14V5h-3M9 3h6v4H9z', 'm8 13 2.5 2.5 5.5-5'],
+} as const;
+
+const t = content[lang];
+
+// Keep words intact while assigning a scroll stagger to each letter.
+function titleWords(title: string) {
+  const count = Array.from(title.replace(/ /g, '')).length;
+  let index = 0;
+  return title.split(' ').map((word) =>
+    Array.from(word).map((letter) => ({
+      letter,
+      progress: index++ / Math.max(1, count - 1),
+    }))
+  );
+}
+
+const alternatePath = pt ? '/en/consulting' : '/pt/consultorias';
+const sections = [
+  { id: 'intro', label: pt ? 'Início' : 'Home' },
+  { id: 'problems', label: pt ? 'Desafios' : 'Challenges' },
+  { id: 'services', label: pt ? 'Serviços' : 'Services' },
+  { id: 'contato', label: pt ? 'Contato' : 'Contact' },
+];
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t.whatsappMessage)}`;
+---
+
+
+<script>
+  import type Lenis from 'lenis';
+
+  // Enhance wheel scrolling on suitable viewports with a precise pointer; keep native touch scrolling.
+  const desktop = window.matchMedia(
+    '(min-width: 20rem) and (min-height: 36rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+  );
+
+  let scroller: Lenis | undefined;
+  let loading = false;
+
+  async function updateScroll() {
+    if (!desktop.matches) {
+      scroller?.destroy();
+      scroller = undefined;
+      return;
+    }
+
+    if (scroller || loading) return;
+    loading = true;
+
+    try {
+      const { default: SmoothScroll } = await import('lenis');
+      if (!desktop.matches || scroller) return;
+
+      scroller = new SmoothScroll({
+        autoRaf: true,
+        lerp: 0.075,
+        smoothWheel: true,
+        syncTouch: false,
+        smoothKeyboard: false,
+        anchors: false,
+        stopInertiaOnNavigate: true,
+        respectReducedMotion: true,
+      });
+    } catch {
+      // Native scrolling and CSS animations remain available if loading fails.
+    } finally {
+      loading = false;
+    }
+  }
+
+  // Sticky stages do not have stable visual offsets. Use their in-flow stories
+  // and the same containment ranges as the CSS scroll-driven animations.
+  function sectionDestination(hash: string): number | undefined {
+    const root = document.scrollingElement;
+    if (!root) return;
+    const maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+    const clamp = (y: number) => Math.max(0, Math.min(maxScroll, y));
+    const topOf = (element: Element) => element.getBoundingClientRect().top + window.scrollY;
+    const scrollMargin = (element: Element) => parseFloat(getComputedStyle(element).scrollMarginTop) || 0;
+    const viewportHeight = root.clientHeight;
+
+    if (hash === '#intro') return 0;
+
+    const section = document.getElementById(hash.slice(1));
+    if (!section) return;
+
+    if (hash === '#contato') {
+      const stage = section.querySelector('.closing-stage');
+      if (stage && getComputedStyle(stage).position === 'sticky') return maxScroll;
+      return; // Keep normal fragment navigation in the stacked/mobile layout.
+    }
+
+    const storyClasses: Record<string, string> = {
+      '#problems': 'problem',
+      '#services': 'services',
+    };
+    const storyClass = storyClasses[hash];
+    if (!storyClass) return;
+    const story = section.querySelector(`.${storyClass}-story`);
+    const stage = section.querySelector(`.${storyClass}-stage`);
+    if (!story || !stage || getComputedStyle(stage).position !== 'sticky') return;
+
+    const stickyTop = parseFloat(getComputedStyle(stage).top);
+    if (!Number.isFinite(stickyTop)) return;
+
+    if (hash === '#problems') {
+      // The first phrase is already opaque at the beginning of its timeline.
+      // The section margin includes the opening handoff when it is enabled.
+      return clamp(topOf(story) - Math.min(stickyTop, scrollMargin(section)) + 2);
+    }
+
+    const start = topOf(story) - stickyTop;
+    const travel = Math.max(0, story.getBoundingClientRect().height - (viewportHeight - stickyTop));
+    // Services: two rows substantially in view, or the first card on mobile.
+    const compact = window.matchMedia('(width < 64rem)').matches;
+    const progress = compact ? 0.34 : 0.77;
+    return clamp(start + progress * travel);
+  }
+
+  const mobileMenu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+  const menuToggle = mobileMenu?.querySelector('summary');
+  const compactHeader = window.matchMedia('(width < 64rem)');
+
+  function closeMobileMenu(restoreFocus = false) {
+    if (!mobileMenu?.open) return;
+    mobileMenu.open = false;
+    if (restoreFocus) menuToggle?.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', (event) => {
+    if (mobileMenu?.open && event.target instanceof Node && !mobileMenu.contains(event.target)) {
+      closeMobileMenu(mobileMenu.contains(document.activeElement));
+    }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu?.open) {
+      event.preventDefault();
+      closeMobileMenu(true);
+    }
+  });
+  compactHeader.addEventListener('change', () => closeMobileMenu());
+
+  // Preserve ordinary links and modified clicks. Only the navigation and the
+  // hero CTA use the deliberately chosen scroll positions.
+  document.addEventListener('click', (event) => {
+    if (
+      event.defaultPrevented || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+      !(event.target instanceof Element)
+    ) return;
+
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link) return;
+    scroller?.reset();
+
+    if (!link.matches('.section-nav a, a.text-cta')) return;
+    const hash = link.hash;
+    const isMenuLink = link.matches('.section-nav a');
+    let destination = sectionDestination(hash);
+
+    // Also jump directly in the normal stacked/mobile layout.
+    if (destination === undefined && isMenuLink) {
+      const section = document.getElementById(hash.slice(1));
+      if (section) {
+        const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+        destination = Math.max(0, section.getBoundingClientRect().top + window.scrollY - margin);
+      }
+    }
+
+    if (destination === undefined) return;
+
+    event.preventDefault();
+    if (window.location.hash !== hash) history.pushState(null, '', hash);
+
+    // Keep the destination reachable from the keyboard without triggering
+    // another native scroll to the sticky section.
+    const focusDestination = () => {
+      if (event.detail !== 0) return;
+      const section = document.getElementById(hash.slice(1));
+      if (!section || document.activeElement !== link) return;
+      section.setAttribute('tabindex', '-1');
+      section.focus({ preventScroll: true });
+    };
+
+    if (isMenuLink) {
+      // Skip intermediate scroll-driven scenes and land on the selected frame.
+      if (scroller) {
+        scroller.scrollTo(destination, { immediate: true });
+      } else {
+        window.scrollTo({ top: destination, behavior: 'instant' });
+      }
+      focusDestination();
+      if (mobileMenu?.contains(link)) {
+        closeMobileMenu(mobileMenu.contains(document.activeElement));
+      }
+    } else if (scroller) {
+      scroller.scrollTo(destination, { onComplete: focusDestination });
+    } else {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: destination, behavior: reduced ? 'instant' : 'smooth' });
+      focusDestination();
+    }
+  });
+
+  // Keyboard scrolling stays native even if wheel inertia is still running.
+  window.addEventListener('keydown', (event) => {
+    if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+      scroller?.reset();
+    }
+  });
+
+  window.addEventListener('popstate', () => scroller?.reset());
+  desktop.addEventListener('change', updateScroll);
+  void updateScroll();
+</script>
+
+<BaseLayout
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  alternatePath={alternatePath}
+  bodyClass="consulting-page"
+>
+  <a class="skip-link" href="#content">{pt ? 'Ir para o conteúdo' : 'Skip to content'}</a>
+
+  <header class="consulting-header">
+    <div class="header-inner wrap">
+      <a class="site-name" href={home}>João Fogaça</a>
+      <nav class="section-nav" aria-label={t.nav}>
+        <ul>
+          {sections.map(({ id, label }) => (
+            <li><a href={`#${id}`}>{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-label={t.language} class="locale-switch">
+        {pt ? <><span aria-current="page">PT</span><span aria-hidden="true">/</span><a href={alternatePath} lang="en" hreflang="en">EN</a></>
+            : <><a href={alternatePath} lang="pt-BR" hreflang="pt-BR">PT</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></>}
+      </nav>
+      <details class="mobile-menu">
+        <summary aria-label={pt ? 'Menu de navegação' : 'Navigation menu'}>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path class="menu-open-icon" d="M3 6h18M3 12h18M3 18h18"/>
+            <path class="menu-close-icon" d="m5 5 14 14M19 5 5 19"/>
+          </svg>
+        </summary>
+        <div class="mobile-menu-panel" data-lenis-prevent>
+          <nav class="section-nav" aria-label={t.nav}>
+            <ul>
+              {sections.map(({ id, label }) => (
+                <li><a href={`#${id}`}>{label}</a></li>
+              ))}
+            </ul>
+          </nav>
+          <nav class="locale-switch" aria-label={t.language}>
+            {pt ? <><span aria-current="page">PT</span><span aria-hidden="true">/</span><a href={alternatePath} lang="en" hreflang="en">EN</a></>
+                : <><a href={alternatePath} lang="pt-BR" hreflang="pt-BR">PT</a><span aria-hidden="true">/</span><span aria-current="page">EN</span></>}
+          </nav>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="consulting-opening">
+      <section class="hero wrap" id="intro" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="profession">{t.eyebrow}</p>
+          <h1 id="hero-title">{t.hero.before}<strong class="accent">{t.hero.emphasis}</strong>{t.hero.after}</h1>
+          <p class="hero-intro">{t.intro}</p>
+          <a class="text-cta" href="#contato">{t.heroLink}</a>
+        </div>
+        <img
+          class="hero-portrait"
+          src="/images/consulting-portrait.webp"
+          alt=""
+          width="1330"
+          height="1182"
+          fetchpriority="high"
+        />
+      </section>
+
+      <section class="section wrap" id="problems" aria-labelledby="problems-title">
+        <div class="problem-story">
+          <div class="problem-stage">
+            <div class="problem-groups">
+              {t.problems.map((group) => (
+                <div class="problem-group">
+                  <h3>{group.title}</h3>
+                  <ul role="list">
+                    {group.items.map((item) => <li><q>{item}</q></li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div class="problem-conclusion">
+              <h2 id="problems-title" aria-label={t.problemsTitle}>
+                <span aria-hidden="true">{titleWords(t.problemsTitle).map((word, i) => <>{pt && i === 3 ? <br /> : i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>
+              </h2>
+              <p>{t.problemsIntro}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="section section-soft" id="services" aria-labelledby="help-title">
+      <div class="services-story">
+        <div class="services-stage">
+          <div class="wrap">
+            <div class="section-heading">
+              <h2 id="help-title" aria-label={t.helpTitle}>
+                <span aria-hidden="true">{titleWords(t.helpTitle).map((word, i) => <>{i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>
+              </h2>
+              <p>{t.helpIntro}</p>
+            </div>
+          </div>
+          <div class="service-marquee">
+            <div class="service-marquee-rows">
+              {[t.services.slice(0, 6), t.services.slice(6)].map((services, row) => (
+                <div
+                  class="service-marquee-viewport"
+                  role="region"
+                  aria-label={pt ? `Serviços — grupo ${row + 1}` : `Services — group ${row + 1}`}
+                  tabindex="0"
+                >
+                  <div class="service-marquee-track">
+                    <ul
+                      class="service-list service-marquee-list"
+                      role="list"
+                    >
+                      {services.map((service) => (
+                        <li>
+                          <h3>
+                            <svg class="service-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                              {serviceIcons[service.icon].map((d) => <path d={d} />)}
+                            </svg>
+                            <span>{service.name}</span>
+                          </h3>
+                          <p>{service.detail}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft closing" id="contato" aria-labelledby="about-title contact-title">
+      <div class="closing-stage">
+        <div class="wrap closing-grid">
+          <div class="closing-about" id="about">
+            <h2 id="about-title">{t.aboutTitle}</h2>
+            <p>{t.about}</p>
+            <p class="about-links">{t.aboutLinks} <a href={cv}>{t.cvLabel}</a> {t.and} <a href="https://linkedin.com/in/joaofogaça" rel="me noreferrer">{t.linkedinLabel}</a>.</p>
+          </div>
+          <div class="closing-contact">
+            <h2 id="contact-title">{t.contactTitle.before}<strong class="accent">{t.contactTitle.emphasis}</strong>{t.contactTitle.after}</h2>
+            <p>{t.contactIntro}</p>
+            <p>{t.contactReassurance}</p>
+          </div>
+          <div class="contact-actions">
+            <a class="contact-primary" href={whatsappHref} aria-label={`${whatsappDisplay} — ${t.whatsapp}`}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.3 11.5a8.3 8.3 0 0 1-12.1 7.3L3 20.4l1.7-5A8.3 8.3 0 1 1 20.3 11.5Z"/><path d="M8.8 8.6c-.3 1.8 2.9 5.4 5.8 6 .7.1 1.6-.8 1.8-1.3l-2-1-1 1c-1.3-.5-2.2-1.5-2.9-2.8l.9-1.1-1.2-1.9c-.5-.1-1.2.5-1.4 1.1Z"/></svg>
+              {whatsappDisplay}
+            </a>
+            <a class="contact-secondary" href={`mailto:${email}`} aria-label={`${email} — ${t.email}`}>
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>
+              {email}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

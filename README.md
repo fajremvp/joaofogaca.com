@@ -26,7 +26,7 @@ O site deve representar meus interesses em negócios, estratégia, consultoria, 
 | Framework | Astro, com geração estática |
 | Conteúdo | Markdown e Astro Content Collections |
 | Interface | HTML semântico e CSS próprio |
-| JavaScript no navegador | Proibido, salvo decisão futura expressa |
+| JavaScript no navegador | Restrito à suavização da rolagem nas páginas de consultoria (Lenis); demais páginas sem JavaScript |
 | JavaScript/TypeScript no build | Permitido |
 | JavaScript na infraestrutura | Permitido para redirecionamentos e funções justificadas |
 | Dependências | Pequenas, justificadas e mantidas sob controle |
@@ -35,9 +35,9 @@ O site deve representar meus interesses em negócios, estratégia, consultoria, 
 
 Não instalar frameworks reativos, bibliotecas visuais, ferramentas de analytics, gerenciadores de conteúdo ou serviços externos por padrão.
 
-O objetivo é entregar **zero JavaScript executável ao navegador**. O uso de JavaScript ou TypeScript durante o build, bem como nas Cloudflare Pages Functions, não viola essa restrição.
+O objetivo é entregar **zero JavaScript executável ao navegador nas demais páginas**, com uma exceção restrita à suavização da rolagem nas páginas de consultoria. O uso de JavaScript ou TypeScript durante o build, bem como nas Cloudflare Pages Functions, não viola essa restrição.
 
-Funcionalidades que dependam de JavaScript no navegador devem ser substituídas por alternativas nativas de HTML/CSS quando possível. Exceções futuras exigem decisão explícita e justificativa.
+Funcionalidades que dependam de JavaScript no navegador devem ser substituídas por alternativas nativas de HTML/CSS quando possível. Novas exceções exigem decisão explícita e justificativa.
 
 Não buscar artificialmente zero dependências: bibliotecas pequenas podem ser utilizadas quando resolvem uma necessidade concreta melhor do que uma implementação própria.
 
@@ -150,6 +150,8 @@ Não incluir experiências, títulos, níveis de proficiência ou resultados que
 Página dedicada à apresentação de serviços e à captação de potenciais clientes.
 
 Pode utilizar identidade visual própria, mais moderna e comercial que o restante do site, sem exigir outro domínio, repositório ou aplicação.
+
+As animações são implementadas em CSS; o Lenis suaviza a rolagem por roda do mouse em telas grandes com ponteiro preciso, pois CSS não controla diretamente essa entrada. A biblioteca é empacotada no build e servida localmente, sem CDN externa. A rolagem permanece nativa no celular, com redução de movimento solicitada ou sem JavaScript.
 
 **Objetivos:**
 
@@ -438,7 +440,7 @@ As próximas etapas concentram-se na página de consultoria, na expansão das pu
 
 ### 7.1. Performance
 
-Priorizar entrega estática, CSS enxuto, tipografia eficiente, imagens otimizadas, ausência de JavaScript no navegador e mínimo de recursos externos.
+Priorizar entrega estática, CSS enxuto, tipografia eficiente, imagens otimizadas, JavaScript restrito à exceção prevista para consultoria e mínimo de recursos externos.
 
 **Metas de Core Web Vitals:**
 
@@ -520,4 +522,4 @@ npm run preview
 
 Para testar a integração com Cloudflare Pages Functions, utilizar Wrangler, preferencialmente de forma isolada quando isso simplificar o ambiente local.
 
-Antes de publicar alterações relevantes, verificar geração estática, rotas, redirecionamentos, acessibilidade básica, ausência de JavaScript no navegador e integridade dos recursos públicos.
+Antes de publicar alterações relevantes, verificar geração estática, rotas, redirecionamentos, acessibilidade básica, ausência de JavaScript nas demais páginas, funcionamento da consultoria sem JavaScript e integridade dos recursos públicos.

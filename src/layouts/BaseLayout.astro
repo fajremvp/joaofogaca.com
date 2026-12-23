@@ -7,6 +7,7 @@ interface Props {
   description?: string;
   alternatePath?: string;
   noindex?: boolean;
+  bodyClass?: string;
 }
 
 const {
@@ -15,6 +16,7 @@ const {
   description,
   alternatePath,
   noindex = false,
+  bodyClass,
 } = Astro.props;
 
 const htmlLang = lang === 'pt' ? 'pt-BR' : 'en';
@@ -69,7 +71,7 @@ const otherLang = lang === 'pt' ? 'en' : 'pt-BR';
     )}
   </head>
 
-  <body>
+  <body class={bodyClass}>
     <slot />
   </body>
 </html>
