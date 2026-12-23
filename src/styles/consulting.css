@@ -1053,6 +1053,94 @@ body.consulting-page {
   }
 }
 
+
+/* Lateral exit: keep both scenes pinned while the two rows leave in
+   opposite directions. Only then reveal the closing content in place. */
+@media screen and (min-width: 20rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) and (timeline-scope: --services-story) {
+    body.consulting-page {
+      --contact-handoff: clamp(12rem, 58svh, 36rem);
+    }
+    .consulting-page .services-story {
+      min-height: calc(340svh + var(--contact-handoff));
+    }
+    .consulting-page #contato {
+      margin-top: calc(-1 * (var(--section-screen) + var(--contact-handoff)));
+      scroll-margin-top: calc(var(--header-offset) + 1px - var(--contact-handoff));
+    }
+    .consulting-page #contato::after {
+      height: var(--contact-handoff);
+    }
+    .consulting-page .closing-about {
+      scroll-margin-top: calc(var(--header-offset) + 1px - var(--contact-handoff));
+    }
+    .consulting-page .services-stage {
+      animation: consulting-services-surface 1ms linear both,
+        consulting-services-exit-surface 1ms linear forwards;
+      animation-timeline: --services-story, --services-story;
+      animation-range: contain 0px contain var(--services-handoff),
+        contain calc(100% - var(--contact-handoff) * .70) contain 100%;
+    }
+    .consulting-page .services-stage .section-heading {
+      animation: consulting-services-exit-heading 1ms ease-in-out forwards;
+      animation-timeline: --services-story;
+      animation-range: contain calc(100% - var(--contact-handoff))
+        contain calc(100% - var(--contact-handoff) * .50);
+    }
+    .consulting-page .services-stage .service-marquee-track {
+      animation: consulting-services-from-right 1ms linear both,
+        consulting-services-exit-left 1ms ease-in-out forwards;
+      animation-timeline: --services-story, --services-story;
+      animation-range: contain calc(var(--services-handoff) + 14svh)
+        contain calc(90% - var(--contact-handoff) * .90),
+        contain calc(100% - var(--contact-handoff))
+        contain calc(100% - var(--contact-handoff) * .32);
+    }
+    .consulting-page .services-stage .service-marquee-viewport:nth-child(2) .service-marquee-track {
+      animation-name: consulting-services-from-left, consulting-services-exit-right;
+    }
+    .consulting-page .closing-grid {
+      animation: consulting-contact-enter 1ms ease-out both;
+      animation-timeline: --services-story;
+      animation-range: contain calc(100% - var(--contact-handoff) * .32) contain 100%;
+    }
+    .consulting-page #contato:focus-within .closing-grid {
+      animation: none;
+    }
+
+    @supports (animation-timeline: --services) and (view-timeline-inset: 50% 49%) {
+      .consulting-page .section-nav a[href="#contato"] {
+        animation-range: cover calc(var(--section-screen) + var(--contact-handoff)) cover 100%, 99% 100%;
+      }
+    }
+  }
+}
+
+@keyframes consulting-services-exit-left {
+  from { transform: translateX(min(0px, calc(100cqw - 100%))); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes consulting-services-exit-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100cqw); }
+}
+
+@keyframes consulting-services-exit-heading {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes consulting-services-exit-surface {
+  from { background-color: #e9e9e9; visibility: visible; }
+  to { background-color: transparent; visibility: hidden; }
+}
+
+@keyframes consulting-contact-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Scale the opening and closing compositions to short desktop windows.
    Keep the two-column layouts and allow content to grow if it needs more room. */
 @media screen and (min-width: 64rem) and (min-height: 36rem) and (max-height: 54rem) {

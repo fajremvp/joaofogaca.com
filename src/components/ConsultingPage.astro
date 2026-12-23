@@ -261,7 +261,13 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     }
 
     const start = topOf(story) - stickyTop;
-    const travel = Math.max(0, story.getBoundingClientRect().height - (viewportHeight - stickyTop));
+    // Exclude the closing handoff from the service-card navigation range.
+    const closing = document.getElementById('contato');
+    const hasLateralExit = getComputedStyle(story).getPropertyValue('--contact-handoff').trim();
+    const handoff = closing && hasLateralExit
+      ? parseFloat(getComputedStyle(closing, '::after').height) || 0
+      : 0;
+    const travel = Math.max(0, story.getBoundingClientRect().height - (viewportHeight - stickyTop) - handoff);
     // Services: two rows substantially in view, or the first card on mobile.
     const compact = window.matchMedia('(width < 64rem)').matches;
     const progress = compact ? 0.34 : 0.77;
