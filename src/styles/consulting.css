@@ -509,6 +509,8 @@ body.consulting-page {
 .consulting-page .service-list p { color: #425469; margin: 0; }
 
 .consulting-page .about-links { margin-top: 1.5rem; }
+.consulting-page .about-links a,
+.consulting-page .about-links a:visited { color: #182331; font-weight: 700; }
 .consulting-page .closing {
   background: #fff;
   padding-block: 0;
@@ -533,7 +535,9 @@ body.consulting-page {
   font-size: clamp(2rem, 3.6vw, 3.15rem);
   line-height: 1.12;
 }
-.consulting-page .closing-contact > p { color: #425469; font-size: 1.08rem; }
+.consulting-page .closing-about > p,
+.consulting-page .closing-contact > p { color: #425469; }
+.consulting-page .closing-contact > p { font-size: 1.08rem; }
 .consulting-page .contact-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1089,10 +1093,14 @@ body.consulting-page {
     .consulting-page .hero-intro { font-size: clamp(.98rem, 2.5vw, 1.15rem); line-height: 1.5; margin-bottom: .5rem; }
     .consulting-page .hero a.text-cta { min-height: 3rem; margin-top: .25rem; padding: .65rem .85rem; }
     .consulting-page .hero-portrait {
+      /* Fit the element itself, not just its painted image. The mask must
+         start at the photograph's top edge, even when the grid row is taller. */
+      min-width: 0;
       min-height: 0;
-      height: 100%;
-      width: 100%;
+      height: auto;
+      width: auto;
       max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
       object-position: center bottom;
     }

@@ -446,7 +446,7 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
             </div>
             <div class="problem-conclusion">
               <h2 id="problems-title" aria-label={t.problemsTitle}>
-                <span aria-hidden="true">{titleWords(t.problemsTitle).map((word, i) => <>{i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>
+                <span aria-hidden="true">{titleWords(t.problemsTitle).map((word, i) => <>{pt && i === 3 ? <br /> : i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>
               </h2>
               <p>{t.problemsIntro}</p>
             </div>
