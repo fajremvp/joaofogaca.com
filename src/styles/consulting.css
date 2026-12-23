@@ -618,6 +618,11 @@ body.consulting-page {
 .consulting-page .contact-actions a:focus-visible { background: #0055d4; }
 .consulting-page a.text-cta:focus-visible,
 .consulting-page .contact-actions a:focus-visible { position: relative; z-index: 1; outline-offset: -5px; outline-color: #fff; }
+.consulting-page .contact-actions a.contact-secondary,
+.consulting-page .contact-actions a.contact-secondary:visited { background: #fff; color: #182331; }
+.consulting-page .contact-actions a.contact-secondary:hover,
+.consulting-page .contact-actions a.contact-secondary:focus-visible { background: #f0f5fc; }
+.consulting-page .contact-actions a.contact-secondary:focus-visible { outline-color: #0055d4; }
 .consulting-page .contact-actions svg { width: 1.5rem; height: 1.5rem; flex: none; }
 @media (min-width: 48rem) {
   .consulting-page .closing-grid {
