@@ -96,7 +96,7 @@ body.consulting-page {
 
 @supports (animation-timeline: --intro) and (timeline-scope: --intro) and (view-timeline-inset: 50% 49%) {
   .consulting-page {
-    timeline-scope: --intro, --problems, --services, --process, --contact;
+    timeline-scope: --intro, --problems, --services, --contact;
   }
   /* A narrow visibility band avoids highlighting two sections at once. */
   .consulting-page main > section, .consulting-page .consulting-opening > section {
@@ -106,7 +106,6 @@ body.consulting-page {
   .consulting-page #intro { view-timeline-name: --intro; }
   .consulting-page #problems { view-timeline-name: --problems; }
   .consulting-page #services { view-timeline-name: --services; }
-  .consulting-page #process { view-timeline-name: --process; }
   .consulting-page #contato { view-timeline-name: --contact; }
 
   .consulting-page .section-nav a {
@@ -118,7 +117,6 @@ body.consulting-page {
   .consulting-page .section-nav a[href="#intro"] { --section-timeline: --intro; }
   .consulting-page .section-nav a[href="#problems"] { --section-timeline: --problems; }
   .consulting-page .section-nav a[href="#services"] { --section-timeline: --services; }
-  .consulting-page .section-nav a[href="#process"] { --section-timeline: --process; }
   .consulting-page .section-nav a[href="#contato"] {
     --section-timeline: --contact;
     animation-name: consulting-current, consulting-current;
@@ -510,55 +508,16 @@ body.consulting-page {
 .consulting-page .service-icon { display: block; width: 1.4rem; height: 1.4rem; flex: none; color: #0067ff; }
 .consulting-page .service-list p { color: #425469; margin: 0; }
 
-.consulting-page .process-heading > h2 { margin-bottom: .75rem; }
-.consulting-page .process-steps { list-style: none; margin: 0 0 0 1.35rem; padding: 0; border-left: 2px solid #b4c6d5; }
-.consulting-page .process-steps li { position: relative; padding: 0 0 3.2rem 3.1rem; }
-.consulting-page .process-steps li:last-child { padding-bottom: 0; }
-.consulting-page .step-marker { position: absolute; left: -1.45rem; top: -.15rem; display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 2px solid #5b7187; border-radius: 50%; color: #1c394f; background: #fff; }
-.consulting-page .step-marker svg { display: block; width: 1.25rem; height: 1.25rem; }
-.consulting-page .process-steps h3 { font-size: clamp(1.22rem, 2.5vw, 1.55rem); margin-bottom: .65rem; }
-.consulting-page .process-steps p { max-width: 100%; color: #425469; }
-/* Fill the methodology line as it passes the reading position. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: --consulting-steps) and (view-timeline-inset: 55% 45%) {
-    .consulting-page .process-steps {
-      position: relative;
-      view-timeline-name: --consulting-steps;
-      view-timeline-axis: block;
-      view-timeline-inset: 55% calc(45% - 1px);
-    }
-    .consulting-page .process-steps::before {
-      content: '';
-      position: absolute;
-      inset: 0 auto 0 -2px;
-      width: 2px;
-      background: #0067ff;
-      pointer-events: none;
-      transform: scaleY(0);
-      transform-origin: top;
-      animation: consulting-process-progress 1ms linear both;
-      animation-timeline: --consulting-steps;
-      animation-range: cover;
-    }
-    .consulting-page .step-marker { z-index: 1; }
-  }
-}
-@keyframes consulting-process-progress {
-  to { transform: scaleY(1); }
-}
-
-.consulting-page .principle { max-width: 100%; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 400; line-height: 1.5; margin: 0 0 3rem; }
-
 .consulting-page .about-links { margin-top: 1.5rem; }
 .consulting-page .closing {
-  background: #e9e9e9;
+  background: #fff;
   padding-block: 0;
 }
 .consulting-page .closing-stage {
   display: grid;
   align-content: center;
   padding-block: clamp(2.5rem, 5vw, 4rem);
-  background: #e9e9e9;
+  background: #fff;
 }
 .consulting-page .closing-grid {
   display: grid;
@@ -674,7 +633,6 @@ body.consulting-page {
   .consulting-page .hero.wrap { padding-inline: max(1.15rem, calc((100% - 68rem) / 2)); }
   .consulting-page .section-heading { margin-bottom: 2rem; }
   .consulting-page .service-list li { grid-template-columns: 1fr; gap: .3rem; }
-  .consulting-page .process-steps li { padding-left: 2.4rem; }
   .consulting-page .contact-actions { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -889,7 +847,7 @@ body.consulting-page {
        The outgoing title uses the same timeline as the incoming title. */
     @supports (timeline-scope: --services-story) {
       body.consulting-page {
-        timeline-scope: --intro, --problems, --services, --process, --contact, --services-story;
+        timeline-scope: --intro, --problems, --services, --contact, --services-story;
       }
       .consulting-page .services-stage {
         animation-name: consulting-services-surface;
@@ -1034,135 +992,16 @@ body.consulting-page {
   .consulting-page {
     --section-screen: calc(100svh - var(--header-offset) - 1px);
   }
-  .consulting-page :is(#problems, #services, #process, #contato) {
+  .consulting-page :is(#problems, #services, #contato) {
     min-height: var(--section-screen);
   }
   .consulting-page .closing-stage { min-height: var(--section-screen); }
 }
 
-/* The method slides down over the final services frame like a curtain.
-   Both stages stay pinned during the transition; only the curtain moves. */
+/* Footer reveal: the closing stage waits underneath Services. The last
+   service cards scroll away, revealing the complete contact section. */
 @media screen and (min-width: 20rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
   @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
-    body.consulting-page {
-      --process-handoff: 38svh;
-      --process-overlap: calc(var(--services-stage-height) + var(--process-handoff));
-    }
-    .consulting-page .services-story {
-      /* Keep the last cards in place for the handoff; preserve their timing. */
-      min-height: calc(340svh + var(--process-handoff));
-      view-timeline-inset: calc(var(--header-offset) + 1px) calc(-1 * var(--process-handoff));
-    }
-    .consulting-page #process {
-      position: relative;
-      z-index: 4;
-      margin-top: calc(-1 * var(--process-overlap));
-      padding-block: 0;
-      scroll-margin-top: calc(var(--header-offset) + 1px - var(--process-handoff));
-    }
-    .consulting-page .process-story {
-      min-height: 235svh;
-      view-timeline-name: --process-story;
-      view-timeline-axis: block;
-      view-timeline-inset: calc(var(--header-offset) + 1px) 0px;
-    }
-    .consulting-page .process-stage {
-      position: sticky;
-      top: calc(var(--header-offset) + 1px);
-      min-height: var(--services-stage-height);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      overflow: clip;
-      background: transparent;
-    }
-    .consulting-page .process-curtain {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      padding-block: 2rem;
-      background: #fff;
-      animation: consulting-process-curtain 1ms ease-in-out both;
-      animation-timeline: --process-story;
-      animation-range: contain 0px contain var(--process-handoff);
-    }
-    .consulting-page .process-content {
-      display: grid;
-      grid-template-rows: auto auto;
-      align-content: center;
-      gap: clamp(2rem, 5svh, 4rem);
-    }
-    .consulting-page .process-heading {
-      text-align: center;
-    }
-    .consulting-page .process-heading h2 {
-      font-family: "Inter", sans-serif;
-      font-size: clamp(2rem, 4.5vw, 3.75rem);
-      margin: 0 auto 1.2rem;
-    }
-    .consulting-page .process-heading .principle {
-      max-width: 55ch;
-      margin: 0 auto;
-      font-size: clamp(1.1rem, 2vw, 1.35rem);
-    }
-
-    .consulting-page .process-stage .process-steps {
-      position: relative;
-      align-self: center;
-      border-left-color: transparent;
-      margin-bottom: 0;
-    }
-    .consulting-page .process-stage .process-steps::before {
-      /* Each connecting segment now has its own scroll range. */
-      content: none;
-      animation: none;
-    }
-    .consulting-page .process-stage .process-steps li {
-      --step-start: 30%;
-      --step-end: 43%;
-      padding-bottom: 2.5rem;
-    }
-    .consulting-page .process-stage .process-steps li:nth-child(2) {
-      --step-start: 49%;
-      --step-end: 62%;
-    }
-    .consulting-page .process-stage .process-steps li:nth-child(3) {
-      --step-start: 68%;
-      --step-end: 81%;
-      padding-bottom: 0;
-    }
-    .consulting-page .process-stage .process-steps li h3,
-    .consulting-page .process-stage .process-steps li p {
-      animation: consulting-process-step-reveal 1ms ease-out both;
-      animation-timeline: --process-story;
-      animation-range: contain var(--step-start) contain var(--step-end);
-    }
-    .consulting-page .process-stage .step-marker {
-      z-index: 1;
-      border-color: #0067ff;
-      color: #0055d4;
-      animation: consulting-process-marker-reveal 1ms ease-out both;
-      animation-timeline: --process-story;
-      animation-range: contain var(--step-start) contain var(--step-end);
-    }
-    .consulting-page .process-stage .process-steps li:not(:last-child)::before {
-      content: '';
-      position: absolute;
-      top: 1.25rem;
-      left: -2px;
-      height: 100%;
-      width: 2px;
-      background: #0067ff;
-      transform: scaleY(0);
-      transform-origin: top;
-      pointer-events: none;
-      animation: consulting-process-progress 1ms linear both;
-      animation-timeline: --process-story;
-      animation-range: contain 40% contain 53%;
-    }
-    .consulting-page .process-stage .process-steps li:nth-child(2)::before {
-      animation-range: contain 59% contain 72%;
-    }
-    /* Footer reveal: the closing stage waits underneath the method.
-       Once the method unpins, its opaque curtain moves away with the page. */
     .consulting-page #contato {
       position: relative;
       z-index: 1;
@@ -1187,36 +1026,14 @@ body.consulting-page {
       scroll-margin-top: calc(var(--header-offset) + 1px - var(--section-screen));
     }
 
-    /* Give readers a moment with the complete method before the reveal. */
-
-    @supports (timeline-scope: --process-story) and (animation-timeline: --process-story) and (view-timeline-inset: 50% 49%) {
-      .consulting-page .section-nav a[href="#services"] {
-        animation-range: cover calc(55vh - var(--header-offset) - 1px)
-          cover calc(100% - var(--process-overlap) + 55vh - var(--header-offset) - 1px), 99% 100%;
-      }
-      .consulting-page .section-nav a[href="#process"] {
-        animation-range: cover calc(55vh - var(--header-offset) - 1px) cover 100%, 99% 100%;
-      }
+    @supports (timeline-scope: --services) and (animation-timeline: --services) and (view-timeline-inset: 50% 49%) {
+      /* The services highlight remains until its last frame scrolls away. */
       .consulting-page .section-nav a[href="#contato"] {
         animation-range: cover var(--section-screen) cover 100%, 99% 100%;
       }
     }
   }
 }
-
-@keyframes consulting-process-curtain {
-  from { transform: translateY(-100%); }
-  to { transform: translateY(0); }
-}
-@keyframes consulting-process-step-reveal {
-  from { opacity: 0; filter: blur(3px); transform: translateX(.8rem); }
-  to { opacity: 1; filter: blur(0); transform: translateX(0); }
-}
-@keyframes consulting-process-marker-reveal {
-  from { opacity: 0; transform: scale(.78); }
-  to { opacity: 1; transform: scale(1); }
-}
-
 
 /* Compact scenes: keep the desktop choreography, not its desktop dimensions.
    The static layout remains available for very short/narrow screens,
@@ -1256,11 +1073,6 @@ body.consulting-page {
     .consulting-page .services-stage .service-list p { font-size: .94rem; line-height: 1.45; }
     .consulting-page .services-stage .service-icon { width: 1.4rem; height: 1.4rem; }
 
-    .consulting-page .process-curtain { padding-block: 1rem; }
-    .consulting-page .process-content { gap: clamp(1.25rem, 4svh, 2rem); }
-    .consulting-page .process-stage .process-steps li { padding-bottom: 1.35rem; }
-    .consulting-page .process-stage .process-steps li:last-child { padding-bottom: 0; }
-    .consulting-page .process-stage .process-steps p { margin-bottom: 0; }
   }
 }
 
@@ -1285,22 +1097,15 @@ body.consulting-page {
       object-position: center bottom;
     }
 
-    .consulting-page :is(.problem-conclusion, .services-stage .section-heading, .process-heading) h2 {
+    .consulting-page :is(.problem-conclusion, .services-stage .section-heading) h2 {
       font-size: clamp(1.7rem, 6.5vw, 3rem);
       margin-bottom: .65rem;
     }
-    .consulting-page :is(.problem-conclusion, .services-stage .section-heading, .process-heading) p {
+    .consulting-page :is(.problem-conclusion, .services-stage .section-heading) p {
       font-size: clamp(.98rem, 2.5vw, 1.2rem);
       line-height: 1.45;
     }
 
-    .consulting-page .process-content { gap: 1.5rem; }
-    .consulting-page .process-stage .process-steps { margin-left: 1rem; }
-    .consulting-page .process-stage .process-steps li { padding-left: 2rem; }
-    .consulting-page .process-stage .step-marker { left: -1.1rem; width: 2.1rem; height: 2.1rem; }
-    .consulting-page .process-stage .step-marker svg { width: 1rem; height: 1rem; }
-    .consulting-page .process-stage .process-steps h3 { font-size: 1.05rem; margin-bottom: .35rem; }
-    .consulting-page .process-stage .process-steps p { font-size: .94rem; line-height: 1.45; }
 
     .consulting-page .closing-stage { padding-block: 2rem; }
     .consulting-page .closing-grid { gap: 1.5rem; }
@@ -1321,8 +1126,5 @@ body.consulting-page {
     }
     .consulting-page .services-stage .service-list h3 { font-size: 1rem; }
     .consulting-page .services-stage .service-list p { font-size: .9rem; line-height: 1.4; }
-    .consulting-page .process-content { gap: 1rem; }
-    .consulting-page .process-stage .process-steps li { padding-bottom: 1rem; }
-    .consulting-page .process-stage .process-steps li:last-child { padding-bottom: 0; }
   }
 }
