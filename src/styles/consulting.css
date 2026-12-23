@@ -345,12 +345,17 @@ body.consulting-page {
 .consulting-page .section-heading { max-width: 100%; margin-bottom: 3rem; }
 .consulting-page .section-heading p { color: #435466; font-size: 1.08rem; }
 /* Readable mural by default, including reduced-motion and older browsers. */
-.consulting-page .problem-groups { display: grid; gap: 2.5rem; }
+.consulting-page .problem-groups {
+  display: grid;
+  gap: var(--message-gap, 1.25rem);
+  width: min(100%, 48rem);
+  margin-inline: auto;
+}
 .consulting-page .problem-group h3 { color: #526578; margin: 0 0 1rem; }
 .consulting-page .problem-group ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--message-gap, 1.25rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -358,17 +363,48 @@ body.consulting-page {
 .consulting-page .problem-group li {
   display: grid;
   align-content: center;
+  justify-self: start;
+  width: fit-content;
+  max-width: min(87%, 34rem);
   min-width: 0;
-  padding: clamp(1.15rem, 2.4vw, 2rem);
+  padding: clamp(.75rem, 1.3vw, 1.25rem);
   border: 1px solid #dfe5ea;
-  border-radius: .6rem;
+  position: relative;
+  border-radius: 1.25rem 1.25rem 1.25rem .25rem;
   background: #f4f6f8;
   font-family: "Inter", sans-serif;
-  font-size: clamp(1.08rem, 2vw, 1.45rem);
+  font-size: clamp(1rem, 1.35vw, 1.3rem);
   font-weight: 550;
-  line-height: 1.45;
+  line-height: 1.4;
   overflow-wrap: anywhere;
 }
+.consulting-page .problem-group li::after {
+  content: '';
+  position: absolute;
+  bottom: -.35rem;
+  left: .6rem;
+  width: .85rem;
+  height: .75rem;
+  background: inherit;
+  border-left: inherit;
+  border-bottom: inherit;
+  transform: skewY(-35deg);
+  border-radius: 0 0 0 .15rem;
+  pointer-events: none;
+}
+.consulting-page .problem-group li:nth-child(even) {
+  justify-self: end;
+  border-radius: 1.25rem 1.25rem .25rem 1.25rem;
+}
+.consulting-page .problem-group li:nth-child(even)::after {
+  left: auto;
+  right: .6rem;
+  border-left: 0;
+  border-right: inherit;
+  transform: skewY(35deg);
+  border-radius: 0 0 .15rem 0;
+}
+.consulting-page .problem-group q { quotes: none; }
 .consulting-page .problem-group li:nth-child(2) {
   color: #fff;
   background: #0055d4;
@@ -396,36 +432,24 @@ body.consulting-page {
   margin: 0 auto;
 }
 
-@media (max-width: 42rem) {
-  .consulting-page .problem-group ul { grid-template-columns: 1fr; }
+@media (max-width: 48rem) {
+  .consulting-page .problem-group li {
+    width: 87%;
+    max-width: 87%;
+  }
 }
 
-/* Scroll-driven sequence: three waves of four phrases, then the conclusion.
-   Keep the static layout on very short/narrow screens and with reduced motion. */
+/* Each message occupies its own place in the document. The scroll only
+   reveals it on entry; there is no exit animation or reused slot. */
 @media (min-width: 20rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
   @supports (view-timeline-name: --problem-story) and (view-timeline-inset: 5rem 0px) and (animation-timeline: --problem-story) and (animation-range: contain calc(0% + 2%) contain 25%) {
-    .consulting-page #problems { padding-block: 0; }
-    .consulting-page .problem-story {
-      min-height: 420svh;
-      view-timeline-name: --problem-story;
-      view-timeline-axis: block;
-      view-timeline-inset: calc(var(--header-offset) + 1px) 0px;
+    .consulting-page #problems {
+      --message-gap: clamp(1rem, 4.5svh, 2.75rem);
+      padding-block: 0;
+      width: min(100% - 3rem, 90rem);
     }
     .consulting-page .problem-stage {
-      position: sticky;
-      top: calc(var(--header-offset) + 1px);
-      min-height: calc(100svh - var(--header-offset) - 1px);
-      display: grid;
-      align-content: center;
-      padding-block: 2rem;
-    }
-    .consulting-page .problem-groups,
-    .consulting-page .problem-conclusion { grid-area: 1 / 1; }
-    .consulting-page .problem-groups { gap: 0; }
-    .consulting-page .problem-group {
-      grid-area: 1 / 1;
-      align-self: center;
-      pointer-events: none;
+      padding-block: clamp(3rem, 14svh, 8rem) 0;
     }
     .consulting-page .problem-group h3 {
       position: absolute;
@@ -435,67 +459,42 @@ body.consulting-page {
       clip-path: inset(50%);
       white-space: nowrap;
     }
-    .consulting-page .problem-group ul {
-      gap: 2rem 3rem;
-      align-items: center;
-    }
-    .consulting-page .problem-group:nth-child(1) { --wave-start: 0%; }
-    .consulting-page .problem-group:nth-child(2) { --wave-start: 25%; }
-    .consulting-page .problem-group:nth-child(3) { --wave-start: 50%; }
     .consulting-page .problem-group li {
-      --delay: 0%;
-      --enter-x: -1.5rem;
-      --enter-y: 1rem;
-      width: 92%;
-      min-height: 6rem;
-      font-size: clamp(1.25rem, 2.3vw, 1.75rem);
-      animation: consulting-problem-float 1ms linear both;
-      animation-timeline: --problem-story;
-      animation-range: contain calc(var(--wave-start) + var(--delay)) contain calc(var(--wave-start) + 24%);
+      --entry-opacity: 0;
+      --enter-x: -.85rem;
+      --enter-y: .65rem;
+      animation: consulting-bubble-in 1ms ease-out both;
+      animation-timeline: view(block 0px 12%);
+      animation-range: entry 0% entry 100%;
     }
-    .consulting-page .problem-group li:nth-child(2) {
-      --delay: 4%;
-      --enter-x: 1.5rem;
-      --enter-y: -1rem;
-      justify-self: end;
-      width: 85%;
+    .consulting-page .problem-group li:nth-child(even) {
+      --enter-x: .85rem;
+      --enter-y: -.65rem;
     }
-    .consulting-page .problem-group li:nth-child(3) {
-      --delay: 8%;
-      --enter-x: -1rem;
-      justify-self: end;
-      width: 83%;
-    }
-    .consulting-page .problem-group li:nth-child(4) {
-      --delay: 12%;
-      --enter-x: 1rem;
-    }
-    /* The first quote is already readable as the mural enters the viewport. */
     .consulting-page .problem-group:first-child li:first-child {
-      animation-name: consulting-problem-first;
+      animation: none;
+    }
+    @media (max-width: 48rem) {
+      .consulting-page #problems { width: min(100% - 2.3rem, 90rem); }
     }
     .consulting-page .problem-conclusion {
-      padding: 0;
-      align-self: center;
+      display: grid;
+      align-content: center;
+      min-height: calc(100svh - var(--header-offset) - 1px);
+      padding-block: 2rem;
     }
     .consulting-page .problem-conclusion h2,
     .consulting-page .problem-conclusion p {
       animation: consulting-problem-conclusion 1ms ease-out both;
-      animation-timeline: --problem-story;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 100%;
     }
-    .consulting-page .problem-conclusion h2 { animation-range: contain 75% contain 82%; }
-    .consulting-page .problem-conclusion p { animation-range: contain 87% contain 94%; }
   }
 }
 
-@keyframes consulting-problem-float {
-  0% { opacity: 0; transform: translate(var(--enter-x), var(--enter-y)); }
-  18%, 80% { opacity: 1; transform: translate(0, 0); }
-  100% { opacity: 0; transform: translate(0, -.65rem); }
-}
-@keyframes consulting-problem-first {
-  0%, 80% { opacity: 1; transform: translate(0, 0); }
-  100% { opacity: 0; transform: translate(0, -.65rem); }
+@keyframes consulting-bubble-in {
+  from { opacity: var(--entry-opacity); transform: translate(var(--enter-x), var(--enter-y)); }
+  to { opacity: 1; transform: translate(0, 0); }
 }
 @keyframes consulting-problem-conclusion {
   from { opacity: 0; transform: translateY(1rem); }
@@ -782,10 +781,9 @@ body.consulting-page {
       /* The challenges anchor jumps past the opening instead of to its start. */
       scroll-margin-top: calc(var(--header-offset) + 1px - var(--opening-transition));
     }
-    .consulting-page .consulting-opening .problem-story {
-      /* Reserve the handoff distance without shortening the existing mural. */
-      min-height: calc(420svh + var(--opening-transition));
-      view-timeline-inset: calc(var(--header-offset) + 1px - var(--opening-transition)) 0px;
+    .consulting-page .consulting-opening .problem-stage {
+      /* Let the hero finish its existing handoff before the normal conversation. */
+      padding-block-start: calc(var(--opening-transition) + clamp(3rem, 14svh, 8rem));
     }
 
     /* Both sections occupy one grid area; highlight the menu in scroll order. */
@@ -819,10 +817,17 @@ body.consulting-page {
       --services-overlap: calc(var(--services-stage-height) + var(--services-handoff));
     }
 
-    .consulting-page .consulting-opening .problem-story {
-      /* Extend the sticky conclusion without changing the mural's timing. */
-      min-height: calc(420svh + var(--opening-transition) + var(--services-handoff));
-      view-timeline-inset: calc(var(--header-offset) + 1px - var(--opening-transition)) calc(-1 * var(--services-handoff));
+    /* Only the closing question is pinned during the existing title handoff.
+       The twelve messages have already scrolled past in the normal flow. */
+    .consulting-page .problem-conclusion {
+      position: sticky;
+      top: calc(var(--header-offset) + 1px);
+      min-height: var(--services-stage-height);
+    }
+    .consulting-page .problem-stage::after {
+      content: '';
+      display: block;
+      height: var(--services-handoff);
     }
 
     .consulting-page #services {
@@ -921,8 +926,8 @@ body.consulting-page {
       .consulting-page .problem-conclusion p {
         animation: consulting-problem-conclusion 1ms ease-out both,
           consulting-subtitle-out 1ms ease-in-out forwards;
-        animation-timeline: --problem-story, --services-story;
-        animation-range: contain 87% contain 94%,
+        animation-timeline: view(block), --services-story;
+        animation-range: entry 0% entry 100%,
           contain 0px contain calc(var(--services-handoff) * .30);
       }
       .consulting-page .services-stage .section-heading p {
@@ -1222,15 +1227,9 @@ body.consulting-page {
       --services-heading-shift: clamp(6rem, 24svh, 13rem);
     }
 
-    .consulting-page .problem-stage { padding-block: 1rem; }
-    .consulting-page .problem-group ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: .75rem;
-    }
-    .consulting-page .problem-group li:nth-child(n) {
-      width: 100%;
-      min-height: 4.5rem;
-      padding: .8rem;
+    .consulting-page .problem-group li {
+      min-height: 0;
+      padding: .65rem .8rem;
       font-size: clamp(.94rem, 2.6vw, 1.25rem);
       line-height: 1.35;
       overflow-wrap: anywhere;
