@@ -169,7 +169,7 @@ body.consulting-page {
   .consulting-page .header-inner.wrap {
     width: 100%;
     margin-inline: 0;
-    padding-inline: 0 1.15rem;
+    padding-inline: .375rem 1.15rem;
   }
   .consulting-page .header-inner > :is(.section-nav, .locale-switch) { display: none; }
   .consulting-page .header-inner > .site-name {
@@ -215,7 +215,7 @@ body.consulting-page {
     width: min(100%, max(50%, 12rem));
     height: calc(100dvh - var(--header-offset) - 1px);
     background: #fff;
-    padding: .75rem .85rem max(.75rem, env(safe-area-inset-bottom));
+    padding: .75rem .85rem max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + .5rem));
     overflow-y: auto;
     overscroll-behavior: contain;
   }
@@ -260,6 +260,7 @@ body.consulting-page {
     justify-content: center;
     border-top: 1px solid #dfe5ea;
     margin-top: auto;
+    margin-bottom: 1rem;
     padding-top: .5rem;
   }
   .consulting-page .mobile-menu .locale-switch a,
