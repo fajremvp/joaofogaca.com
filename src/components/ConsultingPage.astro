@@ -306,11 +306,10 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
 
     if (!link.matches('.section-nav a, a.text-cta')) return;
     const hash = link.hash;
-    const isMenuLink = link.matches('.section-nav a');
     let destination = sectionDestination(hash);
 
     // Also jump directly in the normal stacked/mobile layout.
-    if (destination === undefined && isMenuLink) {
+    if (destination === undefined) {
       const section = document.getElementById(hash.slice(1));
       if (section) {
         const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
@@ -333,23 +332,15 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
       section.focus({ preventScroll: true });
     };
 
-    if (isMenuLink) {
-      // Skip intermediate scroll-driven scenes and land on the selected frame.
-      if (scroller) {
-        scroller.scrollTo(destination, { immediate: true });
-      } else {
-        window.scrollTo({ top: destination, behavior: 'instant' });
-      }
-      focusDestination();
-      if (mobileMenu?.contains(link)) {
-        closeMobileMenu(mobileMenu.contains(document.activeElement));
-      }
-    } else if (scroller) {
-      scroller.scrollTo(destination, { onComplete: focusDestination });
+    // Both the menu and the hero CTA skip intermediate scroll-driven scenes.
+    if (scroller) {
+      scroller.scrollTo(destination, { immediate: true });
     } else {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({ top: destination, behavior: reduced ? 'instant' : 'smooth' });
-      focusDestination();
+      window.scrollTo({ top: destination, behavior: 'instant' });
+    }
+    focusDestination();
+    if (mobileMenu?.contains(link)) {
+      closeMobileMenu(mobileMenu.contains(document.activeElement));
     }
   });
 
