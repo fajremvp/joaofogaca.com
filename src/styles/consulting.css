@@ -1039,6 +1039,81 @@ body.consulting-page {
   }
 }
 
+/* Scale the opening and closing compositions to short desktop windows.
+   Keep the two-column layouts and allow content to grow if it needs more room. */
+@media screen and (min-width: 64rem) and (min-height: 36rem) and (max-height: 54rem) {
+  .consulting-page .hero.wrap {
+    --compact-hero-width: clamp(48rem, 187.5svh, 68rem);
+    padding-inline: max(1.5rem, calc((100% - var(--compact-hero-width)) / 2));
+    background:
+      radial-gradient(ellipse 19rem 42rem at calc(50% - 5rem) 100%, #c0c0c0 0%, #d2d2d2 34%, #e1e1e1 68%, transparent 100%),
+      radial-gradient(ellipse 27rem 29rem at calc(50% - 22rem) 72%, #f1f1f1, transparent 100%),
+      #e9e9e9;
+  }
+  .consulting-page .hero-copy {
+    padding-block: clamp(1rem, 3svh, 2rem);
+  }
+  .consulting-page .hero-portrait {
+    max-width: none;
+    width: min(126%, 90svh, calc((100svh - var(--header-offset) - 1px) * 1.125));
+  }
+  .consulting-page .profession {
+    font-size: clamp(1rem, 3.75svh, 1.25rem);
+    margin-bottom: .65rem;
+  }
+  .consulting-page .hero h1 {
+    font-size: clamp(2.5rem, min(9.9svh, 4.5vw), 4.5rem);
+    margin-bottom: clamp(1rem, 2.5svh, 1.5rem);
+  }
+  .consulting-page .hero-intro {
+    font-size: clamp(1rem, 3.9svh, 1.35rem);
+    line-height: 1.55;
+    margin-bottom: .8rem;
+  }
+  .consulting-page a.text-cta {
+    min-height: 3.5rem;
+    margin-top: .65rem;
+    padding: .875rem 1.25rem;
+    font-size: clamp(1rem, 3.6svh, 1.2rem);
+  }
+
+  .consulting-page .closing-stage {
+    padding-block: clamp(1.25rem, 4svh, 2.5rem);
+  }
+  .consulting-page .closing-grid {
+    width: min(100% - 3rem, clamp(48rem, 140svh, 68rem));
+    gap: clamp(1.5rem, 5svh, 3.5rem) 0;
+  }
+  .consulting-page .closing-about {
+    padding-inline-end: clamp(1.25rem, 4svh, 2.5rem);
+  }
+  .consulting-page .closing-contact {
+    padding-inline-start: clamp(1.25rem, 4svh, 2.5rem);
+  }
+  .consulting-page .closing-grid h2 {
+    font-size: clamp(1.75rem, 4.6svh, 2.65rem);
+    margin-bottom: 1rem;
+  }
+  .consulting-page .closing-contact > h2 {
+    font-size: clamp(2rem, 5.2svh, 3rem);
+  }
+  .consulting-page .closing-about > p,
+  .consulting-page .closing-contact > p {
+    font-size: clamp(.95rem, 2.35svh, 1.08rem);
+    line-height: 1.55;
+  }
+  .consulting-page .closing-about > p:not(:last-child),
+  .consulting-page .closing-contact > p:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+  .consulting-page .about-links { margin-top: 1.15rem; }
+  .consulting-page .contact-actions a {
+    min-height: clamp(3.5rem, 9svh, 5rem);
+    padding: .85rem 1.1rem;
+    font-size: clamp(1rem, 2.4svh, 1.15rem);
+  }
+}
+
 /* Compact scenes: keep the desktop choreography, not its desktop dimensions.
    The static layout remains available for very short/narrow screens,
    reduced motion and browsers without scroll-driven animations. */
@@ -1134,5 +1209,55 @@ body.consulting-page {
     }
     .consulting-page .services-stage .service-list h3 { font-size: 1rem; }
     .consulting-page .services-stage .service-list p { font-size: .9rem; line-height: 1.4; }
+  }
+}
+
+/* Desktop windows can be wide but too short for two full-height card rows.
+   Compact the pinned scene by height, not only by width. */
+@media screen and (min-width: 64rem) and (min-height: 36rem) and (max-height: 54rem) and (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
+    .consulting-page {
+      --services-heading-shift: clamp(5rem, 17svh, 10rem);
+    }
+
+    .consulting-page .services-stage {
+      padding-block: clamp(.65rem, 1.8svh, 1.25rem);
+    }
+    .consulting-page .services-stage .section-heading h2 {
+      font-size: clamp(2rem, 6.3svh, 3.1rem);
+    }
+    .consulting-page .services-stage .section-heading p {
+      font-size: clamp(1rem, 2.25svh, 1.2rem);
+      line-height: 1.45;
+    }
+    .consulting-page .services-stage .service-marquee-rows { gap: .65rem; }
+    .consulting-page .services-stage .service-marquee-list { gap: .75rem; }
+    .consulting-page .services-stage .service-list li {
+      flex-basis: clamp(20rem, 25cqw, 24rem);
+      width: clamp(20rem, 25cqw, 24rem);
+      padding: .85rem 1rem;
+      gap: .45rem;
+    }
+    .consulting-page .services-stage .service-list h3 {
+      font-size: 1.05rem;
+      line-height: 1.25;
+      gap: .4rem;
+    }
+    .consulting-page .services-stage .service-list p {
+      font-size: .95rem;
+      line-height: 1.4;
+    }
+    .consulting-page .services-stage .service-icon {
+      width: 1.35rem;
+      height: 1.35rem;
+    }
+
+    @media (max-height: 44rem) {
+      .consulting-page .services-stage .service-list h3 {
+        display: flex;
+        align-items: flex-start;
+        gap: .5rem;
+      }
+    }
   }
 }
