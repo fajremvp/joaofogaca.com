@@ -538,6 +538,20 @@ body.consulting-page {
 .consulting-page .closing-about > p,
 .consulting-page .closing-contact > p { color: #425469; }
 .consulting-page .closing-contact > p { font-size: 1.08rem; }
+@media (width < 64rem) {
+  .consulting-page .closing-about > p,
+  .consulting-page .closing-contact > p {
+    font-size: .94rem;
+    line-height: 1.45;
+  }
+}
+@media (max-width: 48rem) and (max-height: 44rem) {
+  .consulting-page .closing-about > p,
+  .consulting-page .closing-contact > p {
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+}
 .consulting-page .contact-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1257,6 +1271,27 @@ body.consulting-page {
         display: flex;
         align-items: flex-start;
         gap: .5rem;
+      }
+    }
+  }
+}
+
+/* Mobile browser chrome can disappear while scrolling. svh stays at the
+   smaller viewport, leaving a strip of the next scene exposed at the bottom.
+   Keep the sticky stages and their overlap/spacer on the same live height.
+   Leave the scroll distances themselves stable while the toolbar moves. */
+@media screen and (min-width: 20rem) and (width < 64rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+  @supports (height: 100dvh) and (view-timeline-name: --problem-story) and (view-timeline-inset: -1px 0px) and (animation-timeline: scroll(root block)) and (animation-range: contain calc(0% + 2%) contain 25%) and (animation-range: 0px 38svh) and (overflow: clip) and (width: 100cqw) {
+    body.consulting-page {
+      --section-screen: calc(100dvh - var(--header-offset) - 1px);
+      --services-stage-height: var(--section-screen);
+    }
+
+    /* The portrait/mobile hero already uses --services-stage-height.
+       Keep the two-column tablet hero in sync as well. */
+    @media (width > 48rem) {
+      .consulting-page .hero {
+        min-height: var(--section-screen);
       }
     }
   }
