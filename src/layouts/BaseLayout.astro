@@ -14,6 +14,7 @@ interface Props {
   socialImagePath?: string;
   socialImageAlt?: string;
   structuredData?: Record<string, unknown>;
+  faviconPrefix?: string;
 }
 
 const {
@@ -29,6 +30,7 @@ const {
   socialImagePath = '/images/og/default.jpg',
   socialImageAlt = 'João Fogaça',
   structuredData,
+  faviconPrefix = '',
 } = Astro.props;
 
 const htmlLang = lang === 'pt' ? 'pt-BR' : 'en';
@@ -58,9 +60,9 @@ const jsonLd = structuredData
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" href={`/${faviconPrefix}favicon.ico`} sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="96x96" href={`/${faviconPrefix}favicon.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`/${faviconPrefix}apple-touch-icon.png`} />
 
     <title>{pageTitle}</title>
 
