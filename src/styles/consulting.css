@@ -809,6 +809,9 @@ body.consulting-page {
     .consulting-page #services {
       position: relative;
       z-index: 3;
+      /* The transparent story overlaps Contact even after the cards exit.
+         Let pointer input reach the links underneath. */
+      pointer-events: none;
       margin-top: calc(-1 * var(--services-overlap));
       padding-block: 0;
       /* A direct Services link lands after the handoff, on the new title. */
@@ -936,6 +939,9 @@ body.consulting-page {
       padding-inline: 1.5rem;
     }
     .consulting-page .services-stage .service-list li {
+      /* Visible cards still allow text selection; the clipped track does not
+         intercept clicks after the cards have moved out of view. */
+      pointer-events: auto;
       flex: 0 0 max(18rem, calc(100cqw / 5 - 1rem));
       width: max(18rem, calc(100cqw / 5 - 1rem));
     }
