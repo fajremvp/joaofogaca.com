@@ -290,6 +290,7 @@ joaofogaca.com/
 │   │       └── policy
 │   ├── fonts/
 │   │   ├── InterVariable.woff2
+│   │   ├── InterVariable-latin.woff2
 │   │   └── OFL.txt
 │   ├── images/
 │   │   ├── og/
@@ -297,6 +298,9 @@ joaofogaca.com/
 │   │   │   ├── consulting-pt.jpg
 │   │   │   └── consulting-en.jpg
 │   │   ├── consulting-portrait.webp
+│   │   ├── consulting-portrait-480.webp
+│   │   ├── consulting-portrait-768.webp
+│   │   ├── consulting-portrait-1024.webp
 │   │   ├── qr-btc.webp
 │   │   ├── qr-ln.webp
 │   │   ├── qr-pix.webp

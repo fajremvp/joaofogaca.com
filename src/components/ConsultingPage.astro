@@ -328,12 +328,12 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     event.preventDefault();
     if (window.location.hash !== hash) history.pushState(null, '', hash);
 
-    // Keep the destination reachable from the keyboard without triggering
-    // another native scroll to the sticky section.
+    // Move focus to the destination for every activation, like native fragment
+    // navigation. Do not infer keyboard activation from click.detail, which
+    // varies between browsers, or leave focus in a scene that may disappear.
     const focusDestination = () => {
-      if (event.detail !== 0) return;
       const section = document.getElementById(hash.slice(1));
-      if (!section || document.activeElement !== link) return;
+      if (!section) return;
       section.setAttribute('tabindex', '-1');
       section.focus({ preventScroll: true });
     };
@@ -372,6 +372,7 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   socialImageAlt={pt ? 'Consultoria de processos e tecnologia — João Fogaça' : 'Process and technology consulting — João Fogaça'}
   bodyClass="consulting-page"
 >
+  <link slot="head" rel="preload" href="/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
   <a class="skip-link" href="#content">{pt ? 'Ir para o conteúdo' : 'Skip to content'}</a>
 
   <header class="consulting-header">
@@ -421,19 +422,26 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
           <p class="hero-intro">{t.intro}</p>
           <a class="text-cta" href="#contato">{t.heroLink}</a>
         </div>
-        <img
-          class="hero-portrait"
-          src="/images/consulting-portrait.webp"
-          alt=""
-          width="1330"
-          height="1182"
-          fetchpriority="high"
-        />
+        <div class="hero-portrait-frame">
+          <img
+            class="hero-portrait"
+            src="/images/consulting-portrait.webp"
+            srcset="/images/consulting-portrait-480.webp 480w, /images/consulting-portrait-768.webp 768w, /images/consulting-portrait-1024.webp 1024w, /images/consulting-portrait.webp 1330w"
+            sizes="(max-width: 42rem) calc(100vw - 2.3rem), (max-width: 48rem) min(calc(100vw - 3rem), 32rem), (max-width: 64rem) 46vw, (max-height: 54rem) min(90svh, calc((100svh - 5rem - 1px) * 1.125), 39.5rem), 39.5rem"
+            alt=""
+            width="1330"
+            height="1182"
+            fetchpriority="high"
+          />
+        </div>
       </section>
 
       <section class="section wrap" id="problems" aria-labelledby="problems-title">
         <div class="problem-story">
           <div class="problem-stage">
+            <!-- The visual question follows the mural; its semantic heading
+                 introduces the groups for heading navigation and screen readers. -->
+            <h2 id="problems-title" class="visually-hidden">{t.problemsTitle}</h2>
             <div class="problem-groups">
               {t.problems.map((group) => (
                 <div class="problem-group">
@@ -445,9 +453,9 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
               ))}
             </div>
             <div class="problem-conclusion">
-              <h2 id="problems-title" aria-label={t.problemsTitle}>
+              <div id="problems-visual-title" class="problem-title" aria-hidden="true">
                 <span aria-hidden="true">{titleWords(t.problemsTitle).map((word, i) => <>{pt && i === 3 ? <br /> : i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>
-              </h2>
+              </div>
               <p>{t.problemsIntro}</p>
             </div>
           </div>

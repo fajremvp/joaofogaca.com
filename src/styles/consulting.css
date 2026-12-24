@@ -3,7 +3,18 @@
   src: url("/fonts/InterVariable.woff2") format("woff2");
   font-style: normal;
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
+}
+
+/* Prioritize the common Portuguese/English glyphs. The full font remains
+   available for other characters; optional avoids a late, layout-shifting swap. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/InterVariable-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: optional;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212, U+FEFF, U+FFFD;
 }
 
 /* Loaded only on the consulting pages. No external fonts or scripts. */
@@ -29,8 +40,18 @@ body.consulting-page {
 .consulting-page a:focus-visible { outline: 3px solid #0067ff; outline-offset: 4px; }
 .consulting-page .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
 .consulting-page .narrow { max-width: 68rem; }
-.consulting-page h1, .consulting-page h2, .consulting-page h3 { line-height: 1.2; letter-spacing: -.035em; }
-.consulting-page h2 { font-size: clamp(1.75rem, 3.5vw, 2.65rem); margin: 0 0 1.2rem; }
+.consulting-page h1, .consulting-page h2, .consulting-page h3, .consulting-page .problem-title { line-height: 1.2; letter-spacing: -.035em; }
+.consulting-page h2, .consulting-page .problem-title { font-size: clamp(1.75rem, 3.5vw, 2.65rem); margin: 0 0 1.2rem; }
+.consulting-page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .consulting-page h3 { font-size: 1.08rem; margin: 0; letter-spacing: -.01em; }
 .consulting-page .accent { color: #0067ff; font-weight: 800; }
 .consulting-page p { margin: 0 0 1.25rem; }
@@ -303,8 +324,10 @@ body.consulting-page {
   min-width: 0;
   padding-block: clamp(2.5rem, 5vw, 4rem);
 }
+.consulting-page .hero-portrait-frame { display: contents; }
 .consulting-page .hero-portrait {
   grid-area: portrait;
+  aspect-ratio: 1330 / 1182;
   align-self: end;
   display: block;
   width: 100%;
@@ -417,7 +440,8 @@ body.consulting-page {
   text-align: center;
   padding-block: 3rem 0;
 }
-.consulting-page .problem-conclusion h2 {
+.consulting-page .problem-conclusion .problem-title {
+  font-weight: 700;
   font-family: "Inter", sans-serif;
   font-size: clamp(2rem, 4.5vw, 3.75rem);
   max-width: 22ch;
@@ -481,7 +505,7 @@ body.consulting-page {
       min-height: calc(100svh - var(--header-offset) - 1px);
       padding-block: 2rem;
     }
-    .consulting-page .problem-conclusion h2,
+    .consulting-page .problem-conclusion .problem-title,
     .consulting-page .problem-conclusion p {
       animation: consulting-problem-conclusion 1ms ease-out both;
       animation-timeline: view(block);
@@ -880,11 +904,11 @@ body.consulting-page {
           contain calc(var(--services-handoff) + 22svh);
       }
 
-      .consulting-page :is(#problems-title, #help-title) .title-word {
+      .consulting-page :is(#problems-visual-title, #help-title) .title-word {
         display: inline-block;
         white-space: nowrap;
       }
-      .consulting-page :is(#problems-title, #help-title) .title-letter {
+      .consulting-page :is(#problems-visual-title, #help-title) .title-letter {
         display: inline-block;
         transform-origin: center;
         animation-duration: 1ms;
@@ -892,7 +916,7 @@ body.consulting-page {
         animation-fill-mode: both;
         animation-timeline: --services-story;
       }
-      .consulting-page #problems-title .title-letter {
+      .consulting-page #problems-visual-title .title-letter {
         animation-name: consulting-letter-out;
         animation-range: contain calc(var(--services-handoff) * (.02 + .19 * var(--letter-progress)))
           contain calc(var(--services-handoff) * (.26 + .19 * var(--letter-progress)));
@@ -1288,8 +1312,27 @@ body.consulting-page {
       object-fit: contain;
       object-position: center bottom;
     }
+    @supports (width: 100cqh) {
+      .consulting-page .hero-portrait-frame {
+        display: grid;
+        grid-area: portrait;
+        min-width: 0;
+        min-height: 0;
+        align-self: stretch;
+        container-type: size;
+        justify-items: center;
+        align-items: end;
+      }
+      .consulting-page .hero-portrait {
+        grid-area: auto;
+        width: min(100cqw, calc(100cqh * 1330 / 1182));
+        height: auto;
+        max-width: none;
+        max-height: none;
+      }
+    }
 
-    .consulting-page :is(.problem-conclusion, .services-stage .section-heading) h2 {
+    .consulting-page :is(.problem-conclusion .problem-title, .services-stage .section-heading h2) {
       font-size: clamp(1.7rem, 6.5vw, 3rem);
       margin-bottom: .65rem;
     }
