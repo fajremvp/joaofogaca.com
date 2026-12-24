@@ -278,6 +278,7 @@ A estrutura atual do repositório é:
 ```text
 joaofogaca.com/
 ├── functions/
+│   ├── _middleware.js              # Negociação de conteúdo e metadados HTTP
 │   ├── index.js
 │   └── [slug].js
 │
@@ -313,6 +314,10 @@ joaofogaca.com/
 │   ├── _headers
 │   ├── _routes.json
 │   └── robots.txt
+│
+├── scripts/
+│   ├── agent-content.mjs           # Geração de Markdown e llms.txt
+│   └── test-agent-content.mjs      # Testes de conteúdo e negociação HTTP
 │
 ├── src/
 │   ├── components/
@@ -387,7 +392,8 @@ joaofogaca.com/
 - **`src/styles/`:** estilos separados conforme a necessidade de cada seção.
 - **`src/content.config.ts`:** definição e carregamento das coleções de conteúdo, com validação quando necessária.
 - **`public/`:** recursos estáticos, certificados públicos, arquivos de verificação e configurações de publicação.
-- **`functions/`:** redirecionamentos HTTP executados pela Cloudflare.
+- **`functions/`:** redirecionamentos HTTP e negociação de conteúdo executados pela Cloudflare.
+- **`scripts/`:** geração de representações alternativas durante o build.
 
 As rotas dinâmicas do Astro deverão utilizar `getStaticPaths()` para gerar as páginas durante o build.
 
@@ -469,7 +475,7 @@ Fixar explicitamente uma versão Node.js LTS compatível com o Astro, preferenci
 
 Utilizar `npm ci` para instalações reproduzíveis quando houver `package-lock.json`.
 
-As Pages Functions devem atuar apenas nas rotas necessárias. Não encaminhar todas as requisições estáticas por uma Function.
+As Pages Functions atuam nas rotas de páginas e de erro para negociar HTML e Markdown, além dos redirecionamentos. Imagens, fontes, arquivos de identidade, feeds e demais recursos conhecidos são servidos diretamente. As requisições que executam Functions consomem a cota do plano Cloudflare Workers.
 
 ### 6.3. Publicação em produção
 
@@ -486,7 +492,7 @@ A implantação inicial incluiu:
 - Redirecionamentos por idioma no Cloudflare Pages.
 - Publicação do certificado público OpenPGP e da identificação Nostr NIP-05.
 
-O Astro gera páginas estáticas, enquanto as Pages Functions executam os redirecionamentos definidos em `public/_routes.json`.
+O Astro gera páginas estáticas, enquanto as Pages Functions executam os redirecionamentos e a negociação de conteúdo; os recursos estáticos são excluídos da execução por `public/_routes.json`.
 
 As próximas etapas concentram-se na página de consultoria, na expansão das publicações e nas melhorias de conteúdo, acessibilidade, SEO e manutenção operacional.
 
@@ -552,7 +558,13 @@ Priorizar conteúdo integral no HTML, navegação previsível, marcação semân
 
 Considerar critérios de avaliação de iniciativas como IsItAgentReady, is-agentic.com e AgentReady, sem transformá-los em requisitos absolutos.
 
-Recursos experimentais como `llms.txt` poderão ser avaliados posteriormente.
+O build gera `/llms.txt` com links e descrições das páginas e artigos públicos, agrupados por idioma. Também gera representações Markdown em `/markdown/`, derivadas do HTML das páginas canônicas do sitemap. Não é necessário manter uma segunda versão dos artigos ou do conteúdo de consultoria.
+
+As Pages Functions entregam Markdown quando o cliente solicita explicitamente `Accept: text/markdown` com preferência igual ou superior à de HTML. O HTML continua sendo o padrão. Respostas negociáveis incluem `Vary: Accept`, `Cache-Control: no-store` e cabeçalhos de segurança; o cabeçalho HTTP `Link` anuncia o Markdown e o RSS do idioma. URLs diretas de Markdown recebem `X-Robots-Tag: noindex` para não competir com as páginas canônicas. Erros de página retornam HTTP 404 também em Markdown.
+
+A negociação exige execução de Functions para as páginas e erros, portanto utiliza a cota do plano Workers. Manter as regras de cache da Cloudflare compatíveis com a negociação (não forçar cache de páginas que retornam `no-store`).
+
+O `llms.txt` é um recurso experimental de descoberta, não um requisito de indexação ou garantia de uso pelos agentes. A política de rastreamento permite indexação e uso do conteúdo para fundamentar respostas de IA, mas não autoriza seu uso para treinamento. Essa preferência é declarada no `robots.txt` por meio de Content Signals e diretivas específicas para crawlers.
 
 Não adicionar MCP, APIs, autenticação ou outros protocolos apenas para obter melhores pontuações em ferramentas de avaliação.
 
@@ -584,5 +596,14 @@ npm run preview
 ```
 
 Para testar a integração com Cloudflare Pages Functions, utilizar Wrangler, preferencialmente de forma isolada quando isso simplificar o ambiente local.
+
+Após `npm run build`, executar `node --test scripts/test-agent-content.mjs` para validar as representações geradas e a negociação por meio de respostas simuladas. No Wrangler ou no domínio publicado, conferir também os cabeçalhos e os códigos HTTP reais:
+
+```bash
+curl -I https://joaofogaca.com/llms.txt
+curl -I -H 'Accept: text/html' https://joaofogaca.com/pt
+curl -I -H 'Accept: text/markdown' https://joaofogaca.com/pt
+curl -I -H 'Accept: text/markdown' https://joaofogaca.com/pagina-inexistente
+```
 
 Antes de publicar alterações relevantes, verificar geração estática, rotas, redirecionamentos, acessibilidade básica, ausência de JavaScript nas demais páginas, funcionamento da consultoria sem JavaScript e integridade dos recursos públicos.

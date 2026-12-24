@@ -1,14 +1,24 @@
 {
   "version": 1,
-  "include": [
-    "/",
-    "/cv",
-    "/blog",
-    "/consultorias",
-    "/consulting",
-    "/doacoes",
-    "/donations",
-    "/keys"
-  ],
-  "exclude": []
+  "include": ["/*"],
+  "exclude": [
+    "/_astro/*",
+    "/fonts/*",
+    "/images/*",
+    "/keys/public.asc",
+    "/.well-known/*",
+    "/cdn-cgi/*",
+    "/markdown/*",
+    "/llms.txt",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/pt/rss.xml",
+    "/en/rss.xml",
+    "/favicon.ico",
+    "/favicon.png",
+    "/apple-touch-icon.png",
+    "/consulting-favicon.ico",
+    "/consulting-favicon.png",
+    "/consulting-apple-touch-icon.png"
+  ]
 }

@@ -22,3 +22,10 @@
 
 /en/rss.xml
   Content-Type: application/rss+xml; charset=utf-8
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/markdown/*
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
