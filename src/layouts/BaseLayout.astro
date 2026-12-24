@@ -4,19 +4,31 @@ import '../styles/base.css';
 interface Props {
   lang: 'pt' | 'en';
   title: string;
+  titleSuffix?: boolean;
   description?: string;
   alternatePath?: string;
   noindex?: boolean;
   bodyClass?: string;
+  defaultPath?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  socialImagePath?: string;
+  socialImageAlt?: string;
+  structuredData?: Record<string, unknown>;
 }
 
 const {
   lang,
   title,
+  titleSuffix = true,
   description,
   alternatePath,
   noindex = false,
   bodyClass,
+  defaultPath,
+  ogType = 'website',
+  socialImagePath = '/images/og/default.jpg',
+  socialImageAlt = 'João Fogaça',
+  structuredData,
 } = Astro.props;
 
 const htmlLang = lang === 'pt' ? 'pt-BR' : 'en';
@@ -31,6 +43,13 @@ const alternate = alternatePath
   : undefined;
 
 const otherLang = lang === 'pt' ? 'en' : 'pt-BR';
+const pageTitle = titleSuffix ? `${title} - João Fogaça` : title;
+const ogLocale = lang === 'pt' ? 'pt_BR' : 'en_US';
+const alternateLocale = lang === 'pt' ? 'en_US' : 'pt_BR';
+const socialImage = new URL(socialImagePath, Astro.site).toString();
+const jsonLd = structuredData
+  ? JSON.stringify(structuredData).replace(/</g, '\\u003c')
+  : undefined;
 ---
 
 <!doctype html>
@@ -43,7 +62,7 @@ const otherLang = lang === 'pt' ? 'en' : 'pt-BR';
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <title>{title} - João Fogaça</title>
+    <title>{pageTitle}</title>
 
     {description && (
       <meta name="description" content={description} />
@@ -53,6 +72,25 @@ const otherLang = lang === 'pt' ? 'en' : 'pt-BR';
       <meta name="robots" content="noindex, follow" />
     ) : (
       <link rel="canonical" href={canonical} />
+    )}
+
+    {!noindex && (
+      <>
+        <meta property="og:type" content={ogType} />
+        <meta property="og:site_name" content="João Fogaça" />
+        <meta property="og:title" content={pageTitle} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={ogLocale} />
+        {alternate && <meta property="og:locale:alternate" content={alternateLocale} />}
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={socialImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+        {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
+      </>
     )}
 
     {alternate && !noindex && (
@@ -67,6 +105,9 @@ const otherLang = lang === 'pt' ? 'en' : 'pt-BR';
           hreflang={otherLang}
           href={alternate}
         />
+        {defaultPath && (
+          <link rel="alternate" hreflang="x-default" href={new URL(defaultPath, Astro.site).toString()} />
+        )}
       </>
     )}
   </head>

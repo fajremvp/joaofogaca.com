@@ -264,7 +264,7 @@ A publicação da chave OpenPGP não deve ser apresentada como integração nati
 
 Utilizar um único repositório `joaofogaca.com`, com conteúdo e apresentação separados.
 
-A estrutura abaixo é a **estrutura-alvo planejada**, não uma exigência de criar todos os diretórios vazios na inicialização.
+A estrutura atual do repositório é:
 
 ```text
 joaofogaca.com/
@@ -276,9 +276,24 @@ joaofogaca.com/
 │   ├── .well-known/
 │   │   ├── nostr.json
 │   │   └── openpgpkey/              # WKD
+│   │       ├── hu/
+│   │       │   └── s8y7oh5xrdpu9psba3i5ntk64ohouhga
+│   │       └── policy
+│   ├── fonts/
+│   │   ├── InterVariable.woff2
+│   │   └── OFL.txt
+│   ├── images/
+│   │   ├── og/
+│   │   │   ├── default.jpg
+│   │   │   ├── consulting-pt.jpg
+│   │   │   └── consulting-en.jpg
+│   │   ├── consulting-portrait.webp
+│   │   ├── qr-btc.webp
+│   │   ├── qr-ln.webp
+│   │   ├── qr-pix.webp
+│   │   └── qr-xmr.webp
 │   ├── keys/
 │   │   └── public.asc               # Certificado público OpenPGP
-│   ├── images/
 │   ├── favicon.ico
 │   ├── favicon.png
 │   ├── apple-touch-icon.png
@@ -287,6 +302,10 @@ joaofogaca.com/
 │   └── robots.txt
 │
 ├── src/
+│   ├── components/
+│   │   ├── ComingSoon.astro
+│   │   └── ConsultingPage.astro
+│   │
 │   ├── content/
 │   │   ├── pages/
 │   │   │   ├── pt/
@@ -303,12 +322,13 @@ joaofogaca.com/
 │   │   │       └── keys.md
 │   │   └── blog/
 │   │       ├── pt/
-│   │       │   └── exemplo-de-artigo.md
+│   │       │   └── de-onde-veio-o-nome-fajre.md
 │   │       └── en/
-│   │           └── example-article.md
+│   │           └── where-did-the-name-fajre-come-from.md
 │   │
 │   ├── pages/
 │   │   ├── 404.astro
+│   │   ├── sitemap.xml.ts            # Sitemap gerado no build
 │   │   ├── [lang].astro
 │   │   ├── [lang]/
 │   │   │   ├── cv.astro
@@ -324,8 +344,7 @@ joaofogaca.com/
 │   │       └── donations.astro
 │   │
 │   ├── layouts/
-│   │   ├── BaseLayout.astro
-│   │   └── ConsultingLayout.astro
+│   │   └── BaseLayout.astro
 │   │
 │   ├── styles/
 │   │   ├── base.css
@@ -336,6 +355,7 @@ joaofogaca.com/
 ├── astro.config.mjs
 ├── package.json
 ├── package-lock.json
+├── tsconfig.json
 ├── .node-version
 ├── .gitignore
 └── README.md
@@ -488,15 +508,21 @@ Validar com ferramentas automáticas e inspeção manual.
 
 ### 7.3. SEO
 
-Implementar:
+A configuração estática inclui:
 
 - Títulos e descrições individuais.
-- URLs canônicas e `hreflang`.
-- Sitemap e `robots.txt`.
-- Metadados Open Graph.
-- Dados estruturados quando realmente pertinentes.
-- Feed RSS para o blog.
+- URLs canônicas e `hreflang` recíprocos entre traduções, com `x-default` apontando para `/` nos hubs.
+- Sitemap em `/sitemap.xml` gerado no build, incluindo as páginas localizadas e os artigos; redirecionamentos e a página 404 ficam fora.
+- `robots.txt` apontando para o sitemap.
+- Open Graph e imagens de compartilhamento JPEG (1200 × 630 px) em `public/images/og/`: `default.jpg` como padrão e `consulting-pt.jpg` e `consulting-en.jpg` para a consultoria.
+- Dados estruturados JSON-LD de perfil pessoal e artigos.
 - Links internos claros e URLs permanentes.
+
+Cada novo artigo deve conter `description` no frontmatter; quando houver tradução, usar o mesmo `translationKey` nas duas versões. Artigos sem tradução não devem declarar uma alternativa inexistente. Ao criar uma nova página estática indexável, adicionar seu caminho canônico em `src/pages/sitemap.xml.ts`.
+
+Após o deploy, validar o sitemap, inspecionar os metadados e enviar o sitemap ao Google Search Console. A indexação e o posicionamento são determinados pelos buscadores.
+
+O feed RSS por idioma permanece como melhoria futura.
 
 Páginas provisórias sem conteúdo substantivo poderão utilizar `noindex` até ficarem prontas.
 

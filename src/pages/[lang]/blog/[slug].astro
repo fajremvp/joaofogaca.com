@@ -16,25 +16,28 @@ export async function getStaticPaths() {
       throw new Error(`Invalid blog path: ${post.id}`);
     }
 
+    const otherLang = lang === 'pt' ? 'en' : 'pt';
+    const translation = post.data.translationKey
+      ? posts.find((candidate) =>
+          candidate.id.startsWith(`${otherLang}/`) &&
+          candidate.data.translationKey === post.data.translationKey
+        )
+      : undefined;
+
     return {
       params: { lang, slug },
-      props: { post },
+      props: {
+        post,
+        alternatePath: translation
+          ? `/${otherLang}/blog/${translation.id.split('/')[1]}`
+          : undefined,
+      },
     };
   });
 }
 
-const { post } = Astro.props;
+const { post, alternatePath } = Astro.props;
 const lang = Astro.params.lang === 'pt' ? 'pt' : 'en';
-
-const translations: Record<string, string> = {
-  'pt/de-onde-veio-o-nome-fajre':
-    '/en/blog/where-did-the-name-fajre-come-from',
-
-  'en/where-did-the-name-fajre-come-from':
-    '/pt/blog/de-onde-veio-o-nome-fajre',
-};
-
-const alternatePath = translations[post.id];
 
 const { Content, headings } = await render(post);
 
@@ -50,7 +53,23 @@ if (!title) {
 <BaseLayout
   lang={lang}
   title={title}
+  description={post.data.description}
   alternatePath={alternatePath}
+  ogType="article"
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: post.data.description,
+    inLanguage: lang === 'pt' ? 'pt-BR' : 'en',
+    mainEntityOfPage: new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).toString(),
+    author: {
+      '@type': 'Person',
+      '@id': new URL('/#person', Astro.site).toString(),
+      name: 'João Vitor Fogaça de Oliveira',
+      url: new URL(`/${lang}`, Astro.site).toString(),
+    },
+  }}
 >
   <main>
     <article>

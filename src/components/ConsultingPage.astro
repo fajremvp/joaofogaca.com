@@ -18,8 +18,8 @@ const whatsappNumber = whatsappDisplay.replace(/\D/g, '');
 
 const content = {
   pt: {
-    title: 'Consultorias - João Fogaça',
-    description: 'Entenda seus processos, avalie alternativas e coloque melhorias em prática com apoio em tecnologia.',
+    title: 'Consultoria de processos e tecnologia',
+    description: 'Consultoria de processos e tecnologia para empresas: automação, integrações, sistemas de gestão e implantação de soluções.',
     nav: 'Navegação principal',
     language: 'Selecionar idioma',
     eyebrow: 'Olá, sou João Fogaça',
@@ -77,8 +77,8 @@ const content = {
     whatsappMessage: 'Olá, João! Gostaria de conversar sobre uma análise inicial para minha empresa.',
   },
   en: {
-    title: 'Consulting - João Fogaça',
-    description: 'A practical approach to understanding business operations, assessing options and implementing worthwhile improvements.',
+    title: 'Process and technology consulting',
+    description: 'Process and technology consulting for businesses: automation, systems integration, business management software and implementation.',
     nav: 'Main navigation',
     language: 'Choose language',
     eyebrow: 'Hi, I’m João Fogaça',
@@ -367,6 +367,8 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   title={t.title}
   description={t.description}
   alternatePath={alternatePath}
+  socialImagePath={pt ? '/images/og/consulting-pt.jpg' : '/images/og/consulting-en.jpg'}
+  socialImageAlt={pt ? 'Consultoria de processos e tecnologia — João Fogaça' : 'Process and technology consulting — João Fogaça'}
   bodyClass="consulting-page"
 >
   <a class="skip-link" href="#content">{pt ? 'Ir para o conteúdo' : 'Skip to content'}</a>

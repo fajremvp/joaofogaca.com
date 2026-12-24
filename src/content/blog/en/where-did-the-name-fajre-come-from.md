@@ -1,3 +1,8 @@
+---
+description: "The story behind the name Fajre."
+translationKey: fajre-name-origin
+---
+
 <nav class="page-nav" aria-label="Page navigation">
   <a href="/en/blog">← Back to blog</a>
   <span class="lang-switch"><a href="/pt/blog/de-onde-veio-o-nome-fajre" lang="pt-BR" hreflang="pt-BR">PT</a> / EN</span>

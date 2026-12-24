@@ -23,11 +23,33 @@ const { Content } = await render(entry);
 
 <BaseLayout
   lang={lang}
-  title={pt ? 'Início' : 'Home'}
+  title="João Fogaça"
+  titleSuffix={false}
   description={pt
-    ? 'Site pessoal de João Fogaça.'
-    : 'Personal website of João Fogaça.'}
+    ? 'Também conhecido na internet como Fajre'
+    : 'Also known online as Fajre'}
   alternatePath={pt ? '/en' : '/pt'}
+  defaultPath="/"
+  ogType="profile"
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      '@id': new URL('/#person', Astro.site).toString(),
+      name: 'João Vitor Fogaça de Oliveira',
+      alternateName: ['João Fogaça', 'Fajre', 'FajreMVP'],
+      url: new URL(pt ? '/pt' : '/en', Astro.site).toString(),
+      image: new URL('/images/consulting-portrait.webp', Astro.site).toString(),
+      sameAs: [
+        'https://github.com/fajremvp',
+        'https://codeberg.org/fajre',
+        'https://linkedin.com/in/joaofogaça',
+        'https://youtube.com/@fajremvp',
+        'https://reddit.com/user/FajreMVP',
+      ],
+    },
+  }}
 >
   <main>
     <Content />

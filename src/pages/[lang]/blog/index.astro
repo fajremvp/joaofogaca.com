@@ -24,6 +24,9 @@ const { Content } = await render(entry);
 <BaseLayout
   lang={lang}
   title="Blog"
+  description={pt
+    ? 'Artigos e reflexões.'
+    : 'Articles and reflections.'}
   alternatePath={pt ? '/en/blog' : '/pt/blog'}
 >
   <main>
