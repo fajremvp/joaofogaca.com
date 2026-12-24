@@ -529,7 +529,7 @@ A configuração estática inclui:
 
 Cada novo artigo deve conter `description` no frontmatter; quando houver tradução, usar o mesmo `translationKey` nas duas versões. Artigos sem tradução não devem declarar uma alternativa inexistente. Ao criar uma nova página estática indexável, adicionar seu caminho canônico em `src/pages/sitemap.xml.ts`.
 
-Após o deploy, validar o sitemap, inspecionar os metadados e enviar o sitemap ao Google Search Console. A indexação e o posicionamento são determinados pelos buscadores.
+O domínio está verificado no Google Search Console e no Bing Webmaster Tools, com o sitemap enviado a ambas as plataformas. A indexação e o posicionamento são determinados pelos buscadores.
 
 O feed RSS por idioma permanece como melhoria futura.
 
