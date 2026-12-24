@@ -9,4 +9,4 @@
 
 [RSS](/en/rss.xml)
 
-2026-12-11 — [Where did the name Fajre come from?](/en/blog/where-did-the-name-fajre-come-from)
+- 2026-12-11 — [Where did the name Fajre come from?](/en/blog/where-did-the-name-fajre-come-from)

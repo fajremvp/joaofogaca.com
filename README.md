@@ -209,7 +209,7 @@ Os artigos exigem apenas a descrição para SEO e a data de publicação no fron
 
 Traduções são opcionais e, quando existentes, são associadas explicitamente às respectivas URLs.
 
-Feed RSS 2.0 por idioma em `/pt/rss.xml` e `/en/rss.xml`, além do sitemap. Os feeds são gerados automaticamente no build, com título, data e URL de cada artigo, sem resumo ou conteúdo integral. Categorias e paginação só deverão ser implementadas quando o volume de conteúdo justificar.
+Feed RSS 2.0 por idioma em `/pt/rss.xml` e `/en/rss.xml`, além do sitemap. Os feeds são gerados automaticamente no build, com título, data, URL e conteúdo integral de cada artigo, permitindo a leitura diretamente em leitores RSS. Categorias e paginação só deverão ser implementadas quando o volume de conteúdo justificar.
 
 ### 4.5. Doações
 
@@ -359,6 +359,10 @@ joaofogaca.com/
 │   │
 │   ├── layouts/
 │   │   └── BaseLayout.astro
+│   │
+│   ├── lib/
+│   │   ├── rss-content.ts           # HTML sanitizado para RSS
+│   │   └── security-headers.js
 │   │
 │   ├── styles/
 │   │   ├── base.css
@@ -536,7 +540,7 @@ Cada novo artigo deve conter `description` e `date` (data de publicação, forma
 
 O domínio está verificado no Google Search Console e no Bing Webmaster Tools, com o sitemap enviado a ambas as plataformas. A indexação e o posicionamento são determinados pelos buscadores.
 
-Os feeds RSS em `/pt/rss.xml` e `/en/rss.xml` são gerados a partir da coleção `blog`, ordenados por data de publicação decrescente e anunciados no HTML das páginas localizadas. Cada índice do blog possui um link para seu feed.
+Os feeds RSS em `/pt/rss.xml` e `/en/rss.xml` são gerados a partir da coleção `blog`, ordenados por data de publicação decrescente e anunciados no HTML das páginas localizadas. Cada índice do blog possui um link para seu feed. O conteúdo integral é renderizado a partir do Markdown pelo Astro, sanitizado com `sanitize-html` e publicado com URLs absolutas; a navegação do site é omitida. Nenhum metadado adicional é necessário para o RSS.
 
 Páginas provisórias sem conteúdo substantivo poderão utilizar `noindex` até ficarem prontas.
 

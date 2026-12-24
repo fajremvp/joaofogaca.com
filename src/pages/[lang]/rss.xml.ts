@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { getCollection, render } from 'astro:content';
 import rss from '@astrojs/rss';
+import { experimental_AstroContainer as AstroContainer } from 'astro/container';
+import { rssContent } from '../../lib/rss-content';
 
 export function getStaticPaths() {
   return [
@@ -24,18 +26,24 @@ export const GET: APIRoute = async ({ params, site }) => {
     b.data.date.localeCompare(a.data.date) || a.id.localeCompare(b.id)
   );
 
+  const container = await AstroContainer.create();
+
   const items = await Promise.all(posts.map(async (post) => {
     const [, slug, ...extra] = post.id.split('/');
     if (!slug || extra.length) throw new Error(`Invalid blog path: ${post.id}`);
 
-    const { headings } = await render(post);
+    const { Content, headings } = await render(post);
     const title = headings.find((heading) => heading.depth === 1)?.text;
     if (!title) throw new Error(`Article without H1: ${post.id}`);
+
+    const link = new URL(`/${lang}/blog/${slug}`, site).href;
+    const html = await container.renderToString(Content, { request: new Request(link) });
 
     return {
       title,
       pubDate: new Date(`${post.data.date}T00:00:00-03:00`),
-      link: new URL(`/${lang}/blog/${slug}`, site).href,
+      link,
+      content: rssContent(html, link),
     };
   }));
 
