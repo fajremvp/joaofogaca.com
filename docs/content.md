@@ -169,7 +169,3 @@ Fontes: `pt/doacoes.md` e `en/donations.md`; imagens `public/images/qr-{btc,ln,x
 ## Identidade criptográfica
 
 As páginas `pt/keys.md` e `en/keys.md` da coleção `pages` publicam a identidade OpenPGP, link para o certificado, fingerprints da chave primária e subchaves, e informação resumida sobre WKD. A identidade Nostr é referenciada no hub. A gestão do certificado, autenticidade, protocolos e procedimentos operacionais estão em [security-privacy](security-privacy.md#identidade-criptográfica). A orientação explícita de verificação por canal independente é uma decisão de segurança ainda não incorporada ao texto das páginas.
-
-## Páginas provisórias
-
-O componente `ComingSoon.astro` permanece no projeto para eventual uso, com mensagem localizada e `noindex`, mas não é utilizado por nenhuma rota atual. Não criar páginas vazias para aumentar artificialmente a quantidade de URLs.

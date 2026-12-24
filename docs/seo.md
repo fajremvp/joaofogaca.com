@@ -16,7 +16,7 @@ Para metadados de novos artigos e traduções, seguir [o fluxo editorial](conten
 
 A descoberta de feeds RSS é descrita em [content](content.md#rss). A política de crawler e os arquivos Markdown alternativos estão em [ai-agent-readiness](ai-agent-readiness.md).
 
-Páginas provisórias sem conteúdo substantivo poderão utilizar `noindex` até ficarem prontas; nenhuma rota atual utiliza o componente provisório. O sitemap é explícito para páginas fixas: se uma página se tornar provisória, retirá-la manualmente da lista indexável. A página 404 tem `noindex`; URLs diretas de Markdown recebem `X-Robots-Tag: noindex`.
+A página 404 tem `noindex`; URLs diretas de Markdown recebem `X-Robots-Tag: noindex`.
 
 Não criar páginas vazias apenas para aumentar a quantidade de URLs indexadas.
 
@@ -30,7 +30,7 @@ O layout define `og:locale` e, quando há equivalente, `og:locale:alternate`; ut
 - Não redirecionar visitantes que escolheram manualmente um idioma (ver [architecture](architecture.md#internacionalização)).
 - Não criar versões inexistentes de artigos apenas para completar relações `hreflang`.
 
-A relação `hreflang` inclui a própria versão e a alternativa apenas quando esta existe; `x-default` é configurado somente para os hubs. O componente provisório e a 404 não anunciam relações canônicas de conteúdo indexável.
+A relação `hreflang` inclui a própria versão e a alternativa apenas quando esta existe; `x-default` é configurado somente para os hubs. A página 404 não anuncia relações canônicas de conteúdo indexável.
 
 ### Dados estruturados
 

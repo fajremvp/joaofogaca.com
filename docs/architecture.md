@@ -148,7 +148,6 @@ joaofogaca.com/
 │
 ├── src/
 │   ├── components/
-│   │   ├── ComingSoon.astro
 │   │   └── ConsultingPage.astro
 │   │
 │   ├── content/
@@ -215,7 +214,7 @@ joaofogaca.com/
 
 - **`src/content/`:** conteúdo das páginas institucionais, índices manuais do blog e artigos em Markdown, com navegação de retorno e troca de idioma quando aplicável; a interface personalizada de consultoria é mantida no componente próprio.
 - **`src/pages/`:** definição das rotas, seleção e renderização do conteúdo e associação com os layouts, incluindo as rotas que instanciam o componente de consultoria.
-- **`src/components/`:** componentes Astro; `ConsultingPage.astro` reúne o conteúdo e a interface de consultoria; `ComingSoon.astro` permanece disponível mas não é referenciado por nenhuma rota atual.
+- **`src/components/`:** componentes Astro; `ConsultingPage.astro` reúne o conteúdo e a interface de consultoria.
 - **`src/layouts/`:** estruturas HTML reutilizáveis, sem impor uma identidade visual única.
 - **`src/styles/`:** estilos separados conforme a necessidade de cada seção.
 - **`src/content.config.ts`:** definição e carregamento das coleções de conteúdo, com validação quando necessária.
