@@ -60,6 +60,7 @@ if (!title) {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: title,
+    datePublished: post.data.date,
     description: post.data.description,
     inLanguage: lang === 'pt' ? 'pt-BR' : 'en',
     mainEntityOfPage: new URL(Astro.url.pathname.replace(/\.html$/, ''), Astro.site).toString(),

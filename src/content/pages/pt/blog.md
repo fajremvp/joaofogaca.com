@@ -7,5 +7,6 @@
 
 # Blog
 
-- [De onde veio o nome Fajre?](/pt/blog/de-onde-veio-o-nome-fajre)
+[RSS](/pt/rss.xml)
 
+11/12/2026 — [De onde veio o nome Fajre?](/pt/blog/de-onde-veio-o-nome-fajre)

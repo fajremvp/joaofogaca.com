@@ -112,6 +112,14 @@ const jsonLd = structuredData
         )}
       </>
     )}
+    {!noindex && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title="João Fogaça"
+        href={new URL(`/${lang}/rss.xml`, Astro.site).toString()}
+      />
+    )}
     <slot name="head" />
   </head>
 

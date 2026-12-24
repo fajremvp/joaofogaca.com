@@ -205,11 +205,11 @@ A prioridade será o conteúdo, não a interface.
 
 Tecnologia, Linux, infraestrutura, segurança, privacidade, Homelab, IA, negócios, economia, estratégia, empreendedorismo, experiências e reflexões pessoais.
 
-Os artigos não exigem frontmatter, schema, categorias ou metadados editoriais.
+Os artigos exigem apenas a descrição para SEO e a data de publicação no frontmatter. O título continua sendo extraído do primeiro H1; categorias e outros metadados editoriais não são obrigatórios.
 
 Traduções são opcionais e, quando existentes, são associadas explicitamente às respectivas URLs.
 
-Prever feed RSS por idioma e sitemap. Categorias e paginação só deverão ser implementadas quando o volume de conteúdo justificar.
+Feed RSS 2.0 por idioma em `/pt/rss.xml` e `/en/rss.xml`, além do sitemap. Os feeds são gerados automaticamente no build, com título, data e URL de cada artigo, sem resumo ou conteúdo integral. Categorias e paginação só deverão ser implementadas quando o volume de conteúdo justificar.
 
 ### 4.5. Doações
 
@@ -346,6 +346,7 @@ joaofogaca.com/
 │   │   ├── [lang]/
 │   │   │   ├── cv.astro
 │   │   │   ├── keys.astro
+│   │   │   ├── rss.xml.ts            # Feed RSS por idioma
 │   │   │   └── blog/
 │   │   │       ├── index.astro
 │   │   │       └── [slug].astro
@@ -394,7 +395,7 @@ Utilizar Astro Content Collections com o carregador `glob()` para organizar os a
 
 As páginas institucionais e os índices do blog serão mantidos em Markdown, sem frontmatter ou schema obrigatórios. O conteúdo incluirá os links de navegação, retorno ao início e troca manual de idioma. Os metadados HTML permanecerão sob responsabilidade das rotas e layouts Astro.
 
-Os artigos também dispensam frontmatter e schema obrigatórios. Seus títulos são extraídos dos cabeçalhos `H1`, enquanto os slugs são derivados dos nomes dos arquivos. A coleção `blog` utiliza `glob()` e as rotas são geradas estaticamente por `getStaticPaths()`. As traduções existentes são associadas manualmente em `src/pages/[lang]/blog/[slug].astro`, sem exigir uma versão correspondente para cada artigo.
+Os artigos utilizam schema para validar `description`, `date` (formato `YYYY-MM-DD`, entre aspas no YAML) e o campo opcional `translationKey`. Seus títulos são extraídos dos cabeçalhos `H1`, enquanto os slugs são derivados dos nomes dos arquivos. A coleção `blog` utiliza `glob()` e as rotas são geradas estaticamente por `getStaticPaths()`. As traduções existentes são associadas manualmente em `src/pages/[lang]/blog/[slug].astro`, sem exigir uma versão correspondente para cada artigo.
 
 Evitar armazenar apresentações, experiências, artigos ou textos extensos em objetos TypeScript ou JSON.
 
@@ -531,11 +532,11 @@ A configuração estática inclui:
 - Dados estruturados JSON-LD de perfil pessoal e artigos.
 - Links internos claros e URLs permanentes.
 
-Cada novo artigo deve conter `description` no frontmatter; quando houver tradução, usar o mesmo `translationKey` nas duas versões. Artigos sem tradução não devem declarar uma alternativa inexistente. Ao criar uma nova página estática indexável, adicionar seu caminho canônico em `src/pages/sitemap.xml.ts`.
+Cada novo artigo deve conter `description` e `date` (data de publicação, formato `YYYY-MM-DD`) no frontmatter; quando houver tradução, usar o mesmo `translationKey` nas duas versões. Artigos sem tradução não devem declarar uma alternativa inexistente. Ao criar uma nova página estática indexável, adicionar seu caminho canônico em `src/pages/sitemap.xml.ts`.
 
 O domínio está verificado no Google Search Console e no Bing Webmaster Tools, com o sitemap enviado a ambas as plataformas. A indexação e o posicionamento são determinados pelos buscadores.
 
-O feed RSS por idioma permanece como melhoria futura.
+Os feeds RSS em `/pt/rss.xml` e `/en/rss.xml` são gerados a partir da coleção `blog`, ordenados por data de publicação decrescente e anunciados no HTML das páginas localizadas. Cada índice do blog possui um link para seu feed.
 
 Páginas provisórias sem conteúdo substantivo poderão utilizar `noindex` até ficarem prontas.
 

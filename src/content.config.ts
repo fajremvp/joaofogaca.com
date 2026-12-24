@@ -16,6 +16,7 @@ const blog = defineCollection({
   }),
   schema: z.object({
     description: z.string().trim().min(1),
+    date: z.iso.date(),
     translationKey: z.string().trim().min(1).optional(),
   }),
 });

@@ -1,4 +1,5 @@
 ---
+date: "2026-12-11"
 description: "The story behind the name Fajre."
 translationKey: fajre-name-origin
 ---

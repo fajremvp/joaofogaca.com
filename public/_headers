@@ -16,3 +16,9 @@
 /.well-known/openpgpkey/policy
   Content-Type: text/plain
   Access-Control-Allow-Origin: *
+
+/pt/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/en/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
