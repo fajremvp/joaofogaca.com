@@ -557,7 +557,10 @@ Não adicionar MCP, APIs, autenticação ou outros protocolos apenas para obter 
 - Evitar scripts, fontes e recursos de terceiros sem justificativa.
 - Não publicar senhas, tokens, chaves privadas ou dados sensíveis de infraestrutura pessoal.
 - Manter dependências atualizadas e revisar novas inclusões.
-- Utilizar HTTPS e cabeçalhos de segurança adequados.
+- Utilizar HTTPS e cabeçalhos de segurança tanto nos recursos estáticos quanto nas Pages Functions.
+- Restringir scripts, fontes, imagens e conexões à própria origem com CSP, preservando os estilos inline do Astro.
+- Bloquear o enquadramento de páginas por terceiros e o envio do endereço de origem via cabeçalho Referer.
+- Preservar as exceções CORS para NIP-05 (Nostr) e WKD.
 - Preservar a configuração DNSSEC existente.
 - Evitar formulários e coleta de dados sem necessidade.
 - Avaliar implicações de privacidade dos endereços públicos de doação.

@@ -1,3 +1,4 @@
+import { securityHeaders } from '../src/lib/security-headers.js';
 export function preferredLanguage(header) {
   if (!header) return 'en';
 
@@ -50,7 +51,8 @@ export function onRequest({ request }) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: target.toString(),
+      ...securityHeaders,
+      Location: target.pathname + target.search,
       'Cache-Control': 'no-store',
       Vary: 'Accept-Language',
     },

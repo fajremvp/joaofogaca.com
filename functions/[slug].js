@@ -1,3 +1,4 @@
+import { securityHeaders } from '../src/lib/security-headers.js';
 import { preferredLanguage } from './index.js';
 
 const routes = {
@@ -41,7 +42,8 @@ export function onRequest({ request, params, next }) {
   return new Response(null, {
     status: 302,
     headers: {
-      Location: target.toString(),
+      ...securityHeaders,
+      Location: target.pathname + target.search,
       'Cache-Control': 'no-store',
       ...(!fixed ? { Vary: 'Accept-Language' } : {}),
     },
