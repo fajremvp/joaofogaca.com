@@ -83,9 +83,18 @@ A negociação deverá respeitar a ordem de preferência e os pesos `q` do cabe�
 
 **Implementação recomendada:** Cloudflare Pages Functions para os redirecionamentos, mantendo todas as páginas localizadas estáticas.
 
-Utilizar redirecionamentos temporários (`302`), `Cache-Control: no-store` e `Vary: Accept-Language`, verificando também as regras de cache configuradas na Cloudflare.
+Utilizar redirecionamentos temporários (`302`) e `Cache-Control: no-store`. Aplicar `Vary: Accept-Language` somente aos redirecionamentos que negociam o idioma, verificando também as regras de cache configuradas na Cloudflare.
 
-Caminhos conhecidos sem prefixo, como `/cv`, `/blog`, `/consultorias`, `/consulting`, `/doacoes`, `/donations` e `/keys`, redirecionam para as rotas localizadas correspondentes. Não criar conteúdo duplicado nesses caminhos. URLs desconhecidas devem continuar retornando `404`.
+Os atalhos `/cv`, `/blog` e `/keys` negociam o idioma da mesma forma que a raiz. Os atalhos com nome específico de idioma possuem destinos fixos, independentemente de `Accept-Language`:
+
+| Atalho | Destino |
+|---|---|
+| `/consultorias` | `/pt/consultorias` |
+| `/consulting` | `/en/consulting` |
+| `/doacoes` | `/pt/doacoes` |
+| `/donations` | `/en/donations` |
+
+Não criar conteúdo duplicado nesses caminhos. URLs desconhecidas devem continuar retornando `404`.
 
 Restringir a execução das Pages Functions às rotas necessárias com `public/_routes.json`, evitando processamento desnecessário de páginas e recursos estáticos.
 

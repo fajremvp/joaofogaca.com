@@ -9,22 +9,10 @@ const routes = {
     pt: 'blog',
     en: 'blog',
   },
-  consultorias: {
-    pt: 'consultorias',
-    en: 'consulting',
-  },
-  consulting: {
-    pt: 'consultorias',
-    en: 'consulting',
-  },
-  doacoes: {
-    pt: 'doacoes',
-    en: 'donations',
-  },
-  donations: {
-    pt: 'doacoes',
-    en: 'donations',
-  },
+  consultorias: '/pt/consultorias',
+  consulting: '/en/consulting',
+  doacoes: '/pt/doacoes',
+  donations: '/en/donations',
   keys: {
     pt: 'keys',
     en: 'keys',
@@ -32,25 +20,30 @@ const routes = {
 };
 
 export function onRequest({ request, params, next }) {
-  const destination = routes[params.slug];
-
-  if (!destination) {
+  if (!Object.hasOwn(routes, params.slug)) {
     return next();
   }
 
-  const locale = preferredLanguage(
-    request.headers.get('Accept-Language')
-  );
-
+  const destination = routes[params.slug];
+  const fixed = typeof destination === 'string';
   const target = new URL(request.url);
-  target.pathname = `/${locale}/${destination[locale]}`;
+
+  if (fixed) {
+    target.pathname = destination;
+  } else {
+    const locale = preferredLanguage(
+      request.headers.get('Accept-Language')
+    );
+
+    target.pathname = `/${locale}/${destination[locale]}`;
+  }
 
   return new Response(null, {
     status: 302,
     headers: {
       Location: target.toString(),
       'Cache-Control': 'no-store',
-      Vary: 'Accept-Language',
+      ...(!fixed ? { Vary: 'Accept-Language' } : {}),
     },
   });
 }
