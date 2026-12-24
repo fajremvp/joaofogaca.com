@@ -224,7 +224,7 @@ As páginas `/pt/keys` e `/en/keys` deverão disponibilizar:
 - Certificado público OpenPGP completo, para consulta e download.
 - Fingerprint da chave primária.
 - Orientações para confirmar a identidade por referências independentes.
-- Informações sobre WKD, quando implementado.
+- Informações sobre a descoberta automática do certificado público via WKD.
 
 Um único certificado público OpenPGP será compartilhado entre as duas páginas, contendo a chave primária de certificação, as subchaves públicas de assinatura e criptografia e seus vínculos criptográficos. O fingerprint primário será a referência principal de identificação, e os fingerprints das subchaves também serão apresentados.
 
@@ -234,7 +234,23 @@ Um único certificado público OpenPGP será compartilhado entre as duas página
 
 Publicar somente material público. Nunca incluir chaves privadas ou backups de chaves no projeto.
 
-O WKD será tratado separadamente das páginas HTML, respeitando os caminhos previstos no protocolo, os UIDs do certificado e os endereços do domínio `joaofogaca.com`.
+O WKD utiliza o [método direto](https://datatracker.ietf.org/doc/html/draft-koch-openpgp-webkey-service), com arquivos estáticos em `public/.well-known/openpgpkey/`. Apenas `me@joaofogaca.com` corresponde a um UID do certificado; os demais aliases não são publicados no diretório. O arquivo `policy` é vazio, pois não há serviço automatizado de atualização de chaves.
+
+Ao atualizar `public/keys/public.asc`, regenerar também sua representação binária no WKD (mantendo o mesmo UID):
+
+```sh
+gpg --dearmor < public/keys/public.asc > public/.well-known/openpgpkey/hu/s8y7oh5xrdpu9psba3i5ntk64ohouhga
+```
+
+Após o deploy, verificar que `openpgpkey.joaofogaca.com` não resolve para um endereço IP (condição para o método direto) e testar a descoberta em um chaveiro temporário:
+
+```sh
+wkd_home=$(mktemp -d)
+gpg --homedir "$wkd_home" --auto-key-locate clear,wkd --locate-external-keys me@joaofogaca.com
+rm -rf "$wkd_home"
+```
+
+Comparar o fingerprint retornado com o da chave primária documentado nas páginas de identidade criptográfica.
 
 A publicação da chave OpenPGP não deve ser apresentada como integração nativa de criptografia com o provedor de e-mail.
 
@@ -259,7 +275,7 @@ joaofogaca.com/
 ├── public/
 │   ├── .well-known/
 │   │   ├── nostr.json
-│   │   └── openpgpkey/              # Futuro WKD
+│   │   └── openpgpkey/              # WKD
 │   ├── keys/
 │   │   └── public.asc               # Certificado público OpenPGP
 │   ├── images/
@@ -366,7 +382,7 @@ Exemplos:
 
 A identificação Nostr NIP-05 utiliza `public/.well-known/nostr.json`, com os identificadores `fajre` e `_` associados à mesma chave pública. O arquivo `public/_headers` configura CORS para permitir a consulta por clientes externos.
 
-O certificado público OpenPGP deverá ser verificado antes da publicação e atualizado quando houver alterações relevantes nas chaves, subchaves, expiração ou revogação. O WKD será implementado e validado separadamente.
+O certificado público OpenPGP deverá ser verificado antes da publicação e atualizado quando houver alterações relevantes nas chaves, subchaves, expiração ou revogação. A representação binária no WKD deve ser atualizada junto ao certificado público e validada após cada deploy que alterá-lo.
 
 ## 6. Publicação e migração
 

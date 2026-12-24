@@ -1,2 +1,10 @@
 /.well-known/nostr.json
   Access-Control-Allow-Origin: *
+
+/.well-known/openpgpkey/hu/*
+  Content-Type: application/octet-stream
+  Access-Control-Allow-Origin: *
+
+/.well-known/openpgpkey/policy
+  Content-Type: text/plain
+  Access-Control-Allow-Origin: *
