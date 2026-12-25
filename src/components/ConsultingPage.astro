@@ -219,6 +219,49 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     }
   }
 
+  // On mobile, the browser toolbar can resize the visual viewport without
+  // advancing a scroll-driven animation to its last frame. Finish the contact
+  // handoff from the actual geometry instead, and restore it when scrolling back.
+  const mobileContact = window.matchMedia(
+    '(width < 64rem) and (pointer: coarse) and (prefers-reduced-motion: no-preference)'
+  );
+  const servicesStory = document.querySelector('.services-story');
+  let contactFrame = 0;
+
+  function updateContactReveal() {
+    contactFrame = 0;
+    const root = document.scrollingElement;
+    if (!mobileContact.matches || !root || !servicesStory) {
+      document.body.classList.remove('contact-revealed');
+      return;
+    }
+
+    const viewport = window.visualViewport;
+    const viewportBottom = viewport && viewport.scale === 1
+      ? viewport.offsetTop + viewport.height
+      : root.clientHeight;
+    const atStoryEnd = servicesStory.getBoundingClientRect().bottom <= viewportBottom + 2;
+    // Some mobile engines round the maximum root scroll position.
+    const atPageEnd = root.scrollHeight > root.clientHeight &&
+      root.scrollHeight - root.clientHeight - root.scrollTop <= 2;
+
+    document.body.classList.toggle('contact-revealed', atStoryEnd || atPageEnd);
+  }
+
+  function scheduleContactReveal() {
+    if (!mobileContact.matches && !document.body.classList.contains('contact-revealed')) return;
+    if (!contactFrame) contactFrame = requestAnimationFrame(updateContactReveal);
+  }
+
+  window.addEventListener('scroll', scheduleContactReveal, { passive: true });
+  window.addEventListener('resize', scheduleContactReveal);
+  window.addEventListener('pageshow', scheduleContactReveal);
+  window.visualViewport?.addEventListener('resize', scheduleContactReveal);
+  window.visualViewport?.addEventListener('scroll', scheduleContactReveal, { passive: true });
+  mobileContact.addEventListener('change', scheduleContactReveal);
+  void document.fonts.ready.then(scheduleContactReveal);
+  scheduleContactReveal();
+
   // Sticky stages do not have stable visual offsets. Use their in-flow stories
   // and the same containment ranges as the CSS scroll-driven animations.
   function sectionDestination(hash: string): number | undefined {

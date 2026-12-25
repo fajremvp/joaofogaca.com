@@ -1138,6 +1138,22 @@ body.consulting-page {
       animation: none;
     }
 
+    /* Mobile visual viewport changes can leave the last frame unsampled.
+       Apply only the finished state once the story or page has reached its end;
+       keep the sticky layout and the original reversible handoff intact. */
+    @media (width < 64rem) and (pointer: coarse) {
+      .consulting-page.contact-revealed .services-stage {
+        animation: none;
+        background: transparent;
+        visibility: hidden;
+        opacity: 0;
+      }
+      .consulting-page.contact-revealed .closing-grid {
+        animation: none;
+        opacity: 1;
+      }
+    }
+
     @supports (animation-timeline: --services) and (view-timeline-inset: 50% 49%) {
       .consulting-page .section-nav a[href="#contato"] {
         animation-range: cover calc(var(--section-screen) + var(--contact-handoff)) cover 100%, 99% 100%;
