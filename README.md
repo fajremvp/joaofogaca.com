@@ -7,9 +7,7 @@ My personal website.
 
 ## Visão do projeto
 
-Construir uma presença digital pessoal, minimalista, acessível e duradoura, que reúna minha identidade, trajetória profissional, serviços, publicações e informações de contato.
-
-O site deve representar meus interesses em negócios, estratégia, consultoria, empreendedorismo e tecnologia, sem depender de uma identidade visual exclusivamente técnica. Deve ser compreensível tanto para desenvolvedores quanto para recrutadores, profissionais de outras áreas e potenciais clientes.
+Construir uma presença digital pessoal, minimalista, acessível e duradoura, que reúna minha identidade, trajetória profissional, serviços, publicações e informações de contato, de forma clara e acessível a diferentes públicos.
 
 **Princípios:**
 
