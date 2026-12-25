@@ -69,7 +69,15 @@ Atuei no Laboratório de Robótica (LABOT) em projetos de extensão com foco em 
 
 ## Projetos
 
-### [Homelab](https://github.com/fajremvp/homelab)
+### [cantina-udesc-doo2](https://github.com/fajremvp/cantina-udesc-doo2)
+
+Projeto de extensão desenvolvido na disciplina de Programação Orientada a Objetos II (DOO2) da UDESC.
+
+Desenvolvemos em equipe um sistema desktop de gerenciamento da cantina universitária em Java utilizando arquitetura MVC, com o objetivo de digitalizar o fluxo de pedidos e substituir processos baseados em papel e WhatsApp, propondo uma solução para melhorar a organização do atendimento em horários de pico e o controle de demanda e estoque.
+
+O desenvolvimento foi organizado com Kanban, branches por funcionalidade e revisão por Pull Requests. Utilizamos GitHub Actions para integração contínua e JPA/Hibernate com SQLite para persistência dos dados.
+
+### [homelab](https://github.com/fajremvp/homelab)
 
 Ambiente pessoal de infraestrutura e serviços autohospedados, utilizando Linux, Proxmox VE, Docker e Ansible. Inclui automação de configuração, redes, observabilidade, segurança e rotinas de backup.
 
@@ -79,13 +87,11 @@ Mantenho uma configuração declarativa do NixOS utilizando Nix Flakes e Home Ma
 
 O projeto automatiza o gerenciamento do sistema operacional, pacotes, drivers e configurações pessoais, eliminando processos manuais e garantindo reprodutibilidade, versionamento e recuperação através de rollbacks.
 
-### [cantina-udesc-doo2](https://github.com/fajremvp/cantina-udesc-doo2)
+### [joaofogaca.com](https://github.com/fajremvp/joaofogaca.com)
 
-Projeto de extensão desenvolvido na disciplina de Programação Orientada a Objetos II (DOO2) da UDESC.
+Desenvolvi e mantenho meu site pessoal com o objetivo de construir uma presença digital própria, independente e duradoura, reunindo minha identidade, trajetória profissional, consultoria, blog e canais de contato.
 
-Desenvolvemos em equipe um sistema desktop de gerenciamento da cantina universitária em Java utilizando arquitetura MVC, com o objetivo de digitalizar o fluxo de pedidos e substituir processos baseados em papel e WhatsApp, propondo uma solução para melhorar a organização do atendimento em horários de pico e o controle de demanda e estoque.
-
-O desenvolvimento foi organizado com Kanban, branches por funcionalidade e revisão por Pull Requests. Utilizamos GitHub Actions para integração contínua e JPA/Hibernate com SQLite para persistência dos dados.
+O projeto foi desenvolvido utilizando Astro e publicado no Cloudflare Pages, com conteúdo disponível em português e inglês, priorizando simplicidade, desempenho, acessibilidade, segurança, privacidade e otimização para mecanismos de busca (SEO).
 
 ## Habilidades
 

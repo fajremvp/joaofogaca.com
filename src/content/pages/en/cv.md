@@ -69,7 +69,15 @@ Worked at the Robotics Laboratory (LABOT) on extension projects focused on digit
 
 ## Projects
 
-### [Homelab](https://github.com/fajremvp/homelab)
+### [cantina-udesc-doo2](https://github.com/fajremvp/cantina-udesc-doo2)
+
+System developed as an extension project for the Object-Oriented Programming II course at UDESC.
+
+Developed as a team, we built a Java desktop university cafeteria management system using the MVC architecture, aiming to digitize the order workflow and replace paper-based processes and WhatsApp communication, proposing a solution to improve service organization during peak hours and demand and inventory management.
+
+Development was organized using Kanban, feature branches, and pull request reviews. We used GitHub Actions for continuous integration and JPA/Hibernate with SQLite for data persistence.
+
+### [homelab](https://github.com/fajremvp/homelab)
 
 Personal infrastructure and self-hosted services environment using Linux, Proxmox VE, Docker, and Ansible. Includes configuration automation, networking, observability, security, and backup routines.
 
@@ -79,13 +87,11 @@ I maintain a declarative NixOS configuration using Nix Flakes and Home Manager, 
 
 The project automates operating system management, packages, drivers, and personal configurations, eliminating manual processes while ensuring reproducibility, versioning, and recovery through rollbacks.
 
-### [cantina-udesc-doo2](https://github.com/fajremvp/cantina-udesc-doo2)
+### [joaofogaca.com](https://github.com/fajremvp/joaofogaca.com)
 
-System developed as an extension project for the Object-Oriented Programming II course at UDESC.
+I developed and maintain my personal website to establish an independent and lasting digital presence, bringing together my identity, professional background, consulting, blog, and contact channels.
 
-Developed as a team, we built a Java desktop university cafeteria management system using the MVC architecture, aiming to digitize the order workflow and replace paper-based processes and WhatsApp communication, proposing a solution to improve service organization during peak hours and demand and inventory management.
-
-Development was organized using Kanban, feature branches, and pull request reviews. We used GitHub Actions for continuous integration and JPA/Hibernate with SQLite for data persistence.
+The project was developed using Astro and deployed on Cloudflare Pages, with content available in both Portuguese and English, prioritizing simplicity, performance, accessibility, security, privacy, and search engine optimization (SEO).
 
 ## Skills
 
