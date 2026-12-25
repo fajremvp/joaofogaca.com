@@ -91,6 +91,10 @@ A estrutura atual do repositório é:
 
 ```text
 joaofogaca.com/
+├── .github/
+│   ├── dependabot.yml
+│   └── workflows/
+│       └── ci.yml
 ├── docs/
 │   ├── architecture.md
 │   ├── content.md
@@ -202,6 +206,7 @@ joaofogaca.com/
 │   └── content.config.ts
 │
 ├── astro.config.mjs
+├── lighthouserc.json
 ├── package.json
 ├── package-lock.json
 ├── tsconfig.json
@@ -222,6 +227,7 @@ joaofogaca.com/
 - **`functions/`:** redirecionamentos HTTP e negociação de conteúdo executados pela Cloudflare.
 - **`src/lib/`:** sanitização de conteúdo para RSS e cabeçalhos de segurança compartilhados pelas Functions.
 - **`scripts/`:** geração de representações alternativas durante o build e testes.
+- **`.github/`:** workflow de integração contínua e atualizações de dependências; `lighthouserc.json` configura a auditoria diagnóstica.
 - **`docs/`:** documentação do repositório; não participa das coleções nem é copiada ao diretório de publicação.
 
 As rotas dinâmicas do Astro utilizam `getStaticPaths()` para gerar as páginas durante o build.

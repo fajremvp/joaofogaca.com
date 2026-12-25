@@ -100,4 +100,4 @@ Comparar os fingerprints com as duas páginas e com uma referência confiável. 
 
 ## Manutenção
 
-Revisar dependências regularmente (`npm audit`), sem forçar atualizações incompatíveis e sem tratar uma ausência de alertas como prova de segurança. Verificar cabeçalhos e rotas de produção sempre que alterar a infraestrutura, protocolos de identidade ou middleware. O repositório não contém automação contínua de auditoria; ver [development](development.md#próximas-etapas).
+Revisar dependências regularmente (`npm audit`), sem forçar atualizações incompatíveis e sem tratar uma ausência de alertas como prova de segurança. Verificar cabeçalhos e rotas de produção sempre que alterar a infraestrutura, protocolos de identidade ou middleware. O Dependabot verifica versões de dependências; os alertas e as atualizações de segurança dependem da configuração do GitHub (ver [development](development.md#integração-contínua-ci)). Não há uma suíte automatizada de auditoria de segurança do site.

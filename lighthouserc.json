@@ -1,0 +1,28 @@
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./dist",
+      "url": [
+        "http://127.0.0.1/pt.html",
+        "http://127.0.0.1/pt/blog/de-onde-veio-o-nome-fajre.html",
+        "http://127.0.0.1/en/consulting.html"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "onlyCategories": ["performance", "accessibility", "best-practices", "seo"]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["warn", { "minScore": 0.90, "aggregationMethod": "median" }],
+        "categories:accessibility": ["warn", { "minScore": 0.95, "aggregationMethod": "median" }],
+        "categories:best-practices": ["warn", { "minScore": 0.95, "aggregationMethod": "median" }],
+        "categories:seo": ["warn", { "minScore": 0.95, "aggregationMethod": "median" }]
+      }
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": "./lhci-reports"
+    }
+  }
+}

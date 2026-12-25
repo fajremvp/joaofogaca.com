@@ -29,3 +29,7 @@ pnpm-debug.log*
 
 # Cloudflare Wrangler
 .wrangler/
+
+# Lighthouse CI reports
+.lighthouseci/
+lhci-reports/

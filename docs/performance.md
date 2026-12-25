@@ -30,4 +30,6 @@ Esses limites são metas de experiência real, não valores comprovados permanen
 
 Após mudanças de layout, assets ou dependências, gerar o build e inspecionar os recursos produzidos. Testar Lighthouse/PageSpeed Insights nas versões PT e EN, em desktop e celular; observar LCP, CLS e INP conforme houver dados de campo. Conferir tamanho dos recursos, carregamento do retrato, renderização com conexão lenta e estabilidade de layout. Não introduzir rastreadores para medir desempenho por padrão.
 
+A CI executa Lighthouse sobre três arquivos do build local (hub PT, primeiro artigo PT e consultoria EN), no perfil móvel padrão, com três medições por página. O arquivo [`lighthouserc.json`](../lighthouserc.json) define avisos para medianas inferiores a 90 em desempenho e 95 em acessibilidade, boas práticas e SEO. Esses avisos e falhas da ferramenta não bloqueiam build ou merge por si só. Relatórios HTML e JSON são armazenados como artefato no GitHub, sem envio a um serviço de relatórios externo. As URLs locais incluem `.html` porque o servidor estático do Lighthouse não reproduz as Cloudflare Pages Functions, cabeçalhos HTTP ou URLs canônicas de produção.
+
 A pontuação de laboratório varia com condições de teste. Revisar também a usabilidade da consultoria em janelas baixas e dispositivos móveis, sem sacrificar conteúdo ou acessibilidade para otimizar métricas.
