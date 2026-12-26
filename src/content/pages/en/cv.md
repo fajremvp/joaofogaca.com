@@ -103,5 +103,5 @@ The project was developed using Astro and deployed on Cloudflare Pages, with con
 ## Languages
 
 - Portuguese — native
-- English — advanced
+- English — intermediate
 

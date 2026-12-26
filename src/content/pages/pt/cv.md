@@ -103,5 +103,5 @@ O projeto foi desenvolvido utilizando Astro e publicado no Cloudflare Pages, com
 ## Idiomas
 
 - Português — nativo
-- Inglês — avançado
+- Inglês — intermediário
 
