@@ -1450,3 +1450,30 @@ body.consulting-page {
     }
   }
 }
+
+/* Keep body copy consistent across static and animated layouts.
+   Compact viewports use 1rem; tall desktop layouts have room for 1.125rem.
+   Titles and button labels retain their own sizing. */
+.consulting-page {
+  --consulting-copy-size: 1rem;
+}
+
+@media (min-width: 64rem) and (height > 54rem) {
+  .consulting-page {
+    --consulting-copy-size: 1.125rem;
+  }
+}
+
+.consulting-page :is(
+  .profession,
+  .hero-intro,
+  .problem-group li,
+  .problem-conclusion p,
+  .services-stage .section-heading p,
+  .services-stage .service-list p,
+  .closing-about > p,
+  .closing-contact > p
+) {
+  font-size: var(--consulting-copy-size);
+  line-height: 1.5;
+}
