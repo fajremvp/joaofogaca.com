@@ -93,15 +93,7 @@ I developed and maintain my personal website to establish an independent and las
 
 The project was developed using Astro and deployed on Cloudflare Pages, with content available in both Portuguese and English, prioritizing simplicity, performance, accessibility, security, privacy, and search engine optimization (SEO).
 
-## Skills
-
-- **Infrastructure & Networking:** Linux, Proxmox VE, Docker, OPNsense, VLANs, Traefik
-- **Automation & DevOps:** Ansible, Docker Compose, CI/CD, Shell Script
-- **Security & Observability:** Authentik, CrowdSec, Prometheus, Loki, Grafana
-- **Development & Data:** Python, Java, PostgreSQL, SQLite, Git
-
 ## Languages
 
 - Portuguese — native
 - English — intermediate
-

@@ -93,15 +93,7 @@ Desenvolvi e mantenho meu site pessoal com o objetivo de construir uma presença
 
 O projeto foi desenvolvido utilizando Astro e publicado no Cloudflare Pages, com conteúdo disponível em português e inglês, priorizando simplicidade, desempenho, acessibilidade, segurança, privacidade e otimização para mecanismos de busca (SEO).
 
-## Habilidades
-
-- **Infraestrutura e Redes:** Linux, Proxmox VE, Docker, OPNsense, VLANs, Traefik
-- **Automação e DevOps:** Ansible, Docker Compose, CI/CD, Shell Script
-- **Segurança e Observabilidade:** Authentik, CrowdSec, Prometheus, Loki, Grafana
-- **Desenvolvimento e Dados:** Python, Java, PostgreSQL, SQLite, Git
-
 ## Idiomas
 
 - Português — nativo
 - Inglês — intermediário
-
