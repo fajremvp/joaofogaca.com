@@ -79,7 +79,11 @@ Development was organized using Kanban, feature branches, and pull request revie
 
 ### [homelab](https://github.com/fajremvp/homelab)
 
-Personal infrastructure and self-hosted services environment using Linux, Proxmox VE, Docker, and Ansible. Includes configuration automation, networking, observability, security, and backup routines.
+I designed, implemented, and maintained a personal self-hosted infrastructure to centralize services and apply infrastructure, networking, DevOps, and security concepts in practice, prioritizing automation, reproducibility, and privacy.
+
+I used Proxmox VE, OPNsense, and VLANs for virtualization, network segmentation, and service isolation. I automated the provisioning and management of more than 40 Docker containers using Ansible and Infrastructure as Code (IaC) and GitOps practices.
+
+I implemented security mechanisms, identity and secrets management, observability with Prometheus, Loki, and Grafana, and a backup and disaster recovery strategy based on the 3-2-1-1-0 model. I maintained technical documentation of the architecture and operational procedures.
 
 ### [nixos-config](https://github.com/fajremvp/nixos-config)
 
