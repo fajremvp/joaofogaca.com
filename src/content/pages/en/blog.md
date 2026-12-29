@@ -9,4 +9,5 @@
 
 [RSS](/en/rss.xml)
 
+- 2026-12-29 — [Knowledge is no longer scarce](/en/blog/knowledge-is-no-longer-scarce)
 - 2026-12-11 — [Where did the name Fajre come from?](/en/blog/where-did-the-name-fajre-come-from)

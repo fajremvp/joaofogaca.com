@@ -170,8 +170,10 @@ joaofogaca.com/
 │   │   │       └── keys.md
 │   │   └── blog/
 │   │       ├── pt/
-│   │       │   └── de-onde-veio-o-nome-fajre.md
+│   │       │   ├── de-onde-veio-o-nome-fajre.md
+│   │       │   └── o-conhecimento-ja-nao-e-mais-escasso.md
 │   │       └── en/
+│   │           ├── knowledge-is-no-longer-scarce.md
 │   │           └── where-did-the-name-fajre-come-from.md
 │   │
 │   ├── pages/

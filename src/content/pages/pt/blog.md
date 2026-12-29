@@ -9,4 +9,5 @@
 
 [RSS](/pt/rss.xml)
 
+- 29/12/2026 — [O conhecimento já não é mais escasso](/pt/blog/o-conhecimento-ja-nao-e-mais-escasso)
 - 11/12/2026 — [De onde veio o nome Fajre?](/pt/blog/de-onde-veio-o-nome-fajre)

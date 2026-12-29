@@ -40,7 +40,7 @@ A relação `hreflang` inclui a própria versão e a alternativa apenas quando e
 
 ### Sitemap e indexação
 
-O sitemap combina as 12 rotas fixas indexáveis com as entradas da coleção `blog`, remove duplicatas, ordena caminhos e escapa XML. Na versão revisada contém 14 URLs. Atalhos, 404, RSS e representações Markdown diretas ficam fora. As URLs do sitemap também determinam quais páginas são convertidas para Markdown; ver [ai-agent-readiness](ai-agent-readiness.md#geração-no-build).
+O sitemap combina as 12 rotas fixas indexáveis com as entradas da coleção `blog`, remove duplicatas, ordena caminhos e escapa XML. A quantidade de URLs acompanha automaticamente o número de artigos publicados. Atalhos, 404, RSS e representações Markdown diretas ficam fora. As URLs do sitemap também determinam quais páginas são convertidas para Markdown; ver [ai-agent-readiness](ai-agent-readiness.md#geração-no-build).
 
 O domínio está verificado no Google Search Console e no Bing Webmaster Tools, com o sitemap enviado a ambas as plataformas, conforme registro do responsável; não há configuração dessas contas no Git. Acompanhamento de cobertura, indexação e posicionamento deve ocorrer nessas ferramentas. Não é possível garantir indexação ou posição nos resultados apenas com a configuração técnica.
 
