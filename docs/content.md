@@ -86,7 +86,7 @@ O conteúdo continua sujeito a revisão e evolução conforme os serviços forem
 
 - Cabeçalho aderente durante a rolagem (`position: sticky`), com link para o hub, navegação por seções e alternância de idioma; abaixo de 64rem a navegação passa ao menu nativo `details/summary`.
 - `#intro`: retrato, proposta de valor, apresentação e chamada para conversa inicial gratuita.
-- `#problems`: doze situações distribuídas em três grupos (processos e gestão, sistemas e operação, presença e crescimento), com apresentação visual em balões.
+- `#problems`: onze situações em uma única lista de balões, alternando esquerda e direita, com um ciclo de cores cinza, azul e azul-escuro.
 - `#services`: onze serviços, divididos em duas listas (seis e cinco cartões), abrangendo processos, planejamento estratégico, IA e automação, sistemas de gestão, software, integrações, dados, infraestrutura, segurança, presença digital e implementação/treinamento.
 - `#contato`: apresentação profissional, links para currículo e LinkedIn, explicação da análise inicial gratuita e contato por WhatsApp ou e-mail. A chamada inicial aponta para essa seção; não existe formulário, integração de agenda ou envio automático.
 

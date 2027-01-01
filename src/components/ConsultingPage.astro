@@ -29,24 +29,17 @@ const content = {
     problemsTitle: 'Alguma destas situações parece familiar?',
     problemsIntro: 'Nem sempre o desafio começa com uma questão técnica. Muitas vezes, ele aparece na rotina.',
     problems: [
-      { title: 'Processos e gestão', items: [
-        'Tudo na empresa precisa passar por mim.',
-        'Nossa empresa cresceu, mas nossa tecnologia não acompanhou.',
-        'Precisamos de alguém para conduzir nossos projetos tecnológicos.',
-        'Precisamos de um sistema, mas não sabemos qual.',
-      ] },
-      { title: 'Sistemas e operação', items: [
-        'Nossas ferramentas não conversam entre si.',
-        'Queremos utilizar inteligência artificial, mas não sabemos como.',
-        'Gostaríamos de automatizar parte do nosso atendimento.',
-        'Não sabemos se nossos dados estão realmente protegidos.',
-      ] },
-      { title: 'Presença e crescimento', items: [
-        'Nossa empresa é boa no que faz, mas poucas pessoas nos conhecem.',
-        'Queremos fortalecer nossa presença digital.',
-        'Queremos escalar nossas vendas online.',
-        'Queremos transformar nosso negócio local em um negócio digital.',
-      ] },
+      'Nossa empresa cresceu, mas nossa tecnologia não acompanhou',
+      'Precisamos de alguém para conduzir nossos projetos tecnológicos',
+      'Precisamos de um sistema, mas não sabemos qual',
+      'Nossas ferramentas não conversam entre si',
+      'Queremos utilizar inteligência artificial, mas não sabemos como',
+      'Gostaríamos de automatizar parte do nosso atendimento',
+      'Não sabemos se nossos dados estão realmente protegidos',
+      'Nossa empresa é boa no que faz, mas poucas pessoas nos conhecem',
+      'Queremos fortalecer nossa presença digital',
+      'Queremos escalar nossas vendas online',
+      'Queremos transformar nosso negócio local em um negócio digital',
     ],
     helpTitle: 'Como posso ajudar?',
     helpIntro: 'Minha atuação abrange desde o entendimento dos processos até a execução técnica, conforme as necessidades do projeto.',
@@ -88,24 +81,17 @@ const content = {
     problemsTitle: 'Does any of this sound familiar?',
     problemsIntro: 'Technology challenges often show up as everyday operational problems.',
     problems: [
-      { title: 'Operations and decision-making', items: [
-        'Every decision seems to end up on my desk.',
-        'Our business has grown, but our technology hasn’t kept up.',
-        'We need someone to take the lead on our technology projects.',
-        'We know we need a system, but we’re not sure which one.',
-      ] },
-      { title: 'Systems and workflows', items: [
-        'Our tools don’t work well together.',
-        'We want to use AI, but don’t know where it would help.',
-        'We would like to automate some of our customer support.',
-        'We’re not sure how well our data is protected.',
-      ] },
-      { title: 'Visibility and growth', items: [
-        'We do great work, but not enough people know about us.',
-        'We want a stronger online presence.',
-        'We want to grow our online sales.',
-        'We want to bring more of our local business online.',
-      ] },
+      'Our business has grown, but our technology hasn’t kept up',
+      'We need someone to take the lead on our technology projects',
+      'We know we need a system, but we’re not sure which one',
+      'Our tools don’t work well together',
+      'We want to use AI, but don’t know where it would help',
+      'We would like to automate some of our customer support',
+      'We’re not sure how well our data is protected',
+      'We do great work, but not enough people know about us',
+      'We want a stronger online presence',
+      'We want to grow our online sales',
+      'We want to bring more of our local business online',
     ],
     helpTitle: 'How can I help?',
     helpIntro: 'I can support a project from understanding its workflows through to technical implementation, depending on what is needed.',
@@ -483,18 +469,11 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
         <div class="problem-story">
           <div class="problem-stage">
             <!-- The visual question follows the mural; its semantic heading
-                 introduces the groups for heading navigation and screen readers. -->
+                 introduces the messages for heading navigation and screen readers. -->
             <h2 id="problems-title" class="visually-hidden">{t.problemsTitle}</h2>
-            <div class="problem-groups">
-              {t.problems.map((group) => (
-                <div class="problem-group">
-                  <h3>{group.title}</h3>
-                  <ul role="list">
-                    {group.items.map((item) => <li><q>{item}</q></li>)}
-                  </ul>
-                </div>
-              ))}
-            </div>
+            <ul class="problem-list" role="list">
+              {t.problems.map((item) => <li><q>{item}</q></li>)}
+            </ul>
             <div class="problem-conclusion">
               <div id="problems-visual-title" class="problem-title" aria-hidden="true">
                 <span aria-hidden="true">{titleWords(t.problemsTitle).map((word, i) => <>{pt && i === 3 ? <br /> : i > 0 ? ' ' : ''}<span class="title-word">{word.map(({ letter, progress }) => <span class="title-letter" style={`--letter-progress: ${progress}`}>{letter}</span>)}</span></>)}</span>

@@ -366,22 +366,16 @@ body.consulting-page {
 .consulting-page .section-heading { max-width: 100%; margin-bottom: 3rem; }
 .consulting-page .section-heading p { color: #435466; font-size: 1.08rem; }
 /* Readable mural by default, including reduced-motion and older browsers. */
-.consulting-page .problem-groups {
-  display: grid;
-  gap: var(--message-gap, 1.25rem);
-  width: min(100%, 48rem);
-  margin-inline: auto;
-}
-.consulting-page .problem-group h3 { color: #526578; margin: 0 0 1rem; }
-.consulting-page .problem-group ul {
+.consulting-page .problem-list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--message-gap, 1.25rem);
+  width: min(100%, 48rem);
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
 }
-.consulting-page .problem-group li {
+.consulting-page .problem-list li {
   display: grid;
   align-content: center;
   justify-self: start;
@@ -399,7 +393,7 @@ body.consulting-page {
   line-height: 1.4;
   overflow-wrap: anywhere;
 }
-.consulting-page .problem-group li::after {
+.consulting-page .problem-list li::after {
   content: '';
   position: absolute;
   bottom: -.35rem;
@@ -413,11 +407,11 @@ body.consulting-page {
   border-radius: 0 0 0 .15rem;
   pointer-events: none;
 }
-.consulting-page .problem-group li:nth-child(even) {
+.consulting-page .problem-list li:nth-child(even) {
   justify-self: end;
   border-radius: 1.25rem 1.25rem .25rem 1.25rem;
 }
-.consulting-page .problem-group li:nth-child(even)::after {
+.consulting-page .problem-list li:nth-child(even)::after {
   left: auto;
   right: .6rem;
   border-left: 0;
@@ -425,13 +419,13 @@ body.consulting-page {
   transform: skewY(35deg);
   border-radius: 0 0 .15rem 0;
 }
-.consulting-page .problem-group q { quotes: none; }
-.consulting-page .problem-group li:nth-child(2) {
+.consulting-page .problem-list q { quotes: none; }
+.consulting-page .problem-list li:nth-child(3n + 2) {
   color: #fff;
   background: #0055d4;
   border-color: #0055d4;
 }
-.consulting-page .problem-group li:nth-child(3) {
+.consulting-page .problem-list li:nth-child(3n) {
   color: #fff;
   background: #182331;
   border-color: #182331;
@@ -455,7 +449,7 @@ body.consulting-page {
 }
 
 @media (max-width: 48rem) {
-  .consulting-page .problem-group li {
+  .consulting-page .problem-list li {
     width: 87%;
     max-width: 87%;
   }
@@ -473,15 +467,7 @@ body.consulting-page {
     .consulting-page .problem-stage {
       padding-block: clamp(3rem, 14svh, 8rem) 0;
     }
-    .consulting-page .problem-group h3 {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
-    .consulting-page .problem-group li {
+    .consulting-page .problem-list li {
       --entry-opacity: 0;
       --enter-x: -.85rem;
       --enter-y: .65rem;
@@ -489,11 +475,11 @@ body.consulting-page {
       animation-timeline: view(block 0px 12%);
       animation-range: entry 0% entry 100%;
     }
-    .consulting-page .problem-group li:nth-child(even) {
+    .consulting-page .problem-list li:nth-child(even) {
       --enter-x: .85rem;
       --enter-y: -.65rem;
     }
-    .consulting-page .problem-group:first-child li:first-child {
+    .consulting-page .problem-list li:first-child {
       animation: none;
     }
     @media (max-width: 48rem) {
@@ -818,7 +804,7 @@ body.consulting-page {
     }
 
     /* Only the closing question is pinned during the existing title handoff.
-       The twelve messages have already scrolled past in the normal flow. */
+       The messages have already scrolled past in the normal flow. */
     .consulting-page .problem-conclusion {
       position: sticky;
       top: calc(var(--header-offset) + 1px);
@@ -1272,7 +1258,7 @@ body.consulting-page {
       --services-heading-shift: clamp(6rem, 24svh, 13rem);
     }
 
-    .consulting-page .problem-group li {
+    .consulting-page .problem-list li {
       min-height: 0;
       padding: .65rem .8rem;
       font-size: clamp(.94rem, 2.6vw, 1.25rem);
@@ -1467,7 +1453,7 @@ body.consulting-page {
 .consulting-page :is(
   .profession,
   .hero-intro,
-  .problem-group li,
+  .problem-list li,
   .problem-conclusion p,
   .services-stage .section-heading p,
   .services-stage .service-list p,
